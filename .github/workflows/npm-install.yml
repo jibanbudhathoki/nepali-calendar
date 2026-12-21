@@ -1,0 +1,35 @@
+name: Public npm install
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/npm-install.yml
+  release:
+    types: [published]
+permissions: {}
+jobs:
+  consumer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install as a new consumer and run a BS conversion
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$(mktemp -d)"
+          echo '{"name":"calendar-consumer","private":true}' > package.json
+          export npm_config_cache="$PWD/cache"
+          npm install @jibanbudhathoki/nepali-calendar
+          npm ls @jibanbudhathoki/nepali-calendar
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import { createRequire } from 'node:module'
+          import { iso, bsToAd, parseBS } from '@jibanbudhathoki/nepali-calendar/core'
+          assert.equal(iso(bsToAd(parseBS('२०८३-०१-०१'))), '2026-04-14')
+          const require = createRequire(import.meta.url)
+          require.resolve('@jibanbudhathoki/nepali-calendar')
+          require.resolve('@jibanbudhathoki/nepali-calendar/animated')
+          JS
