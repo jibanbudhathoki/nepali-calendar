@@ -1,4 +1,4 @@
-import { SwipeProvider } from "@jiban/nepali-calendar/animated";
+import { SwipeProvider } from "@jibanbudhathoki/nepali-calendar/animated";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View, StatusBar } from "react-native";
 import {
@@ -15,7 +15,7 @@ import {
   bsToAd,
   type DateRange,
   type Language,
-} from "@jiban/nepali-calendar";
+} from "@jibanbudhathoki/nepali-calendar";
 export default function App() {
   const [language, setLanguage] = useState<Language>("ne");
   const [mode, setMode] = useState(0);

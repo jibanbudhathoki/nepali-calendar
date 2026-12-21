@@ -11,9 +11,9 @@ node --input-type=module <<'JS'
 import assert from 'node:assert/strict'
 import {accessSync} from 'node:fs'
 import {createRequire} from 'node:module'
-import {adToBs,iso} from '@jiban/nepali-calendar/core'
+import {adToBs,iso} from '@jibanbudhathoki/nepali-calendar/core'
 assert.equal(iso(adToBs({year:2026,month:12,day:21})), '2083-09-06')
-accessSync(createRequire(import.meta.url).resolve('@jiban/nepali-calendar'))
-accessSync('node_modules/@jiban/nepali-calendar/dist/typescript/index.d.ts')
+accessSync(createRequire(import.meta.url).resolve('@jibanbudhathoki/nepali-calendar'))
+accessSync('node_modules/@jibanbudhathoki/nepali-calendar/dist/typescript/index.d.ts')
 console.log('Git install passed. Core conversion, UI entry and types found.')
 JS

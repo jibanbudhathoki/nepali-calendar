@@ -2,21 +2,29 @@
 
 Offline Bikram Sambat calendar, date picker and range picker for React Native and Expo. English and Nepali labels, Devanagari digits, secondary Gregorian days, Saturday highlights and light/dark themes. The standalone conversion module works without React.
 
-## Install from GitHub
+## Install
 
-Run this in an existing Expo or React Native app with Git installed.
+In a React Native or Expo project, install [the npm package](https://www.npmjs.com/package/@jibanbudhathoki/nepali-calendar).
 
 ```sh
-npm install github:jibanbudhathoki/nepali-calendar#v0.2.0
+npm install @jibanbudhathoki/nepali-calendar@0.2.0
 ```
 
-For the latest development commit use `npm install github:jibanbudhathoki/nepali-calendar`. The import name is always `@jiban/nepali-calendar`. No npm registry publication, native linking, postinstall compilation or network access at runtime is needed. The example targets React 19.1, React Native 0.81.5 and Expo SDK 54. Use a runtime with Intl support for Asia/Kathmandu.
+To install directly from GitHub with the same import name, use the named Git dependency below.
+
+```sh
+npm install @jibanbudhathoki/nepali-calendar@github:jibanbudhathoki/nepali-calendar#v0.2.0
+```
+
+The original GitHub tags v0.1.0 and v0.2.0 use the earlier name `@jiban/nepali-calendar` when installed without an alias. Existing projects pinned to those tags can keep that import. When switching to npm, replace the import prefix with `@jibanbudhathoki/nepali-calendar`, including subpaths.
+
+The base library works offline and ships compiled files and TypeScript declarations. The example targets React 19.1, React Native 0.81.5 and Expo SDK 54. Use a runtime with Intl support for Asia/Kathmandu.
 
 [Interactive documentation and playground](https://jibanbudhathoki.github.io/nepali-calendar/) · [Expo example](example/App.tsx)
 
 ## New in 0.2.0
 
-All components below come from `@jiban/nepali-calendar` except the opt-in swipe provider. Existing 0.1.0 imports keep working.
+All components below come from `@jibanbudhathoki/nepali-calendar` except the opt-in swipe provider.
 
 | Component | Usage |
 | --- | --- |
@@ -26,7 +34,7 @@ All components below come from `@jiban/nepali-calendar` except the opt-in swipe 
 | NepaliCalendarSheet | Supply visible and onClose. Selecting a day calls onDateSelect and closes the sheet. |
 
 ```tsx
-import { NepaliMultiDatePicker } from '@jiban/nepali-calendar';
+import { NepaliMultiDatePicker } from '@jibanbudhathoki/nepali-calendar';
 
 export default function LeavePlanner() {
   return (
@@ -47,8 +55,8 @@ Each day displays up to three dots. All labels are listed below the grid and pro
 Install matching native dependencies in a New Architecture Expo app with `npx expo install react-native-reanimated react-native-worklets`. For bare React Native, configure Reanimated 4 and Worklets per their installation guide. Rebuild the native app if needed.
 
 ```tsx
-import { SwipeProvider } from '@jiban/nepali-calendar/animated';
-import { NepaliWeekCalendar } from '@jiban/nepali-calendar';
+import { SwipeProvider } from '@jibanbudhathoki/nepali-calendar/animated';
+import { NepaliWeekCalendar } from '@jibanbudhathoki/nepali-calendar';
 
 export default function Schedule() {
   return <SwipeProvider><NepaliWeekCalendar showHolidays /></SwipeProvider>;
@@ -60,7 +68,7 @@ Swipe left or right by at least 48 points to navigate. Reduced motion disables t
 ## Select a day
 
 ```tsx
-import { NepaliCalendar } from '@jiban/nepali-calendar';
+import { NepaliCalendar } from '@jibanbudhathoki/nepali-calendar';
 
 export default function App() {
   return (
@@ -81,7 +89,7 @@ Tap the title to jump to a year and month. The arrows change months. Today retur
 
 ```tsx
 import { View } from 'react-native';
-import { NepaliDatePicker, NepaliDateRangePicker } from '@jiban/nepali-calendar';
+import { NepaliDatePicker, NepaliDateRangePicker } from '@jibanbudhathoki/nepali-calendar';
 
 export function Booking() {
   return (
@@ -120,7 +128,7 @@ For a completely custom view use `useNepaliCalendar({ initialMonth, minDate, max
 ## Calendar math
 
 ```ts
-import { adToBs, bsToAd, formatBS, iso, addDays } from '@jiban/nepali-calendar/core';
+import { adToBs, bsToAd, formatBS, iso, addDays } from '@jibanbudhathoki/nepali-calendar/core';
 
 const bs = adToBs({ year: 2026, month: 12, day: 21 });
 console.log(iso(bs));                 // 2083-09-06

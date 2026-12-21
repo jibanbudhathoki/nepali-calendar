@@ -110,7 +110,7 @@ function draw() {
   $("sample").textContent =
     "import { " +
     name +
-    " } from '@jiban/nepali-calendar';\n\nexport default function Example() {\n  return (\n    <" +
+    " } from '@jibanbudhathoki/nepali-calendar';\n\nexport default function Example() {\n  return (\n    <" +
     name +
     '\n      language="' +
     lang +
