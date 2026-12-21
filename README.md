@@ -1,2 +1,108 @@
-# nepali-calendar
-Offline Bikram Sambat calendar, date pickers and BS ↔ AD conversion for React Native and Expo. Built with TypeScript.
+# Nepali Calendar · नेपाली पात्रो
+
+Offline Bikram Sambat calendar, date picker and range picker for React Native and Expo. English and Nepali labels, Devanagari digits, secondary Gregorian days, Saturday highlights and light/dark themes. The standalone conversion module works without React.
+
+## Install from GitHub
+
+Run this in an existing Expo or React Native app with Git installed.
+
+```sh
+npm install github:jibanbudhathoki/nepali-calendar#v0.1.0
+```
+
+For the latest development commit use `npm install github:jibanbudhathoki/nepali-calendar`. The import name is always `@jiban/nepali-calendar`. No npm registry publication, native linking, postinstall compilation or network access at runtime is needed. The example targets React 19.1, React Native 0.81.5 and Expo SDK 54. Use a runtime with Intl support for Asia/Kathmandu.
+
+## Select a day
+
+```tsx
+import { NepaliCalendar } from '@jiban/nepali-calendar';
+
+export default function App() {
+  return (
+    <NepaliCalendar
+      language="ne"
+      theme="system"
+      showEnglishDate
+      colors={{ accent: '#176052', onAccent: '#fff' }}
+      onDateSelect={({ bs, ad, weekday }) => console.log(bs, ad, weekday)}
+    />
+  );
+}
+```
+
+Tap the title to jump to a year and month. The arrows change months. Today returns to the current month in Nepal without changing the selection.
+
+## Pick a date or range
+
+```tsx
+import { View } from 'react-native';
+import { NepaliDatePicker, NepaliDateRangePicker } from '@jiban/nepali-calendar';
+
+export function Booking() {
+  return (
+    <View>
+      <NepaliDatePicker
+        placeholder="Arrival"
+        onChange={({ bs, ad }) => console.log(bs, ad)}
+      />
+      <NepaliDateRangePicker
+        minDate={{ year: 2083, month: 1, day: 1 }}
+        onChange={({ start, end }) => {
+          if (end) console.log(start, end);
+        }}
+      />
+    </View>
+  );
+}
+```
+
+First tap selects a start, second tap orders the endpoints, third tap starts again. Disabled days cannot be endpoints but may occur inside the interval. Validate the entire range in your own booking logic when necessary.
+
+| Property | Behavior |
+| --- | --- |
+| value | Omit for internal selection. Supply a BS date or null for controlled selection. Range picker takes { start, end? } or null. |
+| initialMonth | BS date used at mount. Defaults to the selection or today. |
+| minDate, maxDate | Inclusive BS limits. |
+| disabledDates, isDateDisabled | BS date array or predicate receiving a CalendarDate. |
+| language, theme | en or ne, and system, light or dark. |
+| colors | Override surface, ink, soft, accent, onAccent, weekend or range. |
+| showEnglishDate, highlightSaturday | Both default to true. |
+| renderDay | Return custom content inside the library button. Receives date, isSelected, isToday, inRange and disabled. |
+| onMonthChange | Receives the first BS date of the visible month after navigation. |
+
+For a completely custom view use `useNepaliCalendar({ initialMonth, minDate, maxDate })`. It returns year, month, days (including null padding), now, canPrevious, canNext, previousMonth, nextMonth, goTo, goToToday and inBounds. Keep selection in your own component.
+
+## Calendar math
+
+```ts
+import { adToBs, bsToAd, formatBS, iso, addDays } from '@jiban/nepali-calendar/core';
+
+const bs = adToBs({ year: 2026, month: 12, day: 21 });
+console.log(iso(bs));                 // 2083-09-06
+console.log(formatBS(bs, 'ne'));      // ६ पुस २०८३
+console.log(iso(bsToAd(addDays(bs, 1)))); // 2026-12-22
+```
+
+Months and days are one-based. Weekdays run from Sunday (0) to Saturday (6). Plain dates have no time zone. Only today() interprets a timestamp in Nepal time. addMonths clamps the day to the last day of shorter months. differenceInDays(a, b) returns a minus b. Invalid dates and conversions beyond the supported interval throw RangeError. Use isValidBS before converting user input.
+
+## Coverage and sources
+
+The table covers 2000-01-01 through 2090-12-30 BS (1943-04-14 through 2034-04-13 AD). Month lengths are adapted from [nepali-date-converter 3.4.2](https://www.npmjs.com/package/nepali-date-converter/v/3.4.2), MIT, Subesh Bhandari. See NOTICE. Tests check all 33,238 round trips and 1,092 month grids. Selected dates are cross-checked against [Hamro Patro](https://www.hamropatro.com/calendar/2083/9?d=2083-9-6) and the [2083 month table](https://englishnepalidate.com/calendar/2083/).
+
+This is a community dataset. Round trips cannot establish historical accuracy. Future month lengths may change. Check applicable dates against [published Panchanga](https://www.npns.gov.np/) before relying on them for deadlines. Holidays, lunar dates and festivals are outside this release.
+
+## Run the example
+
+From the repository root, with Node 22 or 24 and pnpm 10 installed, run
+
+```sh
+pnpm install --frozen-lockfile
+pnpm compile
+cd example
+npm install --install-links
+npx expo start
+```
+
+Use a compatible Expo client or development build. See [CONTRIBUTING.md](CONTRIBUTING.md) for tests, release checks and data corrections.
+
+MIT © 2026 Jiban Budhathoki. See LICENSE and NOTICE.

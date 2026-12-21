@@ -1,0 +1,75 @@
+{
+  "name": "@jiban/nepali-calendar",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Offline Bikram Sambat calendar and date pickers for React Native and Expo",
+  "main": "./dist/module/index.js",
+  "types": "./dist/typescript/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/typescript/index.d.ts",
+      "default": "./dist/module/index.js"
+    },
+    "./core": {
+      "types": "./dist/typescript/core/index.d.ts",
+      "default": "./dist/module/core/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "NOTICE",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "compile": "bob build",
+    "test": "vitest run tests/core.test.ts && jest --runInBand",
+    "check": "tsc --noEmit",
+    "format": "prettier --write src tests example/App.tsx package.json"
+  },
+  "react-native-builder-bob": {
+    "source": "src",
+    "output": "dist",
+    "targets": [
+      [
+        "module",
+        {
+          "esm": true
+        }
+      ],
+      "typescript"
+    ]
+  },
+  "peerDependencies": {
+    "react": ">=19",
+    "react-native": ">=0.79"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "react": "19.1.0",
+    "react-native": "0.81.5",
+    "@types/react": "^19.1.0",
+    "react-native-builder-bob": "0.44.2",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.6",
+    "prettier": "^3.6.2",
+    "jest": "29.7.0",
+    "@testing-library/react-native": "13.3.3",
+    "react-test-renderer": "19.1.0",
+    "@react-native/babel-preset": "0.81.5",
+    "@babel/core": "^7.28.0",
+    "babel-jest": "29.7.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jibanbudhathoki/nepali-calendar.git"
+  }
+}
