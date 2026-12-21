@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { PanResponder, View } from "react-native";
 import Animated, { useSharedValue, useAnimatedStyle, withTiming, useReducedMotion } from "react-native-reanimated";
-import { SwipeContext } from "./components/SwipeContext.js";
+import { SwipeContext } from "./components/Calendar/SwipeContext.js";
 import { jsx as _jsx } from "react/jsx-runtime";
 function SwipeFrame({
   previous,

@@ -1,0 +1,10 @@
+export const monthNames = {
+  en: "Baisakh Jestha Asar Shrawan Bhadra Ashwin Kartik Mangsir Poush Magh Falgun Chaitra".split(
+    " ",
+  ),
+  ne: "वैशाख जेठ असार साउन भदौ असोज कात्तिक मंसिर पुस माघ फागुन चैत".split(" "),
+};
+export const weekdays = {
+  en: "Sun Mon Tue Wed Thu Fri Sat".split(" "),
+  ne: "आइत सोम मंगल बुध बिही शुक्र शनि".split(" "),
+};

@@ -18,5 +18,6 @@ jobs:
       - run: pnpm check
       - run: pnpm test
       - run: pnpm compile
-      - run: git diff --exit-code -- dist docs/core
+      - run: git diff --exit-code -- dist docs
+      - run: test -z "$(git ls-files --others --exclude-standard dist docs)"
       - run: bash scripts/test-install.sh

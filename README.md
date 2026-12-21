@@ -159,3 +159,21 @@ npx expo start
 Use a compatible Expo client or development build. See [CONTRIBUTING.md](CONTRIBUTING.md) for tests, release checks and data corrections.
 
 MIT © 2026 Jiban Budhathoki. See LICENSE and NOTICE.
+
+## Platform support roadmap
+
+| Platform | Language | Phase | Current support |
+| --- | --- | --- | --- |
+| React Native | TypeScript | 1 | Calendar and pickers for Android and iOS |
+| Expo | TypeScript | 1 | Example app and Android and iOS bundle checks |
+| JavaScript | TypeScript compiled to JavaScript | 1 | Framework-independent math and formatting through `/core` |
+| React.js | TypeScript | 2 | Planned web components |
+| Next.js | TypeScript | 2 | Planned Next.js integration |
+| Flutter | Dart | 3 | Planned |
+| Native Android | Kotlin | 4 | Planned |
+| Native iOS | Swift | 4 | Planned |
+| .NET | C# | 5 | Planned |
+
+Web projects can already import `@jibanbudhathoki/nepali-calendar/core` for date math. The interactive site uses that module with browser DOM controls. The mobile components require React Native.
+
+See the [source guide](CONTRIBUTING.md) and [changelog](CHANGELOG.md).

@@ -1,1 +1,1 @@
-{"version":3,"file":"animated.d.ts","sourceRoot":"","sources":["../../src/animated.tsx"],"names":[],"mappings":"AAAA,OAAO,EAAW,KAAK,SAAS,EAAE,MAAM,OAAO,CAAC;AAkDhD,6EAA6E;AAC7E,wBAAgB,aAAa,CAAC,EAAE,QAAQ,EAAE,EAAE;IAAE,QAAQ,EAAE,SAAS,CAAA;CAAE,+BAIlE"}
+{"version":3,"file":"animated.d.ts","sourceRoot":"","sources":["../../src/animated.tsx"],"names":[],"mappings":"AAAA,OAAO,EAAW,KAAK,SAAS,EAAE,MAAM,OAAO,CAAC;AAqDhD,6EAA6E;AAC7E,wBAAgB,aAAa,CAAC,EAAE,QAAQ,EAAE,EAAE;IAAE,QAAQ,EAAE,SAAS,CAAA;CAAE,+BAIlE"}

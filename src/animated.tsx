@@ -6,7 +6,10 @@ import Animated, {
   withTiming,
   useReducedMotion,
 } from "react-native-reanimated";
-import { SwipeContext, type SwipeProps } from "./components/SwipeContext";
+import {
+  SwipeContext,
+  type SwipeProps,
+} from "./components/Calendar/SwipeContext";
 
 function SwipeFrame({
   previous,

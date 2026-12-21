@@ -1,6 +1,11 @@
 export * from "./core";
 export * from "./components/Calendar";
-export * from "./components/Pickers";
+export * from "./components/Calendar/WeekCalendar";
+export * from "./components/Calendar/Sheet";
+export * from "./components/DatePicker";
+export * from "./components/DatePicker/MultiDatePicker";
+export * from "./components/DatePicker/DateInput";
+export * from "./components/DateRangePicker";
 export * from "./hooks/useNepaliCalendar";
-export * from "./components/Extras";
-export type { CalendarEvent } from "./components/Events";
+export { palettes } from "./themes";
+export type { CalendarEvent } from "./components/Calendar/Events";

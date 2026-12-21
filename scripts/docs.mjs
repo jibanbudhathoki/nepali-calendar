@@ -1,8 +1,7 @@
-import { copyFile, mkdir } from "node:fs/promises";
-await mkdir("docs/core", { recursive: true });
-for (const name of ["index", "months", "holidays"])
-  for (const ext of ["js", "js.map"]) {
-    const file = name + "." + ext;
-    await copyFile("dist/module/core/" + file, "docs/core/" + file);
-  }
+import { copyFile, cp } from "node:fs/promises";
+
+// Preserve the compiled module paths so the playground runs the same code as npm.
+for (const dir of ["core", "data", "locales", "utils"]) {
+  await cp("dist/module/" + dir, "docs/" + dir, { recursive: true });
+}
 await copyFile("NOTICE", "docs/NOTICE.txt");

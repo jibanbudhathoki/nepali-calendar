@@ -1,0 +1,1 @@
+{"version":3,"file":"ordinal.d.ts","sourceRoot":"","sources":["../../../../src/core/converters/ordinal.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,SAAS,EAAE,MAAM,sBAAa,CAAC;AAM7C,eAAO,MAAM,SAAS,QAA8B,CAAC;AACrD,eAAO,MAAM,OAAO,EAAE,SAIpB,CAAC;AACH,eAAO,MAAM,OAAO,EAAE,SAIpB,CAAC;AACH,wBAAgB,OAAO,CAAC,CAAC,EAAE,SAAS,UAInC;AACD,wBAAgB,WAAW,CAAC,CAAC,EAAE,MAAM,GAAG,SAAS,CAehD"}

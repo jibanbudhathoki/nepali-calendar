@@ -7,3 +7,22 @@ Keep civil-date logic independent of React in src/core. Components and navigatio
 For a date correction, include the exact BS and AD dates, a reliable published source, and a failing reference test. Review every later month affected by a changed month length. Keep source attribution and licensing intact.
 
 For releases, update package.json and README installation instructions, rerun all checks and tag the tested commit. Verify installation by tag in a clean Expo project. Never move an existing published tag.
+
+## Source guide
+
+| Location | Responsibility |
+| --- | --- |
+| `src/core/converters` | Convert between BS, AD and ordinal days. Resolve today in Nepal. |
+| `src/core/validators` | Validate month lengths and parse BS input. |
+| `src/core/formatters` | Format ISO and localized BS labels. |
+| `src/core/arithmetic` | Add days or months and find date differences. |
+| `src/core/grid.ts` | Build week and month layouts. |
+| `src/components/Calendar` | Render the calendar, week view, sheet, events and swipe context. |
+| `src/components/DatePicker` | Handle single and multiple selections and typed dates. |
+| `src/components/DateRangePicker` | Order start and end dates. |
+| `src/components/MonthPicker`, `src/components/YearPicker` | Render the two controls used by the calendar header. |
+| `src/hooks`, `src/themes` | Manage navigation, color selection and palettes. |
+| `src/locales`, `src/data` | Store translated labels, month lengths and holiday observations. |
+| `src/types`, `src/utils` | Share date and picker types and convert numeral systems. |
+
+Keep the package entry points in `src/index.ts`, `src/core/index.ts` and `src/animated.tsx`. Run `pnpm compile` to regenerate `dist` and the browser copies in `docs/core`, `docs/data`, `docs/locales` and `docs/utils`. Commit those outputs with the source. The Expo app is in `example`. Automated checks live in `tests` and `.github/workflows`.
