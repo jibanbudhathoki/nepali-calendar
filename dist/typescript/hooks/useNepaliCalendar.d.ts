@@ -5,7 +5,7 @@ export type NavigationOptions = {
     maxDate?: CivilDate;
     onMonthChange?: (first: CivilDate) => void;
 };
-export declare function useNepaliCalendar(options?: NavigationOptions): {
+export declare function useNepaliCalendar(options?: NavigationOptions, weekly?: boolean): {
     year: number;
     month: number;
     days: (import("../index.js").CalendarDate | null)[];

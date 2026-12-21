@@ -1,3 +1,4 @@
+import { type CalendarEvent } from "./Events.js";
 import { type ReactNode } from "react";
 import { type CivilDate, type CalendarDate, type Language } from "../core/index.js";
 import { type NavigationOptions } from "../hooks/useNepaliCalendar.js";
@@ -26,6 +27,7 @@ export type DateRange = {
     end?: CivilDate;
 };
 export type DayState = {
+    events: readonly CalendarEvent[];
     date: CalendarDate;
     isSelected: boolean;
     isToday: boolean;
@@ -43,6 +45,10 @@ export type CalendarProps = NavigationOptions & {
     disabledDates?: readonly CivilDate[];
     isDateDisabled?: (d: CalendarDate) => boolean;
     renderDay?: (state: DayState) => ReactNode;
+    events?: readonly CalendarEvent[];
+    showHolidays?: boolean;
+    selectedDates?: readonly CivilDate[];
+    weekly?: boolean;
     range?: DateRange | null;
 };
 export declare function NepaliCalendar(props: CalendarProps): import("react").JSX.Element;

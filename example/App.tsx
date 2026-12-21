@@ -1,7 +1,12 @@
+import { SwipeProvider } from "@jiban/nepali-calendar/animated";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View, StatusBar } from "react-native";
 import {
   NepaliCalendar,
+  NepaliCalendarSheet,
+  NepaliDateInput,
+  NepaliWeekCalendar,
+  NepaliMultiDatePicker,
   NepaliDateRangePicker,
   NepaliDatePicker,
   formatBS,
@@ -19,7 +24,19 @@ export default function App() {
   const [range, setRange] = useState<DateRange | null>(null);
   const theme = dark ? "dark" : "light";
   const ink = dark ? "#F0FAF8" : "#142F31";
-  const props = { language, theme } as const;
+  const [visible, show] = useState(false);
+  const props = {
+    language,
+    theme,
+    showHolidays: true,
+    events: [
+      {
+        date: today(),
+        title: language === "ne" ? "बैठक" : "Team sync",
+        color: "#D99D2A",
+      },
+    ],
+  } as const;
   const ne = language === "ne";
   function chip(label: string, action: () => void, active = false) {
     return (
@@ -41,92 +58,131 @@ export default function App() {
     );
   }
   return (
-    <ScrollView
-      style={{ backgroundColor: dark ? "#0A1521" : "#EDF3F0" }}
-      contentContainerStyle={{
-        paddingHorizontal: 16,
-        paddingTop: 72,
-        paddingBottom: 56,
-      }}
-    >
-      <StatusBar barStyle={dark ? "light-content" : "dark-content"} />
-      <View
-        style={{ width: "100%", maxWidth: 540, alignSelf: "center", gap: 20 }}
+    <SwipeProvider>
+      <ScrollView
+        style={{ backgroundColor: dark ? "#0A1521" : "#EDF3F0" }}
+        contentContainerStyle={{
+          paddingHorizontal: 16,
+          paddingTop: 72,
+          paddingBottom: 56,
+        }}
       >
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-          <Text
+        <StatusBar barStyle={dark ? "light-content" : "dark-content"} />
+        <View
+          style={{ width: "100%", maxWidth: 540, alignSelf: "center", gap: 20 }}
+        >
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+            <Text
+              style={{
+                flex: 1,
+                color: ink,
+                fontSize: 12,
+                letterSpacing: 2,
+                fontWeight: "800",
+              }}
+            >
+              NEPALI CALENDAR
+            </Text>
+            {chip(ne ? "EN" : "नेपाली", () => setLanguage(ne ? "en" : "ne"))}
+            {chip(dark ? "Light" : "Dark", () => setDark(!dark))}
+          </View>
+          <View
             style={{
-              flex: 1,
-              color: ink,
-              fontSize: 12,
-              letterSpacing: 2,
-              fontWeight: "800",
+              backgroundColor: "#124F49",
+              padding: 22,
+              borderRadius: 22,
+              gap: 8,
             }}
           >
-            NEPALI CALENDAR
-          </Text>
-          {chip(ne ? "EN" : "नेपाली", () => setLanguage(ne ? "en" : "ne"))}
-          {chip(dark ? "Light" : "Dark", () => setDark(!dark))}
-        </View>
-        <View
-          style={{
-            backgroundColor: "#124F49",
-            padding: 22,
-            borderRadius: 22,
-            gap: 8,
-          }}
-        >
-          <Text style={{ color: "#ADDED2", fontWeight: "600" }}>
-            {mode === 2
-              ? ne
-                ? "अवधि"
-                : "Date range"
-              : ne
-                ? "चयन गरिएको मिति"
-                : "Selected date"}
-          </Text>
-          <Text style={{ color: "white", fontSize: 26, fontWeight: "700" }}>
-            {mode === 2
-              ? range
-                ? formatBS(range.start, language) +
-                  " – " +
-                  (range.end ? formatBS(range.end, language) : "…")
+            <Text style={{ color: "#ADDED2", fontWeight: "600" }}>
+              {mode === 2
+                ? ne
+                  ? "अवधि"
+                  : "Date range"
                 : ne
-                  ? "सुरु मिति छान्नुहोस्"
-                  : "Choose a start date"
-              : formatBS(date, language)}
-          </Text>
-          {mode !== 2 && (
-            <Text style={{ color: "#D4EFE6" }}>{iso(bsToAd(date))} AD</Text>
+                  ? "चयन गरिएको मिति"
+                  : "Selected date"}
+            </Text>
+            <Text style={{ color: "white", fontSize: 26, fontWeight: "700" }}>
+              {mode === 2
+                ? range
+                  ? formatBS(range.start, language) +
+                    " – " +
+                    (range.end ? formatBS(range.end, language) : "…")
+                  : ne
+                    ? "सुरु मिति छान्नुहोस्"
+                    : "Choose a start date"
+                : formatBS(date, language)}
+            </Text>
+            {mode !== 2 && (
+              <Text style={{ color: "#D4EFE6" }}>{iso(bsToAd(date))} AD</Text>
+            )}
+          </View>
+          <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
+            {(ne
+              ? ["पात्रो", "मिति", "अवधि", "हप्ता", "बहु", "लेख्नुहोस्", "खोल्नुहोस्"]
+              : [
+                  "Calendar",
+                  "Picker",
+                  "Range",
+                  "Week",
+                  "Multiple",
+                  "Input",
+                  "Sheet",
+                ]
+            ).map((label, i) => chip(label, () => setMode(i), mode === i))}
+          </View>
+          {mode === 0 ? (
+            <NepaliCalendar
+              {...props}
+              value={date}
+              onDateSelect={(d) => setDate(d.bs)}
+            />
+          ) : mode === 1 ? (
+            <NepaliDatePicker
+              {...props}
+              value={date}
+              onChange={(d) => setDate(d.bs)}
+            />
+          ) : mode === 3 ? (
+            <NepaliWeekCalendar
+              {...props}
+              value={date}
+              onDateSelect={(d) => setDate(d.bs)}
+            />
+          ) : mode === 4 ? (
+            <NepaliMultiDatePicker {...props} />
+          ) : mode === 5 ? (
+            <NepaliDateInput
+              {...props}
+              value={date}
+              onChange={(d) => setDate(d.bs)}
+            />
+          ) : mode === 6 ? (
+            <>
+              {chip(ne ? "खोल्नुहोस्" : "Open sheet", () => show(true), true)}
+              <NepaliCalendarSheet
+                {...props}
+                visible={visible}
+                onClose={() => show(false)}
+                value={date}
+                onDateSelect={(d) => setDate(d.bs)}
+              />
+            </>
+          ) : (
+            <NepaliDateRangePicker
+              {...props}
+              value={range}
+              onChange={setRange}
+            />
           )}
+          <Text style={{ textAlign: "center", color: ink }}>
+            {ne
+              ? "महिना वा वर्ष बदल्न शीर्षक थिच्नुहोस्।"
+              : "Tap the month heading to change month or year."}
+          </Text>
         </View>
-        <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
-          {(ne
-            ? ["पात्रो", "मिति", "अवधि"]
-            : ["Calendar", "Picker", "Range"]
-          ).map((label, i) => chip(label, () => setMode(i), mode === i))}
-        </View>
-        {mode === 0 ? (
-          <NepaliCalendar
-            {...props}
-            value={date}
-            onDateSelect={(d) => setDate(d.bs)}
-          />
-        ) : mode === 1 ? (
-          <NepaliDatePicker
-            {...props}
-            value={date}
-            onChange={(d) => setDate(d.bs)}
-          />
-        ) : (
-          <NepaliDateRangePicker {...props} value={range} onChange={setRange} />
-        )}
-        <Text style={{ textAlign: "center", color: ink }}>
-          {ne
-            ? "महिना वा वर्ष बदल्न शीर्षक थिच्नुहोस्।"
-            : "Tap the month heading to change month or year."}
-        </Text>
-      </View>
-    </ScrollView>
+      </ScrollView>
+    </SwipeProvider>
   );
 }

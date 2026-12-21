@@ -18,5 +18,5 @@ jobs:
       - run: pnpm check
       - run: pnpm test
       - run: pnpm compile
-      - run: git diff --exit-code -- dist
+      - run: git diff --exit-code -- dist docs/core
       - run: bash scripts/test-install.sh

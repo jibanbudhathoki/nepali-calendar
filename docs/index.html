@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nepali Calendar · React Native & Expo</title>
+    <meta
+      name="description"
+      content="Try the Bikram Sambat calendar and date range picker. Convert Nepali dates and copy React Native examples."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#"><b>१</b> Nepali Calendar</a>
+      <nav>
+        <a href="#guide">Guide</a
+        ><a href="https://github.com/jibanbudhathoki/nepali-calendar"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <span class="eyebrow"
+            >REACT NATIVE &nbsp; / &nbsp; EXPO &nbsp; · &nbsp; v0.2.0</span
+          >
+          <h1>Nepali dates,<br /><em>built in.</em></h1>
+          <p>
+            Give people a Bikram Sambat calendar in your app. Pick a day, plan a
+            date range or convert to Gregorian dates, even offline.
+          </p>
+          <div class="actions">
+            <a class="button" href="#guide">Get started ↓</a
+            ><a
+              href="https://github.com/jibanbudhathoki/nepali-calendar/tree/master/example"
+              >Expo example ↗</a
+            >
+          </div>
+        </div>
+        <article aria-label="Calendar playground">
+          <div id="modes">
+            <button>Single</button><button>Range</button
+            ><button>Multiple</button><button>Week</button>
+          </div>
+          <div class="bar">
+            <button id="prev" aria-label="Previous">‹</button
+            ><strong id="heading"></strong
+            ><button id="next" aria-label="Next">›</button>
+          </div>
+          <div class="grid" id="grid"></div>
+          <div class="controls">
+            <button id="now">Today</button
+            ><label><input type="checkbox" id="hol" checked /> Holidays</label
+            ><button id="lang">नेपाली</button>
+          </div>
+          <div id="result" aria-live="polite"></div>
+        </article>
+      </section>
+      <section id="guide">
+        <div>
+          <span class="eyebrow">01 / INSTALL</span>
+          <h2>Add the package</h2>
+          <p>
+            Run this in your React Native project. GitHub serves the compiled
+            library with TypeScript types.
+          </p>
+        </div>
+        <div>
+          <div class="snippet">
+            <button class="copy">Copy</button>
+            <pre>npm install github:jibanbudhathoki/nepali-calendar#v0.2.0</pre>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow">02 / RENDER</span>
+          <h2>Choose a picker</h2>
+          <p>
+            Switch modes or languages in the playground to update this example.
+            The preview uses the same calendar math as the mobile library.
+          </p>
+          <a href="#">Back to playground ↑</a>
+        </div>
+        <div>
+          <div class="snippet">
+            <button class="copy">Copy</button>
+            <pre id="sample"></pre>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow">03 / CONVERT</span>
+          <h2>Check a date</h2>
+          <p>
+            Enter BS dates with English or Nepali digits. Conversion supports
+            2000–2090 BS.
+          </p>
+        </div>
+        <div class="form">
+          <label for="manual">Bikram Sambat · YYYY-MM-DD</label
+          ><input id="manual" placeholder="२०८३-०१-०१" /><output
+            id="converted"
+            aria-live="polite"
+          ></output>
+        </div>
+      </section>
+      <section class="reference">
+        <h2>Component guide</h2>
+        <details>
+          <summary>Swipe navigation</summary>
+          <p>
+            For Expo, install matching native dependencies and wrap your
+            calendar in SwipeProvider. Reanimated 4 needs the New Architecture.
+          </p>
+          <div class="snippet">
+            <button class="copy">Copy</button>
+            <pre>
+npx expo install react-native-reanimated react-native-worklets</pre>
+          </div>
+          <pre>
+import { SwipeProvider } from '@jiban/nepali-calendar/animated';
+import { NepaliCalendar } from '@jiban/nepali-calendar';
+
+export default function App() {
+  return &lt;SwipeProvider&gt;&lt;NepaliCalendar /&gt;&lt;/SwipeProvider&gt;;
+}</pre>
+        </details>
+        <details>
+          <summary>Events and festivals</summary>
+          <p>
+            Custom events are BS dates. The optional 2083 BS calendar uses the
+            <a
+              href="https://www.nrb.org.np/contents/uploads/2026/03/Holiday-List-2083-English.pdf"
+              >Nepal Rastra Bank list</a
+            >. Markers indicate observances, including regional dates. They do
+            not block selection.
+          </p>
+          <pre>
+&lt;NepaliCalendar showHolidays events={[
+  { date: {year: 2083, month: 1, day: 1}, title: 'Launch', color: '#C34C30' }
+]} /&gt;</pre>
+        </details>
+        <details>
+          <summary>Manual input and bottom sheet</summary>
+          <p>
+            Import NepaliDateInput and NepaliCalendarSheet from the main
+            package. Use a boolean state variable for visibility. The sheet
+            closes after selection and on Android back.
+          </p>
+          <pre>
+&lt;NepaliDateInput language="ne" onChange={d =&gt; setDate(d.bs)} /&gt;
+&lt;NepaliCalendarSheet visible={open} onClose={() =&gt; setOpen(false)}
+  onDateSelect={d =&gt; setDate(d.bs)} /&gt;</pre>
+        </details>
+        <details>
+          <summary>Dates, limits and data sources</summary>
+          <p>
+            Dates are one-based objects with year, month and day. Weeks start on
+            Sunday. Today uses Asia/Kathmandu. The MIT-licensed community
+            <a href="NOTICE.txt">month data</a> may change for future years.
+            Check dates against official publications for critical deadlines.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      Nepali Calendar · MIT &nbsp; / &nbsp;
+      <a href="https://github.com/jibanbudhathoki">Jiban Budhathoki</a>
+    </footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

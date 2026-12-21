@@ -57,3 +57,20 @@ it("aligns all month grids Sunday first", () => {
       expect(grid.every((d, i) => !d || d.weekday === i % 7)).toBe(true);
     }
 });
+
+import { parseBS, holidays2083, weekGrid } from "../src/core";
+it("parses Nepali numerals and rejects malformed or unsupported dates", () => {
+  expect(parseBS("२०८३/१/२")).toEqual({ year: 2083, month: 1, day: 2 });
+  for (const s of ["2083/1-1", "2091-01-01", "2083-01-32", "2083-01-01x"])
+    expect(parseBS(s)).toBeNull();
+  expect(weekGrid(minDate)[0]).toBeNull();
+  expect(weekGrid(maxDate)).toHaveLength(7);
+});
+it("limits festival data to the published year", () => {
+  expect(holidays2083.filter((h) => h.en === "Dashain")).toHaveLength(7);
+  expect(holidays2083.filter((h) => h.en === "Tihar")).toHaveLength(5);
+  for (const { ad } of holidays2083) {
+    const [year, month, day] = ad.split("-").map(Number);
+    expect(adToBs({ year, month, day }).year).toBe(2083);
+  }
+});

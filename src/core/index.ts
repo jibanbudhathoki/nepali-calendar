@@ -142,3 +142,23 @@ export function monthGrid(year: number, month: number) {
     },
   );
 }
+
+export { holidays2083 } from "./holidays";
+/** Accept ASCII and Devanagari digits with consistent separators. */
+export function parseBS(input: string): CivilDate | null {
+  const raw = input
+    .trim()
+    .replace(/[०-९]/g, (ch) => String("०१२३४५६७८९".indexOf(ch)));
+  const m = /^(\d{4})([-/.])(\d{1,2})\2(\d{1,2})$/.exec(raw);
+  if (!m) return null;
+  const d = { year: +m[1], month: +m[3], day: +m[4] };
+  return isValidBS(d) ? d : null;
+}
+export function weekGrid(anchor: CivilDate) {
+  const sunday = ordinal(anchor) - describeDate(anchor).weekday;
+  return Array.from({ length: 7 }, (_, i) =>
+    sunday + i < 0 || sunday + i >= totalDays
+      ? null
+      : describeDate(fromOrdinal(sunday + i)),
+  );
+}

@@ -1,6 +1,6 @@
 {
   "name": "@jiban/nepali-calendar",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "description": "Offline Bikram Sambat calendar and date pickers for React Native and Expo",
   "main": "./dist/module/index.js",
@@ -14,7 +14,11 @@
       "types": "./dist/typescript/core/index.d.ts",
       "default": "./dist/module/core/index.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./animated": {
+      "types": "./dist/typescript/animated.d.ts",
+      "default": "./dist/module/animated.js"
+    }
   },
   "files": [
     "dist",
@@ -23,7 +27,7 @@
   ],
   "sideEffects": false,
   "scripts": {
-    "compile": "bob build",
+    "compile": "bob build && node scripts/docs.mjs",
     "test": "vitest run tests/core.test.ts && jest --runInBand",
     "check": "tsc --noEmit",
     "format": "prettier --write src tests example/App.tsx package.json"
@@ -43,7 +47,9 @@
   },
   "peerDependencies": {
     "react": ">=19",
-    "react-native": ">=0.79"
+    "react-native": ">=0.79",
+    "react-native-reanimated": "^4.1.0",
+    "react-native-worklets": ">=0.5.0"
   },
   "peerDependenciesMeta": {
     "react": {
@@ -51,25 +57,37 @@
     },
     "react-native": {
       "optional": true
+    },
+    "react-native-reanimated": {
+      "optional": true
+    },
+    "react-native-worklets": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@babel/core": "^7.28.0",
+    "@react-native/babel-preset": "0.81.5",
+    "@testing-library/react-native": "13.3.3",
+    "@types/react": "^19.1.0",
+    "babel-jest": "29.7.0",
+    "jest": "29.7.0",
+    "prettier": "^3.6.2",
     "react": "19.1.0",
     "react-native": "0.81.5",
-    "@types/react": "^19.1.0",
     "react-native-builder-bob": "0.44.2",
-    "typescript": "~5.9.3",
-    "vitest": "^3.2.6",
-    "prettier": "^3.6.2",
-    "jest": "29.7.0",
-    "@testing-library/react-native": "13.3.3",
+    "react-native-reanimated": "~4.1.7",
+    "react-native-worklets": "0.5.1",
     "react-test-renderer": "19.1.0",
-    "@react-native/babel-preset": "0.81.5",
-    "@babel/core": "^7.28.0",
-    "babel-jest": "29.7.0"
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.6"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jibanbudhathoki/nepali-calendar.git"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://jibanbudhathoki.github.io/nepali-calendar/"
 }

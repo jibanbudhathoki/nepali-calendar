@@ -7,10 +7,55 @@ Offline Bikram Sambat calendar, date picker and range picker for React Native an
 Run this in an existing Expo or React Native app with Git installed.
 
 ```sh
-npm install github:jibanbudhathoki/nepali-calendar#v0.1.0
+npm install github:jibanbudhathoki/nepali-calendar#v0.2.0
 ```
 
 For the latest development commit use `npm install github:jibanbudhathoki/nepali-calendar`. The import name is always `@jiban/nepali-calendar`. No npm registry publication, native linking, postinstall compilation or network access at runtime is needed. The example targets React 19.1, React Native 0.81.5 and Expo SDK 54. Use a runtime with Intl support for Asia/Kathmandu.
+
+[Interactive documentation and playground](https://jibanbudhathoki.github.io/nepali-calendar/) · [Expo example](example/App.tsx)
+
+## New in 0.2.0
+
+All components below come from `@jiban/nepali-calendar` except the opt-in swipe provider. Existing 0.1.0 imports keep working.
+
+| Component | Usage |
+| --- | --- |
+| NepaliMultiDatePicker | Tap to toggle individual days. Controlled value is an array of BS dates. onChange returns sorted BS dates. |
+| NepaliWeekCalendar | Sunday-first 7-day view with previous and next week controls. Same onDateSelect callback as NepaliCalendar. |
+| NepaliDateInput | Enter 2083-01-01 or २०८३/०१/०१. Validation runs on end editing. onChange receives a CalendarDate. Use onClear for blank input. |
+| NepaliCalendarSheet | Supply visible and onClose. Selecting a day calls onDateSelect and closes the sheet. |
+
+```tsx
+import { NepaliMultiDatePicker } from '@jiban/nepali-calendar';
+
+export default function LeavePlanner() {
+  return (
+    <NepaliMultiDatePicker
+      language="ne"
+      showHolidays
+      events={[{ date: { year: 2083, month: 1, day: 1 }, title: 'Team lunch', color: '#09705C' }]}
+      onChange={dates => console.log(dates)}
+    />
+  );
+}
+```
+
+Each day displays up to three dots. All labels are listed below the grid and provided in the day accessibility label. Custom renderDay receives events. showHolidays includes selected fixed-date observances for 2083 BS from the [Nepal Rastra Bank calendar](https://www.nrb.org.np/contents/uploads/2026/03/Holiday-List-2083-English.pdf). Regional and community observances are included. It is not a nationwide closure list. Other years, dates pending announcements, and lunar calculations are excluded. Dates remain selectable.
+
+### Optional horizontal swipes
+
+Install matching native dependencies in a New Architecture Expo app with `npx expo install react-native-reanimated react-native-worklets`. For bare React Native, configure Reanimated 4 and Worklets per their installation guide. Rebuild the native app if needed.
+
+```tsx
+import { SwipeProvider } from '@jiban/nepali-calendar/animated';
+import { NepaliWeekCalendar } from '@jiban/nepali-calendar';
+
+export default function Schedule() {
+  return <SwipeProvider><NepaliWeekCalendar showHolidays /></SwipeProvider>;
+}
+```
+
+Swipe left or right by at least 48 points to navigate. Reduced motion disables translation. The main and core entry points have no dependency on Reanimated.
 
 ## Select a day
 
@@ -89,7 +134,7 @@ Months and days are one-based. Weekdays run from Sunday (0) to Saturday (6). Pla
 
 The table covers 2000-01-01 through 2090-12-30 BS (1943-04-14 through 2034-04-13 AD). Month lengths are adapted from [nepali-date-converter 3.4.2](https://www.npmjs.com/package/nepali-date-converter/v/3.4.2), MIT, Subesh Bhandari. See NOTICE. Tests check all 33,238 round trips and 1,092 month grids. Selected dates are cross-checked against [Hamro Patro](https://www.hamropatro.com/calendar/2083/9?d=2083-9-6) and the [2083 month table](https://englishnepalidate.com/calendar/2083/).
 
-This is a community dataset. Round trips cannot establish historical accuracy. Future month lengths may change. Check applicable dates against [published Panchanga](https://www.npns.gov.np/) before relying on them for deadlines. Holidays, lunar dates and festivals are outside this release.
+This is a community dataset. Round trips cannot establish historical accuracy. Future month lengths may change. Check applicable dates against [published Panchanga](https://www.npns.gov.np/) before relying on them for deadlines.
 
 ## Run the example
 

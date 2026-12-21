@@ -52,4 +52,8 @@ export declare function differenceInDays(a: CivilDate, b: CivilDate): number;
 export declare function addMonths(d: CivilDate, n: number): CivilDate;
 export declare function describeDate(bs: CivilDate): CalendarDate;
 export declare function monthGrid(year: number, month: number): (CalendarDate | null)[];
+export { holidays2083 } from "./holidays.js";
+/** Accept ASCII and Devanagari digits with consistent separators. */
+export declare function parseBS(input: string): CivilDate | null;
+export declare function weekGrid(anchor: CivilDate): (CalendarDate | null)[];
 //# sourceMappingURL=index.d.ts.map
