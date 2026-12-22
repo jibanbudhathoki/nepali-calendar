@@ -49,27 +49,13 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Renumber historical releases and publish the tested revision
+      - name: Publish the tested revision
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           api="repos/$GH_REPO"
-          renumber() {
-            local old="$1" new="$2" sha="$3" id
-            test "$(gh api "$api/git/ref/tags/$old" --jq .object.sha)" = "$sha"
-            if ! gh api "$api/git/ref/tags/$new" --silent 2>/dev/null; then
-              gh api "$api/git/refs" -f ref="refs/tags/$new" -f sha="$sha" --silent
-            fi
-            test "$(gh api "$api/git/ref/tags/$new" --jq .object.sha)" = "$sha"
-            if ! gh api "$api/releases/tags/$new" --silent 2>/dev/null; then
-              id=$(gh api "$api/releases/tags/$old" --jq .id)
-              gh api --method PATCH "$api/releases/$id" -f tag_name="$new" -f name="Nepali Calendar $new" --silent
-            fi
-          }
-          renumber v0.1.0 v1.0.0 94f133fb708f12362682a9cb75eb9b7981dfbeff
-          renumber v0.2.0 v2.0.0 006fa444203eb707ea05853a2c7d6e9e8a742a3f
           if ! gh release view v2.0.3 >/dev/null 2>&1; then
             gh release create v2.0.3 --latest --target "$GITHUB_SHA" --title 'Nepali Calendar v2.0.3' --notes 'React, Next.js, React Native and Expo now share year, month and day selection and a custom picker hook. The date engine supports Node 18 with ESM and CommonJS.
 
