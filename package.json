@@ -33,6 +33,7 @@
   "files": [
     "dist",
     "NOTICE",
+    "docs/calendar-data.md",
     "LICENSE",
     "android",
     "ios",

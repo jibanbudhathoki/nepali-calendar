@@ -1,6 +1,7 @@
 // Dated Hamro Patro listings. See docs/calendar-data.md for coverage.
 // Ordinal -> English label, Nepali label, calendar holiday marker.
 export const listings: Record<number, [string, string, 0 | 1][]> = {
+  2867: [["Proclamation of democracy in Nepal", "नेपालमा प्रजातन्त्रको घोषणा", 0]],
   27394: [["Nepali New Year / Mesh Sankranti / Biska Jatra", "नयाँ वर्ष / मेष सङ्क्रान्ति / बिस्का जात्रा", 1]],
   27396: [["Mother's Day", "आमाको मुख हेर्ने दिन", 0]],
   27398: [["International Day For Monuments and Sites", "विश्व सम्पदा दिवस", 0], ["Akshaya Tritiya/ Parshuram Jayanti", "अक्षय तृतीया / परशुराम जयन्ती", 0]],

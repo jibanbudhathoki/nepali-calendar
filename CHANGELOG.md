@@ -1,6 +1,8 @@
 # Changelog
 
-## 2.0.1 (unreleased)
+## 2.0.1
+
+- Added observancesFor and native equivalents with 3,360 dated entries. Coverage is partial.
 
 - Rebuilt the offline engine with civil Gregorian arithmetic and a direct BS day index.
 - Extended date selection through 2100 BS across platforms. Rebuilt the month table from dated observations. Verify stored conversions before migrating.

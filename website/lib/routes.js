@@ -1,7 +1,7 @@
 export const root = "/nepali-calendar";
 export const site = "https://jibanbudhathoki.github.io" + root;
 export const repo = "https://github.com/jibanbudhathoki/nepali-calendar";
-export const versions = ["2.0.0", "1.0.0"];
+export const versions = ["2.0.1", "2.0.0", "1.0.0"];
 export const latest = versions[0];
 export const groups = {
   "Get started": ["guides", "installation", "core"],
@@ -50,6 +50,6 @@ export const legacy = [
   "versions",
   "about",
 ];
-export const supports = (slug, v) => v === latest || legacy.includes(slug);
+export const supports = (slug, v) => v !== "1.0.0" || legacy.includes(slug);
 export const pathFor = (slug, v = latest) =>
   root + "/v" + v + "/" + (slug === "home" ? "" : slug + "/");

@@ -45,6 +45,16 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         run: |
           cd "$RUNNER_TEMP/consumer"
+          # Exercise only APIs shared with the older pinned releases.
+          cat > test/calendar_test.dart <<'END'
+          import 'package:flutter_test/flutter_test.dart';
+          import 'package:nepali_calendar/nepali_calendar.dart';
+          void main() {
+            test('legacy consumer', () {
+              expect(BsDate(2083, 1, 1).ad.year, 2026);
+            });
+          }
+          END
           for ref in v2.0.0 v3.0.0; do
             sed -i "s/^      ref: .*/      ref: $ref/" pubspec.yaml
             rm -f pubspec.lock
@@ -117,3 +127,38 @@ jobs:
         with:
           name: dotnet
           path: packages/*.nupkg
+  swift-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Swift dates and observances independently of simulator availability
+        working-directory: ios/Sources/NepaliCalendar
+        run: |
+          cat > "$RUNNER_TEMP/main.swift" <<'SWIFT'
+          import Foundation
+          for i in 0..<36890 {
+              let date = BsDate(ordinal: i)!
+              precondition(BsDate(ad: date.ad) == date)
+          }
+          precondition(BsDate(2083,1,1)!.calendarObservances().count == 3)
+          SWIFT
+          swiftc Table.swift BsDate.swift "$RUNNER_TEMP/main.swift" -o "$RUNNER_TEMP/check-core"
+          "$RUNNER_TEMP/check-core"
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && github.repository == 'jibanbudhathoki/nepali-calendar' && github.event.head_commit.message == 'Release np-calendar 2.0.1 with dated festival listings and versioned guides'
+    needs: [android, dotnet, flutter, swift-core]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+      - working-directory: packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum *.aar *.nupkg > SHA256SUMS.txt
+          gh release create v2.0.1 --target "$GITHUB_SHA" --latest --title 'Nepali Calendar v2.0.1' --notes 'Offline conversion covers BS 2000–2100 using Hamro Patro month boundaries. Future dates are projections. The 3,360 event listings cover 2075–2083 BS plus one historical entry in 2007 BS. Missing data does not establish a working day. Government holiday scopes cover selected 2083 notices only. See [sources and limits](https://github.com/jibanbudhathoki/nepali-calendar/blob/v2.0.1/docs/calendar-data.md). Flutter and Swift can pin v2.0.1.' *.aar *.nupkg SHA256SUMS.txt

@@ -1,6 +1,6 @@
 # C# and Blazor
 
-Use a .NET 8 ASP.NET Core or Blazor Web App with the ASP.NET Core shared framework. Build the development package with `dotnet pack dotnet/NepaliCalendar -c Release -o packages` from the repository root. Run from your app directory.
+Use a .NET 8 ASP.NET Core or Blazor Web App with the ASP.NET Core shared framework. Download the release .nupkg into a packages directory. Run from your app directory.
 
 ```sh
 dotnet add package JibanBudhathoki.NepaliCalendar --version 2.0.1 --source ./packages

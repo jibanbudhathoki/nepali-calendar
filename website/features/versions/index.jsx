@@ -8,6 +8,8 @@ export default function Versions() {
       </h2>
       <p>
         {ver === latest
+          ? "Offline conversion through 2100 BS and bilingual festival listings for 2075–2083 BS."
+          : ver === "2.0.0"
           ? "Web, mobile and native platform packages, multiple selection, events and customizable controls."
           : "Original React Native, Expo and JavaScript APIs with single and range pickers."}
       </p>

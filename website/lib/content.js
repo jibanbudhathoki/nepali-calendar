@@ -65,7 +65,7 @@ export function content(slug, v) {
     return parse(
       headings[slug] +
         "\n\n" +
-        source
+        source.replaceAll("2.0.1", v).replaceAll("2100-12-31", v === latest ? "2100-12-31" : "2090-12-30")
           .replace(
             "In an Activity,",
             "## Display the calendar\n\nIn an Activity,",
@@ -78,7 +78,7 @@ export function content(slug, v) {
       v,
     );
   }
-  const historic = "features/" + slug + "/v1.md";
+  const historic = "features/" + slug + (v === "1.0.0" ? "/v1.md" : "/v2.md");
   const source = read(
     v !== latest && fs.existsSync(historic)
       ? historic

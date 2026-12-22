@@ -22,7 +22,7 @@ export default function Article({ slug, v, blocks }) {
   const at = order.indexOf(slug);
   const headings = blocks.filter((b) => b.kind === "heading");
   const downloads = {
-    dotnet: "JibanBudhathoki.NepaliCalendar.2.0.0.nupkg",
+    dotnet: `JibanBudhathoki.NepaliCalendar.${v}.nupkg`,
     android: "calendar-release.aar",
   };
   return (

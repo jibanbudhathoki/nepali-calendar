@@ -183,7 +183,7 @@ it("separates source festivals from government closures", () => {
       expect(holidaysFor(date, "national")).toEqual([]);
     }
   }
-  expect([count, flags]).toEqual([3359, 416]);
+  expect([count, flags]).toEqual([3360, 416]);
   expect(observancesFor({ year: 2083, month: 1, day: 1 })).toContainEqual({
     en: "Mesh Sankranti",
     ne: "मेष सङ्क्रान्ति",

@@ -24,4 +24,4 @@ console.log(iso(addDays(last, 1))) // 2083-02-01
 
 ## Supported dates
 
-The offline table covers 2000-01-01 to 2090-12-30 BS. Reject dates outside the table before conversion. Round-trip tests check internal consistency across 33,238 days. The table has not been independently verified against every official calendar.
+The offline table covers 2000-01-01 to 2100-12-31 BS. Reject dates outside the table before conversion. Round-trip tests check internal consistency across 36,890 days. The table has not been independently verified against every official calendar.

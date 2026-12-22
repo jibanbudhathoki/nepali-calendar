@@ -6,15 +6,15 @@ import Demo from "../../components/Demo";
 import { latest, pathFor } from "../../lib/routes";
 import { descriptions } from "../../lib/descriptions";
 export default function Home({ v }) {
-  const old = v !== latest;
+  const old = v === "1.0.0";
   const date = useNepalToday();
-  const command = "npm i np-calendar" + (old ? "@" + v : "");
+  const command = "npm i np-calendar" + (v !== latest ? "@" + v : "");
   return (
     <main id="main" className="wrap">
       <section className="hero grid min-w-0 items-center min-[841px]:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
         <div>
           <a className="micro release" href={pathFor("versions", v)}>
-            <i />v{v} · {old ? "Previous" : "Latest"} release{" "}
+            <i />v{v} · {v !== latest ? "Previous" : "Latest"} release{" "}
             <Icon name="up" size={14} />
           </a>
           <h1>
@@ -37,7 +37,7 @@ export default function Home({ v }) {
             <a className="primary" href={pathFor("installation", v)}>
               Get started <Icon name="arrow" />
             </a>
-            <a href={pathFor(old ? "guides" : "playground", v)}>
+            <a href={pathFor(v !== latest ? "guides" : "playground", v)}>
               {old ? "Browse guides" : "Open playground"}{" "}
               <Icon name="up" size={16} />
             </a>

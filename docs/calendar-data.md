@@ -1,4 +1,4 @@
-# Calendar data for the 2.0.1 development branch
+# Calendar data for the 2.0.1
 
 ## What the dates mean
 
@@ -39,4 +39,14 @@ const all = holidaysFor(day)
 const national = holidaysFor(day, 'national')
 ```
 
-Scope filters match exactly. Multiple records may share a day. Labels clarify regional and community restrictions. A missing record means no data for that date. Only 2083 has holiday coverage. Weekly rest days, dates awaiting announcements, many local closures and office-specific schedules are excluded. Use app events for local additions. Add each new year's dated decisions separately and verify their weekdays and any subsequent amendments.
+Scope filters match exactly. Multiple records may share a day. Labels clarify regional and community restrictions. A missing record means no data for that date. Only 2083 has scoped government records. Weekly rest days, dates awaiting announcements, many local closures and office-specific schedules are excluded. Use app events for local additions. Add each new year's dated decisions separately and verify their weekdays and any subsequent amendments.
+
+## Festival and observance snapshot
+
+On December 22, 2026 we checked 404 public calendar views (months 2, 5, 8 and 11 with their neighbors) against all 36,890 BS dates. The [record table](../src/data/listings.ts) stores dated event names and flags by zero-based day index. We normalized whitespace, collapsed duplicate entries on the same date and translated the single historical entry into English. We did not project festivals into other years.
+
+There are 3,360 entries on 2,031 dates. 416 entries carry a calendar holiday flag. There is one historical entry for 7 Falgun 2007. All other entries are in 2075–2083 BS. No entries were found for 2000–2006, 2008–2074 or 2084–2100. Even the populated years can have gaps. An empty result never guarantees a working day.
+
+Use `observancesFor(date)` to get all listed events, including commemorations. Its isHoliday flag reflects Hamro Patro and makes no claim about legal scope. For 2075–2082, `holidaysFor` returns marked entries with scope `calendar`. For 2083 it keeps the separately curated government register above. To see the source flags in 2083, filter the observances directly.
+
+Native label lookups are observancesFor in Flutter, observances in Kotlin, calendarObservances in Swift and CalendarObservances in C#. Set holidaysOnly to true to filter by the source flag.

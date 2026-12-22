@@ -23,3 +23,7 @@ We test dates in both directions, pay special attention to month boundaries and 
 Nepali Calendar is open source under the MIT License. You can use it in personal and commercial apps. Keep the copyright and license notices when distributing copies or substantial portions of the code.
 
 To report a date error, share the BS date, the AD date you expected and the source you checked. For a picker issue, include your platform, package version and a small example. You can also contribute translations, tests and fixes on GitHub.
+
+## Where the dates come from
+
+Version 2.0.1 converts dates offline with our own engine. We calculated month lengths from Hamro Patro dates for 2000–2100 BS. Future dates may change. The festival list covers 2075–2083 BS plus one historical entry in 2007 BS, with selected government holiday notices for 2083. Check local announcements before planning a closure.

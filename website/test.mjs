@@ -51,7 +51,7 @@ try {
     ),
   );
   await footer.getByText("About Us").click();
-  await page.waitForURL("**/v2.0.0/about/");
+  await page.waitForURL("**/v2.0.1/about/");
   assert.equal(await page.locator("h1").innerText(), "About Us");
   const checkCreator = async () => {
     const card = page.locator(".creator");
@@ -92,7 +92,7 @@ try {
   assert.match(await page.locator(".today-line").innerText(), /७ पुस २०८३/);
   await click("Toggle light and dark theme");
   await page.getByRole("link", { name: "Get started", exact: true }).click();
-  await page.waitForURL("**/v2.0.0/installation/");
+  await page.waitForURL("**/v2.0.1/installation/");
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   await page.locator("article .icon").first().click();
   assert.equal(
@@ -174,7 +174,7 @@ try {
   if (process.env.CAPTURE) await page.screenshot({ path: "/tmp/phone.png" });
   await click("Open navigation");
   await page.getByRole("dialog").getByText("Guides", { exact: true }).click();
-  await page.waitForURL("**/v2.0.0/guides/");
+  await page.waitForURL("**/v2.0.1/guides/");
   for (const [path, count, width] of [
     ["v1.0.0/", 3, 1440],
     ["", 9, 320],

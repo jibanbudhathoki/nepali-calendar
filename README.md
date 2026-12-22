@@ -1,10 +1,10 @@
 # Nepali Calendar · नेपाली पात्रो
 
-Offline Bikram Sambat calendars for Flutter, React, Next.js, React Native, Expo, Kotlin, SwiftUI and Blazor, with a framework-independent date engine. All UI entry points support English and Nepali, Devanagari numerals, Gregorian day labels, dark mode, events, selected 2083 BS holidays and custom cells.
+Offline Bikram Sambat calendars for Flutter, React, Next.js, React Native, Expo, Kotlin, SwiftUI and Blazor, with a framework-independent date engine. All UI entry points support English and Nepali, Devanagari numerals, Gregorian day labels, dark mode, events, partial holiday coverage and custom cells.
 
 [Guides](https://jibanbudhathoki.github.io/nepali-calendar/guides/) · [Playground](https://jibanbudhathoki.github.io/nepali-calendar/playground/) · [React and Next.js examples](example/web) · [Mobile example](example/App.tsx) · [Changelog](CHANGELOG.md)
 
-**Development branch for 2.0.1.** The npm command below installs the published release. To test the new engine, run `npm i github:jibanbudhathoki/nepali-calendar#v2.0.1-development`.
+**2.0.1** extends offline conversion through 2100 BS. The [event register](docs/calendar-data.md) has partial coverage. Check stored dates when upgrading.
 
 ## Install from npm
 
@@ -12,16 +12,16 @@ Offline Bikram Sambat calendars for Flutter, React, Next.js, React Native, Expo,
 npm i np-calendar
 ```
 
-A fresh install uses the [latest npm release](https://www.npmjs.com/package/np-calendar), currently **2.0.0**. To upgrade an existing project explicitly, run `npm i np-calendar@latest`. Commit your lockfile to keep installs reproducible.
+A fresh install uses the [latest npm release](https://www.npmjs.com/package/np-calendar). To upgrade an existing project explicitly, run `npm i np-calendar@latest`. Commit your lockfile to keep installs reproducible.
 
 - `npm i np-calendar@1.0.0` installs the original React Native and Expo components and date engine.
 - `npm i np-calendar@2.0.0` adds React and Next.js support and includes the platform sources.
 
 When migrating from the scoped package or GitHub alias, update imports to `np-calendar` and its subpaths. Remove the old dependency after migrating. The GitHub release includes the platform packages and installation guides below.
 
-## Platform packages · v2.0.0
+## Platform packages · v2.0.1
 
-[Flutter guide](flutter/README.md) · [Kotlin AAR](android/README.md) · [Swift Package](ios/README.md) · [C# and Blazor](dotnet/README.md) · [Release downloads](https://github.com/jibanbudhathoki/nepali-calendar/releases/tag/v2.0.0)
+[Flutter guide](flutter/README.md) · [Kotlin AAR](android/README.md) · [Swift Package](ios/README.md) · [C# and Blazor](dotnet/README.md) · [Release downloads](https://github.com/jibanbudhathoki/nepali-calendar/releases/tag/v2.0.1)
 
 In a Flutter app, add this dependency to pubspec.yaml and run `flutter pub get`.
 
@@ -30,7 +30,7 @@ dependencies:
   nepali_calendar:
     git:
       url: https://github.com/jibanbudhathoki/nepali-calendar.git
-      ref: v2.0.0
+      ref: v2.0.1
       path: flutter
 ```
 
@@ -129,7 +129,7 @@ export default function LeavePlanner() {
 }
 ```
 
-Each day displays up to three dots. All labels are listed below the grid and provided in the day accessibility label. Custom renderDay receives events. showHolidays displays selected 2083 BS observances. Use `holidaysFor(date, 'national')` from `np-calendar/core` for the national subset. Other years have no holiday data. Dates remain selectable.
+Each day displays up to three dots. All labels are listed below the grid and provided in the day accessibility label. Custom renderDay receives events. Use `observancesFor(date)` from `np-calendar/core` for the 3,360 dated listings in 2075–2083 BS and one historical date in 2007 BS (included in the total). Each record has en, ne and isHoliday. The flag does not establish a national holiday. The showHolidays prop uses calendar holiday flags for 2075–2082 and selected government notices for 2083. Use `holidaysFor(date, 'national')` for the national subset in 2083. Missing data does not mean a working day. Dates remain selectable.
 
 ### Optional horizontal swipes
 
@@ -249,4 +249,4 @@ MIT © 2026 Jiban Budhathoki. See LICENSE and NOTICE.
 - **.NET** · C# and Blazor on .NET 8
 - **Date engine** · JavaScript and TypeScript, including Node.js 18+
 
-[Platform guides](https://jibanbudhathoki.github.io/nepali-calendar/v2.0.0/guides/) · [Previous version](https://jibanbudhathoki.github.io/nepali-calendar/v1.0.0/guides/) · [Contributing](CONTRIBUTING.md)
+[Platform guides](https://jibanbudhathoki.github.io/nepali-calendar/v2.0.1/guides/) · [Previous version](https://jibanbudhathoki.github.io/nepali-calendar/v2.0.0/guides/) · [Contributing](CONTRIBUTING.md)

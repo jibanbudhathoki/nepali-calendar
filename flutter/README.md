@@ -13,7 +13,7 @@ dependencies:
   nepali_calendar:
     git:
       url: https://github.com/jibanbudhathoki/nepali-calendar.git
-      ref: v2.0.1-development
+      ref: v2.0.1
       path: flutter
 ```
 
