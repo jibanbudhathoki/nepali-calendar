@@ -1,0 +1,264 @@
+import { useRef, useState, useEffect } from "react";
+import {
+  root,
+  repo,
+  names,
+  versions,
+  latest,
+  groups,
+  supports,
+  pathFor,
+} from "../lib/routes";
+const icons = {
+  arrow: "M5 12h14m-6-6 6 6-6 6",
+  up: "M6 18 18 6M6 6h12v12",
+  copy: "M9 9h11v12H9z M5 15H3V3h11v2",
+  done: "M4 12l5 5L20 6",
+  menu: "M3 6h18M3 12h18M3 18h18",
+  close: "M5 5l14 14M5 19 19 5",
+  moon: "M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z",
+  sun: "M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4",
+  search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6",
+  down: "m6 9 6 6 6-6",
+  book: "M12 20Q7 17 2 19V4q5-2 10 1 5-3 10-1v15q-5-2-10 1V5",
+  terminal: "M4 5l7 7-7 7m9 0h8",
+  layers: "m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
+  code: "m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18",
+};
+export function Icon({ name, size = 18 }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={icons[name]} />
+    </svg>
+  );
+}
+export function Copy({ text }) {
+  const [state, set] = useState("");
+  return (
+    <button
+      type="button"
+      className="icon"
+      aria-label={state || "Copy code"}
+      title={state || "Copy code"}
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(text);
+          set("Copied");
+        } catch {
+          set("Select code to copy");
+        }
+        setTimeout(() => set(""), 1900);
+      }}
+    >
+      <Icon name={state === "Copied" ? "done" : "copy"} size={16} />
+      {state && (
+        <span className="tip" role="status">
+          {state}
+        </span>
+      )}
+    </button>
+  );
+}
+export function Logo({ v }) {
+  return (
+    <a className="brand" href={pathFor("home", v)}>
+      <svg width="29" height="31" viewBox="0 0 32 34" aria-hidden="true">
+        <rect x="1" y="4" width="30" height="29" rx="6" fill="currentColor" />
+        <path d="M9 1v6M23 1v6" stroke="currentColor" strokeWidth="3" />
+        <path
+          stroke="var(--bg)"
+          strokeWidth="2"
+          d="M5 12h22M10 17v4m6-4v4m6-4v4m-12 3v4m6-4v4"
+        />
+      </svg>
+      Nepali Calendar
+    </a>
+  );
+}
+export function Side({ slug, v }) {
+  return (
+    <nav aria-label="Guide navigation">
+      {Object.entries(groups).map(([group, items]) => {
+        const links = items.filter((s) => supports(s, v));
+        return (
+          links.length > 0 && (
+            <section key={group}>
+              <strong>{group}</strong>
+              {links.map((s) => (
+                <a
+                  key={s}
+                  href={pathFor(s, v)}
+                  aria-current={slug === s ? "page" : undefined}
+                >
+                  {names[s]}
+                </a>
+              ))}
+            </section>
+          )
+        );
+      })}
+    </nav>
+  );
+}
+export function Header({ slug, v }) {
+  const search = useRef(null),
+    menu = useRef(null);
+  const [q, set] = useState("");
+  useEffect(() => {
+    function keys(e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        search.current.showModal();
+      }
+    }
+    window.addEventListener("keydown", keys);
+    return () => window.removeEventListener("keydown", keys);
+  }, []);
+  const results = Object.keys(names).filter(
+    (s) =>
+      supports(s, v) &&
+      [names[s], s, keywords[s]]
+        .join(" ")
+        .toLowerCase()
+        .includes(q.trim().toLowerCase()),
+  );
+  return (
+    <header>
+      <div className="wrap bar">
+        <Logo v={v} />
+        <label className="version">
+          <select
+            aria-label="Documentation version"
+            value={v}
+            onChange={(e) => {
+              const next = e.target.value;
+              location.href = pathFor(
+                supports(slug, next) ? slug : "guides",
+                next,
+              );
+            }}
+          >
+            {versions.map((x) => (
+              <option key={x} value={x}>
+                v{x}
+              </option>
+            ))}
+          </select>
+          <Icon name="down" size={14} />
+        </label>
+        <nav className="toplinks">
+          {["guides", "playground", "versions"]
+            .filter((s) => supports(s, v))
+            .map((s) => (
+              <a
+                key={s}
+                href={pathFor(s, v)}
+                aria-current={slug === s ? "page" : undefined}
+              >
+                {names[s]}
+              </a>
+            ))}
+          <a href={repo}>
+            GitHub <Icon name="up" size={13} />
+          </a>
+        </nav>
+        <button
+          aria-label="Search guides"
+          className="icon"
+          onClick={() => search.current.showModal()}
+        >
+          <Icon name="search" size={20} />
+        </button>
+        <button
+          className="icon"
+          aria-label="Toggle light and dark theme"
+          onClick={() => {
+            const el = document.documentElement;
+            const mode = el.dataset.theme === "dark" ? "light" : "dark";
+            el.dataset.theme = mode;
+            try {
+              localStorage.setItem("np-theme", mode);
+            } catch {}
+          }}
+        >
+          <span className="day">
+            <Icon name="moon" size={20} />
+          </span>
+          <span className="night">
+            <Icon name="sun" size={20} />
+          </span>
+        </button>
+        <button
+          className="icon menu"
+          aria-label="Open navigation"
+          onClick={() => menu.current.showModal()}
+        >
+          <Icon name="menu" />
+        </button>
+        <dialog ref={menu} aria-label="Navigation">
+          <button
+            className="icon dismiss"
+            aria-label="Close navigation"
+            onClick={() => menu.current.close()}
+          >
+            <Icon name="close" />
+          </button>
+          <Side slug={slug} v={v} />
+          <a href={repo}>GitHub ↗</a>
+        </dialog>
+        <dialog ref={search} aria-label="Search guides" onClose={() => set("")}>
+          <div className="find">
+            <Icon name="search" />
+            <input
+              aria-label="Search documentation"
+              placeholder={"Search v" + v + " guides"}
+              value={q}
+              onChange={(e) => set(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && results.length)
+                  location.href = pathFor(results[0], v);
+              }}
+            />
+            <button
+              className="icon"
+              aria-label="Close search"
+              onClick={() => search.current.close()}
+            >
+              <Icon name="close" />
+            </button>
+          </div>
+          {results.length ? (
+            results.map((s) => (
+              <a className="result" key={s} href={pathFor(s, v)}>
+                {names[s]}
+                <Icon name="arrow" />
+              </a>
+            ))
+          ) : (
+            <p>No matching guides for v{v}.</p>
+          )}
+        </dialog>
+      </div>
+    </header>
+  );
+}
+const keywords = {
+  core: "BS AD dates convert Gregorian Bikram Sambat arithmetic",
+  installation: "npm install package setup migrate upgrade",
+  mobile: "Android iOS mobile",
+  flutter: "dart material",
+  pickers: "range multi select input sheet weekly month year day",
+  events: "holidays festivals disabled",
+  "custom-ui": "hooks theme style",
+  versions: "releases changelog",
+};

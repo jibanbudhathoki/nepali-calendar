@@ -2,7 +2,7 @@
 
 Offline Bikram Sambat calendars for Flutter, React, Next.js, React Native, Expo, Kotlin, SwiftUI and Blazor, with a framework-independent date engine. All UI entry points support English and Nepali, Devanagari numerals, Gregorian day labels, dark mode, events, selected 2083 BS holidays and custom cells.
 
-[React playground](https://jibanbudhathoki.github.io/nepali-calendar/playground/) · [React and Next.js examples](example/web) · [Mobile example](example/App.tsx) · [Changelog](CHANGELOG.md)
+[Guides](https://jibanbudhathoki.github.io/nepali-calendar/guides/) · [Playground](https://jibanbudhathoki.github.io/nepali-calendar/playground/) · [React and Next.js examples](example/web) · [Mobile example](example/App.tsx) · [Changelog](CHANGELOG.md)
 
 ## Install from npm
 
@@ -239,20 +239,12 @@ Use a compatible Expo client or development build. See [CONTRIBUTING.md](CONTRIB
 
 MIT © 2026 Jiban Budhathoki. See LICENSE and NOTICE.
 
-## Platform support roadmap
+## Platform support
 
-| Platform | Language | Phase | Current support |
-| --- | --- | --- | --- |
-| React Native | TypeScript | 1 | Calendar and pickers for Android and iOS |
-| Expo | TypeScript | 1 | Example app and Android and iOS bundle checks |
-| JavaScript | TypeScript compiled to JavaScript | 1 | Framework-independent math and formatting through `/core` |
-| React.js | TypeScript | 2 | DOM components and Vite example |
-| Next.js | TypeScript | 2 | App Router, client components and server-rendered markup |
-| Flutter | Dart | 3 | Material calendar, pickers, shared controller and custom cells |
-| Native Android | Kotlin | 4 | Native view and dialog, Android 26+ |
-| Native iOS | Swift | 4 | SwiftUI calendar and sheet, iOS 16+ |
-| .NET | C# | 5 | .NET 8 date engine and Blazor Web App picker |
+- **Web** · React and Next.js
+- **Mobile** · React Native, Expo and Flutter
+- **Native** · Android (Kotlin, API 26+) and iOS (SwiftUI, iOS 16+)
+- **.NET** · C# and Blazor on .NET 8
+- **Date engine** · JavaScript and TypeScript, including Node.js 18+
 
-The React and Next.js entry points share a DOM implementation. Neither imports React Native or Reanimated.
-
-See the [source guide](CONTRIBUTING.md) and [changelog](CHANGELOG.md).
+[Platform guides](https://jibanbudhathoki.github.io/nepali-calendar/v2.0.0/guides/) · [Previous version](https://jibanbudhathoki.github.io/nepali-calendar/v1.0.0/guides/) · [Contributing](CONTRIBUTING.md)

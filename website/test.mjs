@@ -1,0 +1,115 @@
+import { chromium } from "playwright-core";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+const local = "http://127.0.0.1:4317/nepali-calendar/";
+const base = process.env.SITE || local;
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
+  args: ["--no-sandbox"],
+});
+try {
+  const context = await browser.newContext({
+    permissions: ["clipboard-read", "clipboard-write"],
+  });
+  const page = await context.newPage();
+  page.setDefaultTimeout(7500);
+  let errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("response", (r) => {
+    if (r.status() >= 400) errors.push(r.url());
+  });
+  const go = async (path) => {
+    const response = await page.goto(base + path);
+    assert.equal(response.status(), 200, path);
+    await page.waitForSelector("h1");
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - innerWidth,
+    );
+    assert.ok(overflow <= 1, path + " overflow " + overflow);
+  };
+  const click = (name) =>
+    page.getByRole("button", { name, exact: true }).click();
+  await go("");
+  if (process.env.CAPTURE) await page.screenshot({ path: "/tmp/home.png" });
+  await click("Nepali");
+  await page.locator(".nc-day").nth(1).click();
+  assert.match(await page.locator(".output").innerText(), /2026-04-15/);
+  await click("Toggle light and dark theme");
+  await page.getByRole("link", { name: "Get started", exact: true }).click();
+  await page.waitForURL("**/v2.0.0/installation/");
+  assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+  await page.locator("article .icon").first().click();
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    "npm i np-calendar",
+  );
+  if (process.env.CAPTURE) await page.screenshot({ path: "/tmp/guide.png" });
+  const version = async (v) =>
+    page.getByLabel("Documentation version").selectOption(v);
+  await version("1.0.0");
+  await page.waitForURL("**/v1.0.0/installation/");
+  assert.equal(await page.locator('.left a[href*="flutter"]').count(), 0);
+  assert.match(await page.locator("pre").first().innerText(), /@1.0.0/);
+  await click("Search guides");
+  await page.getByLabel("Search documentation").fill("Expo");
+  await page.keyboard.press("Enter");
+  await page.waitForURL("**/v1.0.0/expo/");
+  await go("core/");
+  await page.getByLabel("Nepali date").fill("२०८३-०१-०१");
+  assert.match(await page.locator("output").innerText(), /2026-04-14/);
+  await click("AD → BS");
+  assert.match(await page.locator("output").innerText(), /2083-01-01/);
+  await page.getByLabel("Gregorian date").fill("2026-02-30");
+  assert.match(await page.locator("output").innerText(), /Invalid/);
+  await go("flutter/");
+  await version("1.0.0");
+  await page.waitForURL("**/v1.0.0/guides/");
+  await go("playground/");
+  await click("Range");
+  const days = page.locator(".nc-day");
+  await days.nth(3).click();
+  await days.nth(7).click();
+  assert.equal(await page.locator(".output div").count(), 2);
+  await click("Multiple");
+  await days.nth(2).click();
+  await days.nth(5).click();
+  assert.equal(await page.locator(".output div").count(), 2);
+  await click("Week");
+  assert.equal(await days.count(), 7);
+  await click("Fields");
+  assert.equal(await page.locator(".nc select").count(), 3);
+  await click("Input");
+  await page.locator(".nc input").fill("२०८३-०१-०१");
+  await page.locator(".nc input").press("Enter");
+  assert.match(await page.locator(".output").innerText(), /2026-04-14/);
+  await page.setViewportSize({ width: 360, height: 800 });
+  await go("");
+  await click("Toggle light and dark theme");
+  if (process.env.CAPTURE) await page.screenshot({ path: "/tmp/phone.png" });
+  await click("Open navigation");
+  await page.getByRole("dialog").getByText("Guides", { exact: true }).click();
+  await page.waitForURL("**/v2.0.0/guides/");
+  const paths =
+    base === local
+      ? fs
+          .readdirSync("out", { recursive: true })
+          .filter((f) => f.endsWith("index.html") && f !== "404/index.html")
+          .map((f) => f.replace("index.html", ""))
+      : [
+          "",
+          "guides/",
+          "installation/",
+          "v1.0.0/guides/",
+          "v2.0.0/flutter/",
+          "nextjs/",
+        ];
+  for (const path of paths) await go(path);
+  assert.deepEqual(errors, []);
+  console.log(
+    "Passed interactions, theme, versions and mobile widths:",
+    paths.length,
+    "pages",
+  );
+} finally {
+  await browser.close();
+}
