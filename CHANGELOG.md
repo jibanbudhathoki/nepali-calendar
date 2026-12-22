@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.0 · Platform packages · GitHub only
+
+- Added the Flutter library, controller, custom day and trigger builders, Material pickers, weekly grid and example.
+- Added Kotlin Android views, SwiftUI via SwiftPM and .NET 8 with a Blazor picker.
+- Shared month data, English and Nepali labels and selected 2083 holidays across platforms.
+- Added platform builds, full-range date tests, Git dependency tests and installation guides. The JavaScript package remains at 2.0.3.
+
 ## 2.0.3 · Phase 2 · GitHub only
 
 - Added independent year, month and day selection plus a headless hook for custom controls.

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nepali Calendar for Flutter and Dart | Nepali Calendar</title>
+    <meta
+      name="description"
+      content="Install a Flutter Nepali date picker directly from GitHub. Build a custom Bikram Sambat calendar, range picker or date selection sheet."
+    />
+    <link
+      rel="canonical"
+      href="https://jibanbudhathoki.github.io/nepali-calendar/flutter/"
+    />
+    <meta
+      property="og:url"
+      content="https://jibanbudhathoki.github.io/nepali-calendar/flutter/"
+    />
+    <meta
+      property="og:title"
+      content="Nepali Calendar for Flutter and Dart | Nepali Calendar"
+    />
+    <meta
+      property="og:description"
+      content="Install a Flutter Nepali date picker directly from GitHub. Build a custom Bikram Sambat calendar, range picker or date selection sheet."
+    />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "Nepali Calendar for Flutter and Dart",
+        "description": "Install a Flutter Nepali date picker directly from GitHub. Build a custom Bikram Sambat calendar, range picker or date selection sheet.",
+        "url": "https://jibanbudhathoki.github.io/nepali-calendar/flutter/",
+        "author": {
+          "@type": "Person",
+          "name": "Jiban Budhathoki",
+          "url": "https://github.com/jibanbudhathoki"
+        }
+      }
+    </script>
+    <script>
+      let t;
+      try {
+        t = localStorage.getItem("nc-theme");
+      } catch {}
+      document.documentElement.dataset.theme =
+        t ||
+        (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+    </script>
+    <link rel="stylesheet" href="../style.css" />
+    <script defer src="../theme.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../"><b>१</b> Nepali Calendar</a>
+      <nav>
+        <a href="../installation/">Install</a
+        ><a href="../react/">React</a><a href="../nextjs/">Next.js</a
+        ><a href="../mobile/">Expo</a><a href="../custom-ui/">Custom UI</a
+        ><a href="../core/">Date API</a><a href="../playground/">Playground</a>
+        <a href="../flutter/" aria-current="page">Flutter</a><a href="../android/">Kotlin</a
+        ><a href="../ios/">Swift</a><a href="../dotnet/">.NET</a>
+      </nav>
+      <button id="theme">Theme</button>
+    </header>
+    <main class="guide"><a class="eyebrow" href="../">NEPALI CALENDAR / 3.0.0</a><h1>Nepali Calendar for Flutter and Dart</h1><div class="actions"><a class="button" href="https://github.com/jibanbudhathoki/nepali-calendar/releases/tag/v3.0.0">GitHub release ↗</a><a href="https://github.com/jibanbudhathoki/nepali-calendar/tree/v3.0.0/flutter">Source ↗</a></div><p>Use offline Bikram Sambat dates and Material pickers in a Flutter app. The Git dependency needs Git on your development machine. Use Flutter 3.27 or newer with Dart 3.6 or newer. The automated tests run on stable Flutter.</p>
+<h2>Install</h2>
+<p>Merge these entries into your app's pubspec.yaml under the existing dependencies key.</p>
+<div class="snippet"><button class="copy">Copy</button><pre>dependencies:
+  flutter:
+    sdk: flutter
+  nepali_calendar:
+    git:
+      url: https://github.com/jibanbudhathoki/nepali-calendar.git
+      ref: v3.0.0
+      path: flutter</pre></div>
+<p>Run <code>flutter pub get</code>. Keep <code>uses-material-design: true</code> in your Flutter configuration for navigation icons. Use fonts that include Devanagari in apps with custom font families.</p>
+<h2>Choose a date</h2>
+<p>Place this widget inside a MaterialApp. The controller owns the selection, visible month and limits. A selection yields a BsDate with Gregorian civil fields available through date.ad in UTC.</p>
+<div class="snippet"><button class="copy">Copy</button><pre>import 'package:flutter/material.dart';
+import 'package:nepali_calendar/nepali_calendar.dart';
+
+class BookingDate extends StatefulWidget {
+  const BookingDate({super.key});
+  @override
+  State&lt;BookingDate&gt; createState() =&gt; _BookingDateState();
+}
+
+class _BookingDateState extends State&lt;BookingDate&gt; {
+  final calendar = NepaliCalendarController(
+    initialMonth: BsDate(2083, 1, 1),
+    disabledDates: [BsDate(2083, 1, 7)],
+    onChange: (dates) {
+      if (dates.isNotEmpty) debugPrint('${dates.first} → ${dates.first.ad}');
+    },
+  );
+
+  @override
+  void dispose() {
+    calendar.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =&gt; Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      NepaliDateSelect(controller: calendar, nepali: true),
+      NepaliDatePicker(
+        controller: calendar,
+        bottomSheet: true,
+        theme: const NepaliCalendarTheme(nepali: true, showHolidays: true),
+      ),
+    ],
+  );
+}</pre></div>
+<h2>Pickers and navigation</h2>
+<p>Use NepaliCalendar for a month or NepaliWeekCalendar for a week. Both take a controller. Tap a day, swipe horizontally or use arrow keys and Enter. NepaliYearPicker, NepaliMonthPicker and NepaliDateSelect work independently. NepaliDateInput accepts ASCII and Devanagari digits, validates while typing and commits on submit. NepaliDatePicker opens a dialog by default. For an imperative sheet await showNepaliCalendarSheet(context: context, controller: calendar).</p>
+<p>Use SelectionMode.range with NepaliDateRangePicker. The first tap sets the start, the second orders the two endpoints, and a third starts a new range. Bounds and disabled rules apply to endpoints. Use SelectionMode.multiple with NepaliMultiDatePicker to toggle sorted dates. Use distinct controllers for different selection modes.</p>
+<div class="snippet"><button class="copy">Copy</button><pre>final range = NepaliCalendarController(
+  mode: SelectionMode.range,
+  minimum: BsDate(2082, 1, 1),
+  maximum: BsDate(2084, 12, 1),
+  isDateDisabled: (d) =&gt; d.weekday == 6,
+);
+final picker = NepaliDateRangePicker(controller: range);</pre></div>
+<h2>Custom UI</h2>
+<p>Set light and dark ColorSchemes on MaterialApp. Override accent, onAccent and surface or replace day contents with dayBuilder. Labels, keyboard handling and date validation stay on the outer cell. Set triggerBuilder on NepaliDatePicker to replace its button.</p>
+<div class="snippet"><button class="copy">Copy</button><pre>NepaliCalendar(
+  controller: calendar,
+  theme: NepaliCalendarTheme(
+    accent: Colors.indigo,
+    onAccent: Colors.white,
+    showEnglishDate: true,
+    showHolidays: true,
+    events: [CalendarEvent(BsDate(2083, 1, 3), 'Design review')],
+    dayBuilder: (context, state) =&gt; Text(
+      '${state.date.day}${state.events.isEmpty ? "" : " •"}',
+      style: TextStyle(color: state.selected ? Colors.white : Colors.teal),
+    ),
+  ),
+)</pre></div>
+<p>For fully custom controls, listen to the controller with ListenableBuilder. Read anchor and selected. Render monthGrid or weekGrid, check available(date), and call select(date). For navigation use chooseMonth(year, month), goTo(date) or step(1). The step method returns a target date or null. Programmatic updates use setSelection without firing onChange. Dispose each controller when its owner leaves the tree.</p>
+<h2>Date math</h2>
+<div class="snippet"><button class="copy">Copy</button><pre>final bs = parseBS('२०८३-०१-०१')!;
+assert(bsToAd(bs) == DateTime.utc(2026, 4, 14));
+assert(adToBs(bs.ad) == bs);
+assert(formatBS(bs, nepali: true) == '१ वैशाख २०८३');
+assert(addDays(bs, 1).day == 2);</pre></div>
+<p>Dates run from 2000-01-01 to 2090-12-30 BS. Sunday is 0. Gregorian inputs use their civil fields. today() uses Nepal time. Selected Nepal Rastra Bank observances cover 2083 BS only. Community month lengths may change. Check official sources for critical deadlines. See NOTICE for attribution.</p>
+<h2>Run the example</h2>
+<p>Clone the repository and run these commands from its root. The example shares one controller across the grid, fields, manual input and popup.</p>
+<div class="snippet"><button class="copy">Copy</button><pre>cd flutter
+flutter pub get
+flutter analyze
+flutter test
+cd example
+flutter create --platforms=android,ios,web --project-name nepali_calendar_example .
+flutter pub get
+flutter run</pre></div>
+</main><footer>
+      MIT ·
+      <a href="https://github.com/jibanbudhathoki/nepali-calendar">GitHub ↗</a>
+      ·
+      <a
+        href="https://github.com/jibanbudhathoki/nepali-calendar/releases/tag/v3.0.0"
+        >Release 3.0.0</a
+      >
+      · Jiban Budhathoki
+    </footer>
+  </body>
+</html>

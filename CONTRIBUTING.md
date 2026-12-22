@@ -30,3 +30,9 @@ Keep the package entry points in `src/index.ts`, `src/core/index.ts` and `src/an
 ## Web and Node 18
 
 The compiled library supports Node 18. Use Node 22 for repository tooling. After compiling, run `npm ci` in `example/web` to get a fresh copy of the local package. Run `npm run check` and `npm run build` there on Node 18.20.8. With Node 22 run `npx playwright install chromium` and `npm test` there. From the repository root run `node scripts/playground.mjs` to sync the Vite demo and licenses into GitHub Pages. Other guides are static HTML under docs. Update their canonical links and sitemap when adding pages.
+
+## Platform packages
+
+The TypeScript month table, holiday list and locale labels are the source of truth. After compiling TypeScript, regenerate the Dart, Kotlin, Swift and C# constants with `node scripts/platform-data.mjs`. Update each platform README and run `node scripts/platform-docs.mjs` for the four GitHub Pages guides. Keep MIT attribution with distributed copies.
+
+Run Flutter tests from flutter, Gradle tests from android, Swift tests from the repository root and `dotnet run --project dotnet/Tests` from the root. The Platform packages workflow also installs the Flutter package by commit in a new consumer, builds an Android AAR and an iOS Simulator target, and packs the local .NET archive. Install examples are in the platform guides.

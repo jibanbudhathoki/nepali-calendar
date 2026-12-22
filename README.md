@@ -1,10 +1,27 @@
 # Nepali Calendar · नेपाली पात्रो
 
-Offline Bikram Sambat calendars for React, Next.js, React Native and Expo, with a framework-independent date engine. All UI entry points support English and Nepali, Devanagari numerals, Gregorian day labels, dark mode, events, selected 2083 BS holidays and custom cells.
+Offline Bikram Sambat calendars for Flutter, React, Next.js, React Native, Expo, Kotlin, SwiftUI and Blazor, with a framework-independent date engine. All UI entry points support English and Nepali, Devanagari numerals, Gregorian day labels, dark mode, events, selected 2083 BS holidays and custom cells.
 
 [React playground](https://jibanbudhathoki.github.io/nepali-calendar/playground/) · [React and Next.js examples](example/web) · [Mobile example](example/App.tsx) · [Changelog](CHANGELOG.md)
 
-## Install 2.0.3 from GitHub
+## Platform packages · v3.0.0
+
+[Flutter guide](flutter/README.md) · [Kotlin AAR](android/README.md) · [Swift Package](ios/README.md) · [C# and Blazor](dotnet/README.md) · [Release downloads](https://github.com/jibanbudhathoki/nepali-calendar/releases/tag/v3.0.0)
+
+In a Flutter app, add this dependency to pubspec.yaml and run `flutter pub get`.
+
+```yaml
+dependencies:
+  nepali_calendar:
+    git:
+      url: https://github.com/jibanbudhathoki/nepali-calendar.git
+      ref: v3.0.0
+      path: flutter
+```
+
+Use `import 'package:nepali_calendar/nepali_calendar.dart';` and see the [example](flutter/example/lib/main.dart). The platform packages ship through GitHub. Existing JavaScript consumers can continue using v2.0.3.
+
+## Install JavaScript 2.0.3 from GitHub
 
 Install Git, then run this inside your application.
 
@@ -226,10 +243,10 @@ MIT © 2026 Jiban Budhathoki. See LICENSE and NOTICE.
 | JavaScript | TypeScript compiled to JavaScript | 1 | Framework-independent math and formatting through `/core` |
 | React.js | TypeScript | 2 | DOM components and Vite example |
 | Next.js | TypeScript | 2 | App Router, client components and server-rendered markup |
-| Flutter | Dart | 3 | Planned |
-| Native Android | Kotlin | 4 | Planned |
-| Native iOS | Swift | 4 | Planned |
-| .NET | C# | 5 | Planned |
+| Flutter | Dart | 3 | Material calendar, pickers, shared controller and custom cells |
+| Native Android | Kotlin | 4 | Native view and dialog, Android 26+ |
+| Native iOS | Swift | 4 | SwiftUI calendar and sheet, iOS 16+ |
+| .NET | C# | 5 | .NET 8 date engine and Blazor Web App picker |
 
 The React and Next.js entry points share a DOM implementation. Neither imports React Native or Reanimated.
 

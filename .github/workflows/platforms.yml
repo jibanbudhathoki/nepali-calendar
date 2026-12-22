@@ -11,7 +11,7 @@ jobs:
         with:
           channel: stable
           cache: true
-      - run: node scripts/platform-data.mjs && git diff --exit-code
+      - run: node scripts/platform-data.mjs && node scripts/platform-docs.mjs && git diff --exit-code
       - working-directory: flutter
         run: |
           flutter pub get
@@ -59,7 +59,7 @@ jobs:
           name: android
           path: android/calendar/build/outputs/aar/calendar-release.aar
   ios:
-    runs-on: macos-latest
+    runs-on: macos-15
     defaults:
       run:
         working-directory: ios
@@ -81,3 +81,48 @@ jobs:
         with:
           name: dotnet
           path: packages/*.nupkg
+  release:
+    needs: [flutter, android, ios, dotnet]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && github.repository == 'jibanbudhathoki/nepali-calendar' && github.event.head_commit.message == 'Release Nepali Calendar platform packages 3.0.0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+      - name: Publish native files on GitHub
+        working-directory: packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test -s calendar-release.aar
+          test -s JibanBudhathoki.NepaliCalendar.3.0.0.nupkg
+          sha256sum *.aar *.nupkg > SHA256SUMS.txt
+          cat > release.md <<'NOTES'
+          ## Flutter, Kotlin, SwiftUI and .NET
+
+          Install the [Flutter package](https://jibanbudhathoki.github.io/nepali-calendar/flutter/) from Git with the following pubspec.yaml dependency.
+
+          ```yaml
+          dependencies:
+            nepali_calendar:
+              git:
+                url: https://github.com/jibanbudhathoki/nepali-calendar.git
+                ref: v3.0.0
+                path: flutter
+          ```
+
+          Run `flutter pub get`. The library includes date conversion, month and week grids, ranges, multiple selection, manual input, custom controls, events and selected 2083 BS observances.
+
+          - [Android and Kotlin](https://jibanbudhathoki.github.io/nepali-calendar/android/) use the attached AAR.
+          - [SwiftUI](https://jibanbudhathoki.github.io/nepali-calendar/ios/) uses the root Swift Package manifest.
+          - [.NET 8 and Blazor](https://jibanbudhathoki.github.io/nepali-calendar/dotnet/) use the attached local NuGet package.
+
+          JavaScript and TypeScript consumers can continue using [v2.0.3](https://github.com/jibanbudhathoki/nepali-calendar/releases/tag/v2.0.3). GitHub distribution only.
+          NOTES
+          gh release create v3.0.0 --target "$GITHUB_SHA" --latest --title 'Nepali Calendar v3.0.0' --notes-file release.md *.aar *.nupkg SHA256SUMS.txt
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/v3.0.0" --jq .object.sha)" = "$GITHUB_SHA"
