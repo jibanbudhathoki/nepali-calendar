@@ -22,14 +22,15 @@ jobs:
           cd "$(mktemp -d)"
           echo '{"name":"calendar-consumer","private":true}' > package.json
           export npm_config_cache="$PWD/cache"
-          npm install @jibanbudhathoki/nepali-calendar
-          npm ls @jibanbudhathoki/nepali-calendar
+          npm i np-calendar
+          npm ls np-calendar
+          test "$(node -p "require('np-calendar/package.json').version")" = "$(npm view np-calendar@latest version)"
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict'
           import { createRequire } from 'node:module'
-          import { iso, bsToAd, parseBS } from '@jibanbudhathoki/nepali-calendar/core'
+          import { iso, bsToAd, parseBS } from 'np-calendar/core'
           assert.equal(iso(bsToAd(parseBS('२०८३-०१-०१'))), '2026-04-14')
           const require = createRequire(import.meta.url)
-          require.resolve('@jibanbudhathoki/nepali-calendar')
-          require.resolve('@jibanbudhathoki/nepali-calendar/animated')
+          require.resolve('np-calendar')
+          require.resolve('np-calendar/animated')
           JS

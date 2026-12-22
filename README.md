@@ -4,6 +4,19 @@ Offline Bikram Sambat calendars for Flutter, React, Next.js, React Native, Expo,
 
 [React playground](https://jibanbudhathoki.github.io/nepali-calendar/playground/) · [React and Next.js examples](example/web) · [Mobile example](example/App.tsx) · [Changelog](CHANGELOG.md)
 
+## Install from npm
+
+```sh
+npm i np-calendar
+```
+
+A fresh install uses the [latest npm release](https://www.npmjs.com/package/np-calendar), currently **2.0.0**. To upgrade an existing project explicitly, run `npm i np-calendar@latest`. Commit your lockfile to keep installs reproducible.
+
+- `npm i np-calendar@1.0.0` installs the original React Native and Expo components and date engine.
+- `npm i np-calendar@2.0.0` adds React and Next.js support and includes the platform sources.
+
+When migrating from the scoped package or GitHub alias, update imports to `np-calendar` and its subpaths. Remove the old dependency after migrating. The JavaScript package and GitHub platform releases use separate version numbers.
+
 ## Platform packages · v3.0.0
 
 [Flutter guide](flutter/README.md) · [Kotlin AAR](android/README.md) · [Swift Package](ios/README.md) · [C# and Blazor](dotnet/README.md) · [Release downloads](https://github.com/jibanbudhathoki/nepali-calendar/releases/tag/v3.0.0)
@@ -19,27 +32,19 @@ dependencies:
       path: flutter
 ```
 
-Use `import 'package:nepali_calendar/nepali_calendar.dart';` and see the [example](flutter/example/lib/main.dart). The platform packages ship through GitHub. Existing JavaScript consumers can continue using v2.0.3.
+Use `import 'package:nepali_calendar/nepali_calendar.dart';` and see the [example](flutter/example/lib/main.dart). The platform packages ship through GitHub.
 
-## Install JavaScript 2.0.3 from GitHub
+## JavaScript entry points
 
-Install Git, then run this inside your application.
-
-```sh
-npm i nepali-calendar@github:jibanbudhathoki/nepali-calendar#v2.0.3
-```
-
-This command sets the local import name to `nepali-calendar`. **Plain `npm i nepali-calendar` installs another project.** The repository examples use the scoped package name because they load a local build. Node 18+ supports the compiled date engine via ESM and CommonJS. Frameworks may require newer Node versions.
-
-Version 2.0.3 is a GitHub-only release. The [npm registry](https://www.npmjs.com/package/@jibanbudhathoki/nepali-calendar) still distributes 0.2.0 for React Native, Expo and date math. Installing the registry version does not include the web entry points.
+Node 18+ supports the compiled date engine via ESM and CommonJS. Frameworks may require newer Node versions.
 
 | Target | Import from |
 | --- | --- |
-| React Native and Expo | `nepali-calendar` |
-| React and Vite | `nepali-calendar/react` |
-| Next.js App Router | `nepali-calendar/next` |
-| Node, server components and date math | `nepali-calendar/core` |
-| Optional mobile animations | `nepali-calendar/animated` |
+| React Native and Expo | `np-calendar` |
+| React and Vite | `np-calendar/react` |
+| Next.js App Router | `np-calendar/next` |
+| Node, server components and date math | `np-calendar/core` |
+| Optional mobile animations | `np-calendar/animated` |
 
 ## Year, month and day
 
@@ -52,13 +57,13 @@ For a fully custom picker, use [useNepaliDatePicker](https://jibanbudhathoki.git
 Use React 19 and React DOM 19. Import the stylesheet once in your React entry file or Next.js root layout.
 
 ```tsx
-import 'nepali-calendar/styles.css';
+import 'np-calendar/styles.css';
 ```
 
 For React, use the calendar directly.
 
 ```tsx
-import { NepaliCalendar } from 'nepali-calendar/react';
+import { NepaliCalendar } from 'np-calendar/react';
 
 export default function App() {
   return (
@@ -77,7 +82,7 @@ In Next.js, put state and callbacks in a client component.
 'use client';
 
 import { useState } from 'react';
-import { NepaliDateRangePicker, type DateRange } from 'nepali-calendar/next';
+import { NepaliDateRangePicker, type DateRange } from 'np-calendar/next';
 
 export default function LeaveDates() {
   const [range, setRange] = useState<DateRange | null>(null);
@@ -108,7 +113,7 @@ Use the root import for React Native and Expo. In the examples below, change the
 | NepaliCalendarSheet | Supply visible and onClose. Selecting a day calls onDateSelect and closes the sheet. |
 
 ```tsx
-import { NepaliMultiDatePicker } from 'nepali-calendar';
+import { NepaliMultiDatePicker } from 'np-calendar';
 
 export default function LeavePlanner() {
   return (
@@ -129,8 +134,8 @@ Each day displays up to three dots. All labels are listed below the grid and pro
 Install matching native dependencies in a New Architecture Expo app with `npx expo install react-native-reanimated react-native-worklets`. For bare React Native, configure Reanimated 4 and Worklets per their installation guide. Rebuild the native app if needed.
 
 ```tsx
-import { SwipeProvider } from 'nepali-calendar/animated';
-import { NepaliWeekCalendar } from 'nepali-calendar';
+import { SwipeProvider } from 'np-calendar/animated';
+import { NepaliWeekCalendar } from 'np-calendar';
 
 export default function Schedule() {
   return <SwipeProvider><NepaliWeekCalendar showHolidays /></SwipeProvider>;
@@ -142,7 +147,7 @@ Swipe left or right by at least 48 points to navigate. Reduced motion disables t
 ## Select a day
 
 ```tsx
-import { NepaliCalendar } from 'nepali-calendar';
+import { NepaliCalendar } from 'np-calendar';
 
 export default function App() {
   return (
@@ -163,7 +168,7 @@ Tap the title to jump to a year and month. The arrows change months. Today retur
 
 ```tsx
 import { View } from 'react-native';
-import { NepaliDatePicker, NepaliDateRangePicker } from 'nepali-calendar';
+import { NepaliDatePicker, NepaliDateRangePicker } from 'np-calendar';
 
 export function Booking() {
   return (
@@ -202,7 +207,7 @@ For a completely custom view use `useNepaliCalendar({ initialMonth, minDate, max
 ## Calendar math
 
 ```ts
-import { adToBs, bsToAd, formatBS, iso, addDays } from 'nepali-calendar/core';
+import { adToBs, bsToAd, formatBS, iso, addDays } from 'np-calendar/core';
 
 const bs = adToBs({ year: 2026, month: 12, day: 21 });
 console.log(iso(bs));                 // 2083-09-06

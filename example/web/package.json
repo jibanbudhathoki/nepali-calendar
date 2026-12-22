@@ -1,6 +1,6 @@
 {
   "name": "nepali-calendar-web-example",
-  "version": "2.0.3",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -11,7 +11,7 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "@jibanbudhathoki/nepali-calendar": "file:../..",
+    "np-calendar": "file:../..",
     "next": "15.5.31",
     "react": "19.3.1",
     "react-dom": "19.3.1"

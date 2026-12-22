@@ -1,5 +1,12 @@
 # Changelog
 
+## npm · np-calendar
+
+- **2.0.0** adds React and Next.js entry points and bundles the platform sources from GitHub v3.0.0.
+- **1.0.0** includes the original React Native, Expo and standalone conversion APIs.
+
+The GitHub releases below retain their original tags.
+
 ## 3.0.0 · Platform packages · GitHub only
 
 - Added the Flutter library, controller, custom day and trigger builders, Material pickers, weekly grid and example.

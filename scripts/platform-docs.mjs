@@ -28,7 +28,7 @@ for (const [key, [name, description]] of Object.entries(pages)) {
     .split('<main class="guide">')[0]
     .replaceAll("Install Nepali Calendar", title)
     .replaceAll(
-      "Install version 2.0.3 from GitHub with npm and check your first Bikram Sambat conversion.",
+      "Install np-calendar from npm and check your first Bikram Sambat conversion.",
       description,
     )
     .replaceAll("nepali-calendar/installation/", "nepali-calendar/" + key + "/")
@@ -62,7 +62,8 @@ for (const [key, [name, description]] of Object.entries(pages)) {
     .join("\n");
   const footer = template
     .slice(template.indexOf("<footer>"))
-    .replaceAll("2.0.3", "3.0.0");
+    .replace("https://www.npmjs.com/package/np-calendar", repo + "/releases/tag/v3.0.0")
+    .replace("npm 2.0.0", "Release 3.0.0");
   mkdirSync("docs/" + key, { recursive: true });
   writeFileSync(
     "docs/" + key + "/index.html",

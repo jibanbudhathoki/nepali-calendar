@@ -6,7 +6,7 @@
     <title>Install Nepali Calendar | Nepali Calendar</title>
     <meta
       name="description"
-      content="Install version 2.0.3 from GitHub with npm and check your first Bikram Sambat conversion."
+      content="Install np-calendar from npm and check your first Bikram Sambat conversion."
     />
     <link
       rel="canonical"
@@ -22,7 +22,7 @@
     />
     <meta
       property="og:description"
-      content="Install version 2.0.3 from GitHub with npm and check your first Bikram Sambat conversion."
+      content="Install np-calendar from npm and check your first Bikram Sambat conversion."
     />
     <meta property="og:type" content="article" />
     <meta name="twitter:card" content="summary" />
@@ -31,7 +31,7 @@
         "@context": "https://schema.org",
         "@type": "TechArticle",
         "name": "Install Nepali Calendar",
-        "description": "Install version 2.0.3 from GitHub with npm and check your first Bikram Sambat conversion.",
+        "description": "Install np-calendar from npm and check your first Bikram Sambat conversion.",
         "url": "https://jibanbudhathoki.github.io/nepali-calendar/installation/",
         "author": {
           "@type": "Person",
@@ -66,10 +66,10 @@
       <button id="theme">Theme</button>
     </header>
     <main class="guide">
-      <a class="eyebrow" href="../">NEPALI CALENDAR / 2.0.3</a>
+      <a class="eyebrow" href="../">NEPALI CALENDAR / 2.0.0</a>
       <h1>Install Nepali Calendar</h1>
       <p>
-        Install version 2.0.3 from GitHub with npm and check your first Bikram
+        Install np-calendar from npm and check your first Bikram
         Sambat conversion.
       </p>
       <p>
@@ -80,35 +80,31 @@
       </p>
       <h2>1. Prepare your app</h2>
       <p>
-        Open a terminal in the folder containing package.json. Install Git and
-        Node.js with npm. For a new Node project run npm init -y first. The date
+        Open a terminal in the folder containing package.json. Install Node.js with npm. For a new Node project run npm init -y first. The date
         engine runs on Node 18 and later. The web example uses Node 18.20.8,
         React 19, Vite 6 or Next.js 15. Follow your framework’s Node requirement
         if it is newer.
       </p>
-      <h2>2. Pin the GitHub release</h2>
+      <h2>2. Install from npm</h2>
       <div class="snippet">
         <button class="copy">Copy</button>
         <pre>
-npm i nepali-calendar@github:jibanbudhathoki/nepali-calendar#v2.0.3</pre>
+npm i np-calendar</pre>
       </div>
       <p>
-        The alias saves this GitHub project under the local name
-        <code>nepali-calendar</code>. Plain npm i nepali-calendar downloads a
-        different project. If you used the older scoped package, change its
-        imports to the alias and remove the old dependency after migrating.
-        Commit your lockfile.
+        A fresh install uses the latest release, currently 2.0.0. To upgrade, run
+        <code>npm i np-calendar@latest</code>. To pin a release, use
+        <code>npm i --save-exact np-calendar@2.0.0</code>. Update old imports to
+        <code>np-calendar</code> and commit your lockfile.
       </p>
       <h2>3. Check the installation</h2>
       <div class="snippet">
         <button class="copy">Copy</button>
         <pre>
-node -e &quot;const c=require(&#x27;nepali-calendar/core&#x27;); console.log(c.iso(c.bsToAd(c.parseBS(&#x27;2083-01-01&#x27;))))&quot; </pre>
+node -e &quot;const c=require(&#x27;np-calendar/core&#x27;); console.log(c.iso(c.bsToAd(c.parseBS(&#x27;2083-01-01&#x27;))))&quot; </pre>
       </div>
       <p>
-        Expect 2026-04-14. The core needs no UI dependencies. If Git cannot
-        connect, check access to GitHub over HTTPS and confirm that git
-        --version works. If an export is missing, use npm ls nepali-calendar to
+        Expect 2026-04-14. The core needs no UI dependencies. If an export is missing, use npm ls np-calendar to
         check the installed version.
       </p>
       <h2>4. Choose an entry point</h2>
@@ -132,8 +128,8 @@ node -e &quot;const c=require(&#x27;nepali-calendar/core&#x27;); console.log(c.i
       <a href="https://github.com/jibanbudhathoki/nepali-calendar">GitHub ↗</a>
       ·
       <a
-        href="https://github.com/jibanbudhathoki/nepali-calendar/releases/tag/v2.0.3"
-        >Release 2.0.3</a
+        href="https://www.npmjs.com/package/np-calendar"
+        >npm 2.0.0</a
       >
       · Jiban Budhathoki
     </footer>

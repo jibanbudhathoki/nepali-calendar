@@ -1,7 +1,7 @@
 {
   "name": "nepali-calendar-demo",
   "private": true,
-  "version": "2.0.3",
+  "version": "2.0.0",
   "main": "index.js",
   "scripts": {
     "start": "expo start",
@@ -12,7 +12,7 @@
     "expo": "~54.0.0",
     "react": "19.1.0",
     "react-native": "0.81.5",
-    "@jibanbudhathoki/nepali-calendar": "file:..",
+    "np-calendar": "file:..",
     "react-native-reanimated": "~4.1.7",
     "react-native-worklets": "0.5.1"
   },

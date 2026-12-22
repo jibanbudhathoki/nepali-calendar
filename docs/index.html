@@ -111,8 +111,7 @@
           <span class="eyebrow">01 / INSTALL</span>
           <h2>Add the package</h2>
           <p>
-            Use the GitHub alias below. The plain npm name belongs to a
-            different library.
+            Install <a href="https://www.npmjs.com/package/np-calendar">np-calendar</a> from npm. A fresh install uses the latest release.
             <a href="./installation/">Installation guide →</a>
           </p>
         </div>
@@ -120,7 +119,7 @@
           <div class="snippet">
             <button class="copy">Copy</button>
             <pre>
-npm i nepali-calendar@github:jibanbudhathoki/nepali-calendar#v2.0.3</pre>
+npm i np-calendar</pre>
           </div>
         </div>
         <div>
@@ -166,8 +165,8 @@ npm i nepali-calendar@github:jibanbudhathoki/nepali-calendar#v2.0.3</pre>
           <div class="snippet">
             <button class="copy">Copy</button>
             <pre>
-import { NepaliCalendar } from 'nepali-calendar/react';
-import 'nepali-calendar/styles.css';
+import { NepaliCalendar } from 'np-calendar/react';
+import 'np-calendar/styles.css';
 
 export default function Calendar() {
   return &lt;NepaliCalendar language="ne" showHolidays /&gt;;
@@ -190,8 +189,8 @@ export default function Calendar() {
 npx expo install react-native-reanimated react-native-worklets</pre>
           </div>
           <pre>
-import { SwipeProvider } from 'nepali-calendar/animated';
-import { NepaliCalendar } from 'nepali-calendar';
+import { SwipeProvider } from 'np-calendar/animated';
+import { NepaliCalendar } from 'np-calendar';
 
 export default function App() {
   return &lt;SwipeProvider&gt;&lt;NepaliCalendar /&gt;&lt;/SwipeProvider&gt;;

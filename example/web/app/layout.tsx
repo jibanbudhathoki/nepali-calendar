@@ -1,4 +1,4 @@
-import "@jibanbudhathoki/nepali-calendar/styles.css";
+import "np-calendar/styles.css";
 import "../demo.css";
 export const metadata = { title: "Nepali Calendar | Next.js" };
 export default function RootLayout({

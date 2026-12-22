@@ -16,7 +16,7 @@ import {
   type CivilDate,
   type CalendarDate,
   type Language,
-} from "@jibanbudhathoki/nepali-calendar/react";
+} from "np-calendar/react";
 const first = { year: 2083, month: 1, day: 1 };
 const labels = [
   "Calendar",
@@ -104,7 +104,7 @@ export default function Demo({ framework }: { framework: string }) {
       </header>
       <main>
         <div className="intro">
-          <div className="overline">{framework} / 2.0.3</div>
+          <div className="overline">{framework} / 2.0.0</div>
           <h1>Calendar playground</h1>
           <p>
             Choose a component, then try it with Nepali dates. The preview
@@ -239,9 +239,9 @@ export default function Demo({ framework }: { framework: string }) {
           <pre>
             {"import { " +
               component +
-              " } from 'nepali-calendar/" +
+              " } from 'np-calendar/" +
               (framework === "React" ? "react" : "next") +
-              "';\nimport 'nepali-calendar/styles.css';"}
+              "';\nimport 'np-calendar/styles.css';"}
           </pre>
         </div>
       </main>
