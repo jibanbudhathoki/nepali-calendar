@@ -49,7 +49,19 @@ function parse(raw) {
   }
   return blocks;
 }
-export function content(slug, v) {
+import translations from "./guides.ne.json";
+export function content(slug, v, lang) {
+  const blocks = englishContent(slug, v);
+  if (lang !== "ne") return blocks;
+  return blocks.map((block) => {
+    if (block.kind === "code") return block;
+    const key = block.text.replace(/2\.0\.[01]/g, "VERSION");
+    const text = translations[key];
+    if (!text) throw Error("Missing Nepali translation for " + key);
+    return { ...block, text: text.replaceAll("VERSION", v) };
+  });
+}
+function englishContent(slug, v) {
   if (["home", "guides", "playground", "versions"].includes(slug)) return [];
   if (["ios", "android", "dotnet", "flutter"].includes(slug)) {
     const source = read("../" + slug + "/README.md")
@@ -65,7 +77,9 @@ export function content(slug, v) {
     return parse(
       headings[slug] +
         "\n\n" +
-        source.replaceAll("2.0.1", v).replaceAll("2100-12-31", v === latest ? "2100-12-31" : "2090-12-30")
+        source
+          .replaceAll("2.0.1", v)
+          .replaceAll("2100-12-31", v === latest ? "2100-12-31" : "2090-12-30")
           .replace(
             "In an Activity,",
             "## Display the calendar\n\nIn an Activity,",

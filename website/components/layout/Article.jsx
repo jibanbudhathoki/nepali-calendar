@@ -1,12 +1,10 @@
+import { useLocale } from "../../lib/locale";
 import Landscape from "../../features/home/Contours";
-import { descriptions } from "../../lib/descriptions";
 import { Fragment } from "react";
 import { Side, Copy } from "../Controls";
 import {
   groups,
   latest,
-  names,
-  pathFor,
   repo,
   supports,
 } from "../../lib/routes";
@@ -16,6 +14,7 @@ import Versions from "../../features/versions";
 import Playground from "../../features/playground";
 import AboutLinks, { Creator } from "../../features/about";
 export default function Article({ slug, v, blocks }) {
+  const { t, pathFor, names, descriptions, group } = useLocale();
   const active = Object.keys(groups).find((g) => groups[g].includes(slug));
   const order = Object.values(groups)
     .flat()
@@ -38,7 +37,7 @@ export default function Article({ slug, v, blocks }) {
         <div className="article-title">
           <Landscape compact />
           <div className="micro">
-            {active} <span>/</span> v{v}
+            {group(active)} <span>/</span> v{v}
           </div>
           <h1>{names[slug]}</h1>
         </div>
@@ -46,8 +45,13 @@ export default function Article({ slug, v, blocks }) {
         {slug === "core" && <Converter />}
         {v !== latest && (
           <p className="archive">
-            You’re viewing v{v}.{" "}
-            <a href={pathFor(slug, latest)}>Open the latest guide →</a>
+            {t(
+              "You’re viewing v" + v + ".",
+              "तपाईं v" + v + " हेर्दै हुनुहुन्छ।",
+            )}{" "}
+            <a href={pathFor(slug, latest)}>
+              {t("Open the latest guide →", "पछिल्लो निर्देशिका हेर्नुहोस् →")}
+            </a>
           </p>
         )}
         {slug === "guides" && <Guides v={v} />}
@@ -58,7 +62,7 @@ export default function Article({ slug, v, blocks }) {
             className="download"
             href={repo + "/releases/download/v" + v + "/" + downloads[slug]}
           >
-            Download {downloads[slug]} ↓
+            {t("Download", "डाउनलोड")} {downloads[slug]} ↓
           </a>
         )}
         {blocks.map((b, i) =>
@@ -73,7 +77,7 @@ export default function Article({ slug, v, blocks }) {
                 <span>{b.lang}</span>
                 <Copy text={b.text} />
               </div>
-              <pre tabIndex="0">
+              <pre lang="en" tabIndex="0">
                 <code dangerouslySetInnerHTML={{ __html: b.html }} />
               </pre>
             </div>
@@ -90,7 +94,11 @@ export default function Article({ slug, v, blocks }) {
           {[at - 1, at + 1].map((i) =>
             order[i] ? (
               <a key={i} href={pathFor(order[i], v)}>
-                <small>{i < at ? "← Previous" : "Next →"}</small>
+                <small>
+                  {i < at
+                    ? t("← Previous", "← अघिल्लो")
+                    : t("Next →", "अर्को →")}
+                </small>
                 {names[order[i]]}
               </a>
             ) : (
@@ -102,7 +110,7 @@ export default function Article({ slug, v, blocks }) {
       <aside className="toc max-[1061px]:hidden">
         {headings.length > 0 && (
           <>
-            <strong>On this page</strong>
+            <strong>{t("On this page", "यस पृष्ठमा")}</strong>
             {headings.map((b) => (
               <a key={b.id} href={"#" + b.id}>
                 {b.text}
@@ -111,7 +119,7 @@ export default function Article({ slug, v, blocks }) {
           </>
         )}
         <a className="source" href={repo + "/tree/v" + v}>
-          Source on GitHub ↗
+          {t("Source on GitHub ↗", "GitHub मा स्रोत कोड ↗")}
         </a>
       </aside>
     </main>

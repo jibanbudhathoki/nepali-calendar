@@ -1,6 +1,8 @@
+import { useLocale } from "../../lib/locale";
 import { useState } from "react";
 import { adToBs, bsToAd, iso, parseBS, formatBS } from "np-calendar/react";
-function convert(input, fromBS) {
+function convert(value, fromBS) {
+  const input = value.replace(/[०-९]/g, (c) => String("०१२३४५६७८९".indexOf(c)));
   try {
     if (fromBS) {
       const date = parseBS(input);
@@ -15,6 +17,7 @@ function convert(input, fromBS) {
   }
 }
 export default function Converter() {
+  const { t } = useLocale();
   const [fromBS, setDirection] = useState(true);
   const [input, setInput] = useState("2083-01-01");
   const result = convert(input, fromBS);
@@ -27,26 +30,28 @@ export default function Converter() {
     <section className="converter">
       <div className="modes">
         <button aria-pressed={fromBS} onClick={() => switchMode(true)}>
-          BS → AD
+          {t("BS → AD", "वि.सं. → ई.सं.")}
         </button>
         <button aria-pressed={!fromBS} onClick={() => switchMode(false)}>
-          AD → BS
+          {t("AD → BS", "ई.सं. → वि.सं.")}
         </button>
       </div>
       <label>
-        {fromBS ? "Nepali date" : "Gregorian date"}
+        {fromBS
+          ? t("Nepali date", "नेपाली मिति")
+          : t("Gregorian date", "इस्वी मिति")}
         <input
-          placeholder="YYYY-MM-DD"
+          placeholder={t("YYYY-MM-DD", "वर्ष-महिना-गते")}
           value={input}
           onChange={(e) => setInput(e.target.value)}
         />
       </label>
       <output aria-live="polite">
         {result
-          ? result + (fromBS ? " AD" : " BS")
+          ? result + (fromBS ? t(" AD", " ई.सं.") : t(" BS", " वि.सं."))
           : input
-            ? "Invalid or unsupported date"
-            : "Enter a date"}
+            ? t("Invalid or unsupported date", "मिति अमान्य वा सीमाबाहिर छ")
+            : t("Enter a date", "मिति लेख्नुहोस्")}
       </output>
     </section>
   );

@@ -1,14 +1,6 @@
+import { useLocale } from "../lib/locale";
 import { useRef, useState, useEffect } from "react";
-import {
-  root,
-  repo,
-  names,
-  versions,
-  latest,
-  groups,
-  supports,
-  pathFor,
-} from "../lib/routes";
+import { root, repo, names, versions, groups, supports } from "../lib/routes";
 const icons = {
   arrow: "M5 12h14m-6-6 6 6-6 6",
   up: "M6 18 18 6M6 6h12v12",
@@ -43,24 +35,28 @@ export function Icon({ name, size = 18 }) {
   );
 }
 export function Copy({ text }) {
+  const { t } = useLocale();
   const [state, set] = useState("");
   return (
     <button
       type="button"
       className="icon"
-      aria-label={state || "Copy code"}
-      title={state || "Copy code"}
+      aria-label={state || t("Copy code", "कोड प्रतिलिपि गर्नुहोस्")}
+      title={state || t("Copy code", "कोड प्रतिलिपि गर्नुहोस्")}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);
-          set("Copied");
+          set(t("Copied", "प्रतिलिपि भयो"));
         } catch {
-          set("Select code to copy");
+          set(t("Select code to copy", "प्रतिलिपि गर्न कोड छान्नुहोस्"));
         }
         setTimeout(() => set(""), 1900);
       }}
     >
-      <Icon name={state === "Copied" ? "done" : "copy"} size={16} />
+      <Icon
+        name={state === t("Copied", "प्रतिलिपि भयो") ? "done" : "copy"}
+        size={16}
+      />
       {state && (
         <span className="tip" role="status">
           {state}
@@ -70,22 +66,28 @@ export function Copy({ text }) {
   );
 }
 export function Logo({ v }) {
+  const { pathFor, t } = useLocale();
   return (
-    <a className="brand" href={pathFor("home", v)}>
+    <a
+      aria-label={t("Nepali Calendar", "नेपाली पात्रो")}
+      className="brand"
+      href={pathFor("home", v)}
+    >
       <img src={root + "/icon.svg?v=mountain"} width="34" height="34" alt="" />
-      Nepali Calendar
+      <span>{t("Nepali Calendar", "नेपाली पात्रो")}</span>
     </a>
   );
 }
 export function Side({ slug, v }) {
+  const { t, pathFor, names, group: groupName } = useLocale();
   return (
-    <nav aria-label="Guide navigation">
+    <nav aria-label={t("Guide navigation", "निर्देशिकाका पृष्ठहरू")}>
       {Object.entries(groups).map(([group, items]) => {
         const links = items.filter((s) => supports(s, v));
         return (
           links.length > 0 && (
             <section key={group}>
-              <strong>{group}</strong>
+              <strong>{groupName(group)}</strong>
               {links.map((s) => (
                 <a
                   key={s}
@@ -103,6 +105,7 @@ export function Side({ slug, v }) {
   );
 }
 export function Header({ slug, v }) {
+  const { names: labels, pathFor, t, ne, alternate } = useLocale();
   const search = useRef(null),
     menu = useRef(null);
   const [q, set] = useState("");
@@ -119,7 +122,7 @@ export function Header({ slug, v }) {
   const results = Object.keys(names).filter(
     (s) =>
       supports(s, v) &&
-      [names[s], s, keywords[s]]
+      [names[s], labels[s], s, keywords[s], neKeywords[s]]
         .join(" ")
         .toLowerCase()
         .includes(q.trim().toLowerCase()),
@@ -130,7 +133,7 @@ export function Header({ slug, v }) {
         <Logo v={v} />
         <label className="version">
           <select
-            aria-label="Documentation version"
+            aria-label={t("Documentation version", "निर्देशिकाको संस्करण")}
             value={v}
             onChange={(e) => {
               const next = e.target.value;
@@ -157,15 +160,28 @@ export function Header({ slug, v }) {
                 href={pathFor(s, v)}
                 aria-current={slug === s ? "page" : undefined}
               >
-                {names[s]}
+                {labels[s]}
               </a>
             ))}
           <a href={repo}>
             GitHub <Icon name="up" size={13} />
           </a>
         </nav>
+        <a
+          className="language-link"
+          lang={ne ? "en" : "ne"}
+          hrefLang={ne ? "en" : "ne"}
+          href={alternate || (ne ? root + "/" : root + "/ne/")}
+          onClick={(e) => {
+            if (alternate)
+              e.currentTarget.href =
+                alternate + location.search + location.hash;
+          }}
+        >
+          {ne ? "English" : "नेपाली"}
+        </a>
         <button
-          aria-label="Search guides"
+          aria-label={t("Search guides", "निर्देशिका खोज्नुहोस्")}
           className="icon"
           onClick={() => search.current.showModal()}
         >
@@ -173,7 +189,10 @@ export function Header({ slug, v }) {
         </button>
         <button
           className="icon"
-          aria-label="Toggle light and dark theme"
+          aria-label={t(
+            "Toggle light and dark theme",
+            "उज्यालो वा अँध्यारो मोड बदल्नुहोस्",
+          )}
           onClick={() => {
             const el = document.documentElement;
             const mode = el.dataset.theme === "dark" ? "light" : "dark";
@@ -192,15 +211,15 @@ export function Header({ slug, v }) {
         </button>
         <button
           className="icon menu"
-          aria-label="Open navigation"
+          aria-label={t("Open navigation", "मेनु खोल्नुहोस्")}
           onClick={() => menu.current.showModal()}
         >
           <Icon name="menu" />
         </button>
-        <dialog ref={menu} aria-label="Navigation">
+        <dialog ref={menu} aria-label={t("Navigation", "मेनु")}>
           <button
             className="icon dismiss"
-            aria-label="Close navigation"
+            aria-label={t("Close navigation", "मेनु बन्द गर्नुहोस्")}
             onClick={() => menu.current.close()}
           >
             <Icon name="close" />
@@ -208,12 +227,19 @@ export function Header({ slug, v }) {
           <Side slug={slug} v={v} />
           <a href={repo}>GitHub ↗</a>
         </dialog>
-        <dialog ref={search} aria-label="Search guides" onClose={() => set("")}>
+        <dialog
+          ref={search}
+          aria-label={t("Search guides", "निर्देशिका खोज्नुहोस्")}
+          onClose={() => set("")}
+        >
           <div className="find">
             <Icon name="search" />
             <input
-              aria-label="Search documentation"
-              placeholder={"Search v" + v + " guides"}
+              aria-label={t("Search documentation", "दस्तावेज खोज्नुहोस्")}
+              placeholder={t(
+                "Search v" + v + " guides",
+                "v" + v + " को निर्देशिका खोज्नुहोस्",
+              )}
               value={q}
               onChange={(e) => set(e.target.value)}
               onKeyDown={(e) => {
@@ -223,7 +249,7 @@ export function Header({ slug, v }) {
             />
             <button
               className="icon"
-              aria-label="Close search"
+              aria-label={t("Close search", "खोज बन्द गर्नुहोस्")}
               onClick={() => search.current.close()}
             >
               <Icon name="close" />
@@ -232,12 +258,17 @@ export function Header({ slug, v }) {
           {results.length ? (
             results.map((s) => (
               <a className="result" key={s} href={pathFor(s, v)}>
-                {names[s]}
+                {labels[s]}
                 <Icon name="arrow" />
               </a>
             ))
           ) : (
-            <p>No matching guides for v{v}.</p>
+            <p>
+              {t(
+                "No matching guides for v" + v + ".",
+                "v" + v + " मा मिल्दो निर्देशिका भेटिएन।",
+              )}
+            </p>
           )}
         </dialog>
       </div>
@@ -255,4 +286,14 @@ const keywords = {
   versions: "releases changelog",
   about:
     "Jiban Budhathoki creator maintainer Senior Software Engineer author who built this contribute issues license contact sources",
+};
+
+const neKeywords = {
+  core: "गणना मिति परिवर्तन विक्रम इस्वी संवत्",
+  installation: "स्थापना इन्स्टल",
+  mobile: "मोबाइल",
+  pickers: "मिति छान्ने दिन महिना वर्ष साता अवधि",
+  events: "चाडपर्व बिदा छुट्टी",
+  about: "जीवन बुढाथोकी निर्माता सम्पर्क",
+  "custom-ui": "शैली रङ डिजाइन",
 };

@@ -219,6 +219,36 @@ try {
     assert.equal(await strip.locator("a:visible").count(), count);
     await page.emulateMedia({ reducedMotion: "no-preference" });
   }
+  await go("v2.0.0/installation/#check-the-installation");
+  await page.locator(".language-link").click();
+  await page.waitForURL("**/ne/v2.0.0/installation/#check-the-installation");
+  assert.equal(await page.locator("h1").innerText(), "स्थापना");
+  await page.getByLabel("निर्देशिकाको संस्करण").selectOption("1.0.0");
+  await page.waitForURL("**/ne/v1.0.0/installation/");
+  assert.match(await page.locator("pre").first().innerText(), /@1.0.0/);
+  await click("निर्देशिका खोज्नुहोस्");
+  await page.getByLabel("दस्तावेज खोज्नुहोस्").fill("रूपान्तरण");
+  await page.keyboard.press("Enter");
+  await page.waitForURL("**/ne/v1.0.0/core/");
+  await page.getByLabel("नेपाली मिति").fill("२०८३-०१-०१");
+  assert.match(await page.locator("output").innerText(), /2026-04-14/);
+  await click("ई.सं. → वि.सं.");
+  await page.getByLabel("इस्वी मिति").fill("२०२६-०४-१४");
+  assert.match(await page.locator("output").innerText(), /2083-01-01/);
+  await page.locator(".language-link").click();
+  await page.waitForURL("**/v1.0.0/core/");
+  await go("ne/");
+  await page.waitForSelector('.nc-day[aria-current="date"]');
+  assert.match(await page.locator(".nc-head").innerText(), /२०८३/);
+  assert.match(await page.locator(".today-line").innerText(), /२२ डिसेम्बर २०२६/);
+  await page
+    .getByRole("link", { name: "प्रयोग गरेर हेर्नुहोस्", exact: true })
+    .click();
+  await page.waitForURL("**/ne/v2.0.1/playground/");
+  await click("अवधि");
+  await page.locator(".nc-day").nth(2).click();
+  await page.locator(".nc-day").nth(6).click();
+  assert.equal(await page.locator(".output div").count(), 2);
   const paths =
     base === local
       ? fs
@@ -235,6 +265,19 @@ try {
         ];
   for (const path of [...paths, ...(base === local ? ["404.html"] : [])]) {
     await go(path);
+    const lang = path.startsWith("ne/") ? "ne" : "en";
+    assert.equal(await page.locator("html").getAttribute("lang"), lang, path);
+    if (path !== "404.html") {
+      assert.equal(
+        await page.locator('link[rel="alternate"][hreflang]').count(),
+        3,
+      );
+      const other = await page.locator(".language-link").getAttribute("href");
+      assert.equal(
+        other,
+        "/nepali-calendar/" + (lang === "ne" ? path.slice(3) : "ne/" + path),
+      );
+    }
     const brand = page.locator(".brand img");
     await brand.evaluate((img) => img.decode());
     const logo = await brand.getAttribute("src");
@@ -250,7 +293,11 @@ try {
     assert.equal(await page.locator('link[rel="apple-touch-icon"]').count(), 1);
     for (const theme of ["light", "dark"]) {
       if ((await page.locator("html").getAttribute("data-theme")) !== theme)
-        await click("Toggle light and dark theme");
+        await click(
+          lang === "ne"
+            ? "उज्यालो वा अँध्यारो मोड बदल्नुहोस्"
+            : "Toggle light and dark theme",
+        );
       const colors = await page.evaluate(() => {
         const artwork = document.querySelector(".summit, .landscape");
         return [

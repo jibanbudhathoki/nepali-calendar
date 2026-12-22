@@ -1,3 +1,4 @@
+import { useLocale } from "../../lib/locale";
 import { useState } from "react";
 import {
   SiJavascript,
@@ -11,7 +12,7 @@ import {
 } from "react-icons/si";
 import { FiPause, FiPlay } from "react-icons/fi";
 
-import { groups, names, pathFor, supports } from "../../lib/routes";
+import { groups, supports } from "../../lib/routes";
 import styles from "./PlatformSupport.module.css";
 
 const logos = {
@@ -27,6 +28,7 @@ const logos = {
 };
 
 export default function PlatformSupport({ version }) {
+  const { pathFor, names, t } = useLocale();
   const [paused, setPaused] = useState(false);
   const Control = paused ? FiPlay : FiPause;
   const platforms = ["core", ...groups.Platforms].filter((slug) =>
@@ -41,11 +43,15 @@ export default function PlatformSupport({ version }) {
       data-paused={paused}
     >
       <div className="flex shrink-0 items-center justify-between gap-2">
-        <h2 id="platform-heading">Platform support</h2>
+        <h2 id="platform-heading">
+          {t("Platform support", "समर्थित प्लेटफर्महरू")}
+        </h2>
         <button
           className={styles.control}
           aria-label={
-            paused ? "Resume platform scrolling" : "Pause platform scrolling"
+            paused
+              ? t("Resume platform scrolling", "सूची फेरि चलाउनुहोस्")
+              : t("Pause platform scrolling", "सूची रोक्नुहोस्")
           }
           onClick={() => setPaused(!paused)}
         >

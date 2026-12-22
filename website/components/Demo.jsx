@@ -1,3 +1,4 @@
+import { useLocale } from "../lib/locale";
 import { useState } from "react";
 import {
   NepaliCalendar,
@@ -28,18 +29,20 @@ function Playground() {
   return <Preview full initial={date} />;
 }
 function Preview({ full, initial }) {
+  const { t } = useLocale();
   if (!initial)
     return (
       <div
         className="demo loading-calendar"
         aria-busy="true"
-        aria-label="Loading current month"
+        aria-label={t("Loading current month", "चालु महिना लोड हुँदै छ")}
       />
     );
   return <CalendarDemo full={full} initial={initial} />;
 }
 function CalendarDemo({ full, initial }) {
-  const [lang, setLang] = useState("en"),
+  const { ne, t, lang: siteLang } = useLocale();
+  const [lang, setLang] = useState(siteLang),
     [mode, setMode] = useState("Single"),
     [dates, setDates] = useState([initial]),
     [ad, showAD] = useState(true),
@@ -75,7 +78,16 @@ function CalendarDemo({ full, initial }) {
                 }
               }}
             >
-              {m}
+              {ne
+                ? {
+                    Single: "एक मिति",
+                    Range: "अवधि",
+                    Multiple: "धेरै मिति",
+                    Week: "साता",
+                    Fields: "वर्ष र महिना",
+                    Input: "आफैँ लेख्नुहोस्",
+                  }[m]
+                : m}
             </button>
           ))}
         </div>
@@ -84,14 +96,16 @@ function CalendarDemo({ full, initial }) {
         <div className="demohead flex items-center justify-between">
           <span className="micro">
             <i />
-            Live preview
+            {t("Live preview", "प्रत्यक्ष झलक")}
           </span>
           <div className="switch">
             {["en", "ne"].map((l) => (
               <button
                 key={l}
                 aria-pressed={lang === l}
-                aria-label={l === "en" ? "English" : "Nepali"}
+                aria-label={
+                  l === "en" ? t("English", "अङ्ग्रेजी") : t("Nepali", "नेपाली")
+                }
                 onClick={() => setLang(l)}
               >
                 {l === "en" ? "EN" : "ने"}
@@ -102,14 +116,14 @@ function CalendarDemo({ full, initial }) {
         <Widget key={mode} {...props} {...selection} />
         <div className="output" aria-live="polite">
           {dates.length === 0
-            ? "Choose a date"
+            ? t("Choose a date", "मिति छान्नुहोस्")
             : dates.map((date) => (
                 <div key={iso(date)}>
                   <span>
-                    {formatBS(date, lang)} <small>BS</small>
+                    {formatBS(date, lang)} <small>{t("BS", "वि.सं.")}</small>
                   </span>
                   <span>
-                    {iso(bsToAd(date))} <small>AD</small>
+                    {iso(bsToAd(date))} <small>{t("AD", "ई.सं.")}</small>
                   </span>
                 </div>
               ))}
@@ -123,7 +137,7 @@ function CalendarDemo({ full, initial }) {
               checked={ad}
               onChange={(e) => showAD(e.target.checked)}
             />{" "}
-            Gregorian dates
+            {t("Gregorian dates", "इस्वी मिति")}
           </label>
           <label>
             <input
@@ -131,7 +145,7 @@ function CalendarDemo({ full, initial }) {
               checked={holidays}
               onChange={(e) => showHolidays(e.target.checked)}
             />{" "}
-            2083 holidays
+            {t("2083 holidays", "२०८३ का बिदा")}
           </label>
         </div>
       )}

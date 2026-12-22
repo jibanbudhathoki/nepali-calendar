@@ -1,23 +1,36 @@
-import { latest, versions, repo, pathFor } from "../../lib/routes";
+import { useLocale } from "../../lib/locale";
+import { latest, versions, repo } from "../../lib/routes";
 import { Icon } from "../../components/Controls";
 export default function Versions() {
+  const { t, pathFor } = useLocale();
   return versions.map((ver) => (
     <section key={ver} className="listing">
       <h2>
-        v{ver} · {ver === latest ? "Latest" : "Previous"}
+        v{ver} ·{" "}
+        {ver === latest ? t("Latest", "पछिल्लो") : t("Previous", "अघिल्लो")}
       </h2>
       <p>
         {ver === latest
-          ? "Offline conversion through 2100 BS and bilingual festival listings for 2075–2083 BS."
+          ? t(
+              "Offline conversion through 2100 BS and bilingual festival listings for 2075–2083 BS.",
+              "वि.सं. २१०० सम्म अफलाइन रूपान्तरण र २०७५–२०८३ का चाडपर्वको द्विभाषिक सूची।",
+            )
           : ver === "2.0.0"
-          ? "Web, mobile and native platform packages, multiple selection, events and customizable controls."
-          : "Original React Native, Expo and JavaScript APIs with single and range pickers."}
+            ? t(
+                "Web, mobile and native platform packages, multiple selection, events and customizable controls.",
+                "वेब, मोबाइल र नेटिभ प्याकेज, बहुमिति छनोट, कार्यक्रम र आफूअनुसार मिलाउन सकिने नियन्त्रणहरू।",
+              )
+            : t(
+                "Original React Native, Expo and JavaScript APIs with single and range pickers.",
+                "एक मिति र अवधि छान्न मिल्ने React Native, Expo र JavaScript का प्रारम्भिक API।",
+              )}
       </p>
       <a href={pathFor("guides", ver)}>
-        Read v{ver} guides <Icon name="arrow" />
+        {t("Read v" + ver + " guides", "v" + ver + " को निर्देशिका पढ्नुहोस्")}{" "}
+        <Icon name="arrow" />
       </a>
       <a href={repo + "/releases/tag/v" + ver}>
-        GitHub release <Icon name="up" />
+        {t("GitHub release", "GitHub रिलिज")} <Icon name="up" />
       </a>
     </section>
   ));
