@@ -41,6 +41,19 @@ jobs:
           END
           flutter pub get
           flutter test --reporter expanded
+      - name: Verify published Flutter dependency pins
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: |
+          cd "$RUNNER_TEMP/consumer"
+          for ref in v2.0.0 v3.0.0; do
+            sed -i "s/^      ref: .*/      ref: $ref/" pubspec.yaml
+            rm -f pubspec.lock
+            flutter pub get
+            sha=$(git ls-remote --refs "https://github.com/$GITHUB_REPOSITORY.git" "refs/tags/$ref" | cut -f1)
+            test -n "$sha"
+            grep -F "$sha" pubspec.lock
+            flutter test --reporter expanded
+          done
   android:
     runs-on: ubuntu-latest
     steps:
@@ -67,6 +80,29 @@ jobs:
       - uses: actions/checkout@v4
       - run: swift test
         working-directory: .
+      - name: Resolve current and legacy Swift package versions
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: |
+          for version in 2.0.0 3.0.0; do
+            dir="$RUNNER_TEMP/consumer-$version"
+            mkdir -p "$dir/Sources/Consumer"
+            cd "$dir"
+            echo 'import NepaliCalendar' > Sources/Consumer/Consumer.swift
+            cat > Package.swift <<END
+          // swift-tools-version: 5.9
+          import PackageDescription
+          let package = Package(
+              name: "Consumer",
+              platforms: [.iOS(.v16), .macOS(.v13)],
+              dependencies: [.package(url: "https://github.com/$GITHUB_REPOSITORY.git", exact: "$version")],
+              targets: [.target(name: "Consumer", dependencies: [
+                  .product(name: "NepaliCalendar", package: "nepali-calendar")
+              ])]
+          )
+          END
+            swift package resolve
+            swift build
+          done
       - run: xcodebuild -scheme NepaliCalendar -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
   dotnet:
     runs-on: ubuntu-latest
@@ -81,59 +117,3 @@ jobs:
         with:
           name: dotnet
           path: packages/*.nupkg
-  align-release:
-    needs: [android, dotnet, flutter]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && github.repository == 'jibanbudhathoki/nepali-calendar' && github.event.before == '841f78ada8b27e6dfa7bffa79422e1e31fa81f38'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          path: packages
-          merge-multiple: true
-      - name: Align the full v2 release and preserve historical dependency pins
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          repo="repos/$GITHUB_REPOSITORY"
-          tag_sha() { git ls-remote --refs origin "refs/tags/$1" | cut -f1; }
-          old=006fa444203eb707ea05853a2c7d6e9e8a742a3f
-          test "$(tag_sha v0.2.0)" = "$old"
-          test "$(tag_sha v3.0.0)" = 165ec7b09968d931822c12e8dc9226fa8d019d3c
-          test "$(gh api "$repo/releases/tags/v2.0.0" --jq .id)" = 491574766
-          cd packages
-          test -s calendar-release.aar
-          test -s JibanBudhathoki.NepaliCalendar.2.0.0.nupkg
-          sha256sum *.aar *.nupkg > SHA256SUMS.txt
-          if [ "$(tag_sha v2.0.0)" != "$GITHUB_SHA" ]; then
-            git push --force-with-lease="refs/tags/v2.0.0:$old" origin HEAD:refs/tags/v2.0.0
-          fi
-          test "$(tag_sha v2.0.0)" = "$GITHUB_SHA"
-          gh release upload v2.0.0 *.aar *.nupkg SHA256SUMS.txt --clobber
-          cat > notes.md <<'NOTES'
-          ## Nepali Calendar for all platforms
-
-          Install with `npm i np-calendar`. Use `np-calendar/react` for React, `np-calendar/next` for Next.js, `np-calendar` for React Native and Expo, and `np-calendar/core` for offline conversion.
-
-          Select a single date, multiple dates or a range. Customize the calendar, switch languages and themes, enter dates manually and show events or selected 2083 BS holidays.
-
-          - [Flutter](https://jibanbudhathoki.github.io/nepali-calendar/flutter/) uses Git ref `v2.0.0` and path `flutter`.
-          - [SwiftUI](https://jibanbudhathoki.github.io/nepali-calendar/ios/) uses the root Swift package at exact version `2.0.0`.
-          - [Android](https://jibanbudhathoki.github.io/nepali-calendar/android/) and [.NET](https://jibanbudhathoki.github.io/nepali-calendar/dotnet/) use the attached AAR and NuGet files.
-
-          The earlier mobile-only snapshot remains at `v0.2.0`. Existing Flutter and Swift pins remain valid. [Full documentation](https://jibanbudhathoki.github.io/nepali-calendar/)
-          NOTES
-          gh release edit v2.0.0 --latest --title 'Nepali Calendar v2.0.0' --notes-file notes.md
-          gh release download v2.0.0 --dir check
-          (cd check && sha256sum -c SHA256SUMS.txt)
-          test "$(gh api "$repo/releases/latest" --jq .tag_name)" = v2.0.0
-          for item in v2.0.3:492185902 v3.0.0:492202987; do
-            tag=${item%:*}
-            id=${item#*:}
-            test "$(gh api "$repo/releases/$id" --jq .tag_name)" = "$tag"
-            gh api -X DELETE "$repo/releases/$id"
-          done
-          test "$(tag_sha v3.0.0)" = 165ec7b09968d931822c12e8dc9226fa8d019d3c
