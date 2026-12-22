@@ -10,7 +10,7 @@ import {
   bsToAd,
   formatBS,
 } from "np-calendar/react";
-const initial = { year: 2083, month: 1, day: 1 };
+import { useNepalToday } from "./Today";
 const widgets = {
   Single: NepaliCalendar,
   Range: NepaliDateRangePicker,
@@ -19,7 +19,26 @@ const widgets = {
   Fields: NepaliDateSelect,
   Input: NepaliDateInput,
 };
-export default function Demo({ full = false }) {
+export default function Demo({ full = false, initial }) {
+  if (full) return <Playground />;
+  return <Preview full={false} initial={initial} />;
+}
+function Playground() {
+  const date = useNepalToday();
+  return <Preview full initial={date} />;
+}
+function Preview({ full, initial }) {
+  if (!initial)
+    return (
+      <div
+        className="demo loading-calendar"
+        aria-busy="true"
+        aria-label="Loading current month"
+      />
+    );
+  return <CalendarDemo full={full} initial={initial} />;
+}
+function CalendarDemo({ full, initial }) {
   const [lang, setLang] = useState("en"),
     [mode, setMode] = useState("Single"),
     [dates, setDates] = useState([initial]),

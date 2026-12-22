@@ -29,7 +29,18 @@ try {
   };
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).click();
+  // It is already Tuesday in Nepal, but still Monday in UTC.
+  await page.clock.setFixedTime(new Date("2026-12-21T18:15:00Z"));
   await go("");
+  await page.waitForSelector(
+    '.nc-day[aria-current="date"][aria-pressed="true"]',
+  );
+  assert.match(await page.locator(".today-line").innerText(), /७ पुस २०८३/);
+  assert.equal(
+    await page.locator(".today-line time").getAttribute("datetime"),
+    "2026-12-22",
+  );
+  assert.match(await page.locator(".output").innerText(), /2026-12-22/);
   if (process.env.CAPTURE) await page.screenshot({ path: "/tmp/home.png" });
   const footer = page.locator("footer");
   assert.match(await footer.innerText(), /© 2026 Jiban Budhathoki/);
@@ -48,7 +59,8 @@ try {
   await go("");
   await click("Nepali");
   await page.locator(".nc-day").nth(1).click();
-  assert.match(await page.locator(".output").innerText(), /2026-04-15/);
+  assert.match(await page.locator(".output").innerText(), /2026-12-17/);
+  assert.match(await page.locator(".today-line").innerText(), /७ पुस २०८३/);
   await click("Toggle light and dark theme");
   await page.getByRole("link", { name: "Get started", exact: true }).click();
   await page.waitForURL("**/v2.0.0/installation/");

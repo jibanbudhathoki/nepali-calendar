@@ -1,3 +1,5 @@
+import { Today, useNepalToday } from "../components/Today";
+import { formatBS, iso, bsToAd } from "np-calendar/core";
 import Converter from "../components/Converter";
 import Head from "next/head";
 import { Header, Icon, Copy, Side } from "../components/Controls";
@@ -57,6 +59,7 @@ const descriptions = {
 };
 function Home({ v }) {
   const old = v !== latest;
+  const date = useNepalToday();
   const command = "npm i np-calendar" + (old ? "@" + v : "");
   return (
     <main id="main" className="wrap">
@@ -71,6 +74,7 @@ function Home({ v }) {
             <br />
             Calendar<span>.</span>
           </h1>
+          <Today date={date} />
           <p>
             {old
               ? "Offline Bikram Sambat conversion and date pickers for React Native, Expo and JavaScript."
@@ -95,12 +99,12 @@ function Home({ v }) {
           {old ? (
             <div className="frame legacy">
               <span className="micro">BS → AD</span>
-              <h2>१ वैशाख २०८३</h2>
-              <p>14 April 2026</p>
+              <h2 lang="ne">{date && formatBS(date, "ne")}</h2>
+              <p>{date && iso(bsToAd(date))}</p>
               <a href={pathFor("core", v)}>Conversion guide →</a>
             </div>
           ) : (
-            <Demo />
+            <Demo initial={date} />
           )}
         </div>
       </section>

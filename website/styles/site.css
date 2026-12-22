@@ -969,3 +969,24 @@ footer .copyright {
   right: 40px;
   z-index: 2;
 }
+.today-line {
+  margin: 0 0 20px;
+  min-height: 48px;
+}
+.today-line time {
+  display: block;
+  margin-top: 5px;
+  font-size: clamp(14px, 1.3vw, 16px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.today-line strong {
+  font-size: 1.12em;
+}
+.today-line time span {
+  padding-inline: 4px;
+  color: var(--sub);
+}
+.loading-calendar {
+  min-height: 450px;
+}
