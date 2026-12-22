@@ -1,0 +1,14 @@
+name: nepali_calendar
+description: Offline Bikram Sambat calendar, customizable Material pickers and date conversion.
+version: 3.0.0
+publish_to: none
+repository: https://github.com/jibanbudhathoki/nepali-calendar
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+  flutter: '>=3.27.0'
+dependencies:
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

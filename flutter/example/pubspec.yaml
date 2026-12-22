@@ -1,0 +1,11 @@
+name: nepali_calendar_example
+publish_to: none
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  nepali_calendar:
+    path: ../
+flutter:
+  uses-material-design: true

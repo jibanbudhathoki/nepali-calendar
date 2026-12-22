@@ -10,3 +10,14 @@ example/web/next-env.d.ts
 *.tsbuildinfo
 test-results/
 playwright-report/
+.dart_tool/
+.pub/
+.flutter-plugins*
+flutter/**/build/
+flutter/**/pubspec.lock
+.gradle/
+android/**/build/
+ios/.build/
+ios/.swiftpm/
+dotnet/**/bin/
+dotnet/**/obj/
