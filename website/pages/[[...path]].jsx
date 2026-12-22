@@ -1,6 +1,8 @@
 import { Today, useNepalToday } from "../components/Today";
 import { formatBS, iso, bsToAd } from "np-calendar/core";
 import Converter from "../components/Converter";
+import { Fragment } from "react";
+import Creator, { creator } from "../components/Creator";
 import Head from "next/head";
 import { Header, Icon, Copy, Side } from "../components/Controls";
 import Demo from "../components/Demo";
@@ -31,7 +33,7 @@ export function getStaticProps({ params }) {
 }
 const descriptions = {
   about:
-    "Nepali Calendar is an open-source library for developers building apps that use Bikram Sambat dates.",
+    "Meet Jiban Budhathoki, the creator of Nepali Calendar, and learn how this open-source project brings Bikram Sambat dates to everyday apps.",
   guides:
     "Start with installation, then choose a platform or learn how to build your own date picker.",
   installation:
@@ -224,9 +226,10 @@ function Article({ slug, v, blocks }) {
         )}
         {blocks.map((b, i) =>
           b.kind === "heading" ? (
-            <h2 id={b.id} key={i}>
-              {b.text}
-            </h2>
+            <Fragment key={b.id}>
+              <h2 id={b.id}>{b.text}</h2>
+              {slug === "about" && i === 0 && <Creator />}
+            </Fragment>
           ) : b.kind === "code" ? (
             <div className="code" key={i}>
               <div className="codebar">
@@ -247,6 +250,15 @@ function Article({ slug, v, blocks }) {
         )}
         {slug === "about" && (
           <section className="listing">
+            <a href={repo + "/blob/master/LICENSE"}>
+              MIT License <Icon name="up" />
+            </a>
+            <a href={repo + "/blob/master/NOTICE"}>
+              Month data attribution <Icon name="up" />
+            </a>
+            <a href="https://www.nrb.org.np/contents/uploads/2026/03/Holiday-List-2083-English.pdf">
+              Nepal Rastra Bank holiday list (PDF) <Icon name="up" />
+            </a>
             <a href={repo + "/issues/new"}>
               Report an issue <Icon name="up" />
             </a>
@@ -322,6 +334,16 @@ export default function Page(props) {
     url,
     description,
     version: v,
+    ...(home && { creator }),
+    ...(slug === "about" && {
+      mainEntity: {
+        "@type": "SoftwareSourceCode",
+        name: "Nepali Calendar",
+        codeRepository: repo,
+        license: repo + "/blob/master/LICENSE",
+        creator,
+      },
+    }),
     ...(home
       ? { codeRepository: repo, license: repo + "/blob/master/LICENSE" }
       : { headline: title }),

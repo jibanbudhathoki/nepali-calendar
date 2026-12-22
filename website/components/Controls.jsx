@@ -261,5 +261,5 @@ const keywords = {
   events: "holidays festivals disabled",
   "custom-ui": "hooks theme style",
   versions: "releases changelog",
-  about: "Jiban Budhathoki creator contribute issues license contact",
+  about: "Jiban Budhathoki creator maintainer Senior Software Engineer author who built this contribute issues license contact sources",
 };

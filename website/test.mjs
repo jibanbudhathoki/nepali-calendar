@@ -53,9 +53,21 @@ try {
   await footer.getByText("About Us").click();
   await page.waitForURL("**/v2.0.0/about/");
   assert.equal(await page.locator("h1").innerText(), "About Us");
+  const checkCreator = async () => {
+    const card = page.locator(".creator");
+    assert.match(await card.innerText(), /Jiban Budhathoki/);
+    assert.match(await card.innerText(), /Senior Software Engineer/);
+    const author = JSON.parse(
+      await page.locator('script[type="application/ld+json"]').textContent(),
+    ).mainEntity.creator;
+    assert.equal(author.name, "Jiban Budhathoki");
+    assert.equal(await card.getByRole("link").getAttribute("href"), author.url);
+  };
+  await checkCreator();
   await page.getByLabel("Documentation version").selectOption("1.0.0");
   await page.waitForURL("**/v1.0.0/about/");
   assert.match(await footer.innerText(), /v1.0.0/);
+  await checkCreator();
   await go("");
   await click("Nepali");
   await page.locator(".nc-day").nth(1).click();
