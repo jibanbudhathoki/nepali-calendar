@@ -109,7 +109,16 @@ void main() {
     Future<void> pick(int i, String label) async {
       await tester.tap(find.byType(DropdownButton<int>).at(i));
       await tester.pumpAndSettle();
-      await tester.tap(find.text(label).last);
+      // A long dropdown can place the selected year at the viewport edge.
+      final menu = find.byType(ListView);
+      final option = find.descendant(of: menu, matching: find.text(label));
+      await tester.scrollUntilVisible(
+        option,
+        i == 0 && int.parse(label) < c.anchor.year ? -120 : 120,
+        scrollable: find.descendant(of: menu, matching: find.byType(Scrollable)),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(option);
       await tester.pumpAndSettle();
     }
 
@@ -117,6 +126,10 @@ void main() {
     await pick(1, 'Jestha');
     await pick(2, '3');
     expect(c.selected.single, BsDate(2082, 2, 3));
+    await pick(0, '2100');
+    await pick(1, 'Chaitra');
+    await pick(2, '31');
+    expect(c.selected.single, maxDate);
     await tester.enterText(find.byType(TextFormField), '२०८३-१-१');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
