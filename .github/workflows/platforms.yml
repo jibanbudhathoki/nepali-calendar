@@ -34,3 +34,12 @@ jobs:
         with:
           name: android
           path: android/calendar/build/outputs/aar/calendar-release.aar
+  ios:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - run: xcodebuild -scheme NepaliCalendar -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
