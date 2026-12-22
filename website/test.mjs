@@ -61,7 +61,27 @@ try {
       await page.locator('script[type="application/ld+json"]').textContent(),
     ).mainEntity.creator;
     assert.equal(author.name, "Jiban Budhathoki");
-    assert.equal(await card.getByRole("link").getAttribute("href"), author.url);
+    const avatar = card.getByRole("img", { name: author.name });
+    await avatar.evaluate((img) => img.decode());
+    assert.ok(await avatar.evaluate((img) => img.naturalWidth >= 96));
+    const portfolio = card.getByRole("link", { name: "Portfolio" });
+    await portfolio.waitFor();
+    assert.ok(
+      await portfolio.evaluate((link) => {
+        const style = getComputedStyle(link);
+        return style.color !== style.backgroundColor;
+      }),
+      "Portfolio label must be visible against the button background",
+    );
+    assert.equal(author.url, "https://jibanbudhathoki.com.np");
+    assert.equal(
+      await portfolio.getAttribute("href"),
+      author.url,
+    );
+    assert.equal(
+      await card.getByRole("link", { name: "GitHub" }).getAttribute("href"),
+      "https://github.com/jibanbudhathoki",
+    );
   };
   await checkCreator();
   await page.getByLabel("Documentation version").selectOption("1.0.0");
@@ -124,6 +144,36 @@ try {
   await page.setViewportSize({ width: 360, height: 800 });
   await go("");
   await click("Toggle light and dark theme");
+  const head = page.locator(".nc-head");
+  const jump = head.locator("button[aria-expanded]");
+  await jump.waitFor();
+  for (const width of [320, 360, 768, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const { left, right, center, buttons } = await head.evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      const buttons = Array.from(el.querySelectorAll("button"), (b) =>
+        b.getBoundingClientRect().toJSON(),
+      );
+      return {
+        left: rect.left,
+        right: rect.right,
+        center: rect.left + rect.width / 2,
+        buttons,
+      };
+    });
+    assert.ok(left >= 0 && right <= width && buttons.length === 3);
+    assert.ok(buttons.every((b) => b.width >= 44 && b.height >= 44));
+    assert.ok(Math.abs(buttons[1].x + buttons[1].width / 2 - center) < 1);
+  }
+  await page.setViewportSize({ width: 360, height: 800 });
+  const original = await jump.innerText();
+  await head.getByRole("button").last().click();
+  assert.notEqual(await jump.innerText(), original);
+  await head.getByRole("button").first().click();
+  assert.equal(await jump.innerText(), original);
+  await jump.click();
+  assert.equal(await jump.getAttribute("aria-expanded"), "true");
+  await jump.click();
   if (process.env.CAPTURE) await page.screenshot({ path: "/tmp/phone.png" });
   await click("Open navigation");
   await page.getByRole("dialog").getByText("Guides", { exact: true }).click();

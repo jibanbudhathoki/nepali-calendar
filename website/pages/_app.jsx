@@ -1,3 +1,4 @@
+import "../styles/tailwind.css";
 import "np-calendar/styles.css";
 import "../styles/site.css";
 import { GeistSans } from "geist/font/sans";

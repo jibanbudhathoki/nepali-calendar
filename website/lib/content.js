@@ -78,11 +78,11 @@ export function content(slug, v) {
       v,
     );
   }
-  const historic = "content/v1-" + slug + ".md";
+  const historic = "features/" + slug + "/v1.md";
   const source = read(
     v !== latest && fs.existsSync(historic)
       ? historic
-      : "content/" + slug + ".md",
+      : "features/" + slug + "/content.md",
   );
   return parse(source.replaceAll("VERSION", v));
 }

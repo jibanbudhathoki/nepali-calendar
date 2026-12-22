@@ -63,7 +63,7 @@ function CalendarDemo({ full, initial }) {
   return (
     <div className={"demo " + (full ? "full" : "")}>
       {full && (
-        <div className="modes">
+        <div className="modes flex flex-wrap items-center justify-center">
           {Object.keys(widgets).map((m) => (
             <button
               key={m}
@@ -80,8 +80,8 @@ function CalendarDemo({ full, initial }) {
           ))}
         </div>
       )}
-      <div className="frame">
-        <div className="demohead">
+      <div className="frame min-w-0 rounded-[18px] border border-solid border-rule bg-paper">
+        <div className="demohead flex items-center justify-between">
           <span className="micro">
             <i />
             Live preview
@@ -116,7 +116,7 @@ function CalendarDemo({ full, initial }) {
         </div>
       </div>
       {full && !["Fields", "Input"].includes(mode) && (
-        <div className="toggles">
+        <div className="toggles flex flex-wrap items-center justify-center">
           <label>
             <input
               type="checkbox"

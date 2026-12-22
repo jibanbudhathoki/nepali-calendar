@@ -1,0 +1,15 @@
+/* The app and the npm widget own their resets. Keep Preflight out of their cascade. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" source(none);
+@source "../pages";
+@source "../features";
+@source "../components";
+
+@theme inline {
+  --color-paper: var(--bg);
+  --color-ink: var(--ink);
+  --color-subtle: var(--sub);
+  --color-panel: var(--soft);
+  --color-rule: var(--line);
+}

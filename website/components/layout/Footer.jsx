@@ -1,0 +1,15 @@
+import { pathFor, repo } from "../../lib/routes";
+export default function Footer({ v }) {
+  return (
+    <footer className="mt-auto border-0 border-t border-solid border-rule">
+      <div className="wrap flex flex-wrap items-center text-[13px] text-subtle">
+        <span className="copyright">© 2026 Jiban Budhathoki</span>
+        <a href={pathFor("about", v)}>About Us</a>
+        <a href={repo + "/blob/master/LICENSE"}>MIT License</a>
+        <a href={repo}>GitHub ↗</a>
+        <a href={"https://www.npmjs.com/package/np-calendar/v/" + v}>npm ↗</a>
+        <a href={repo + "/releases/tag/v" + v}>v{v} ↗</a>
+      </div>
+    </footer>
+  );
+}

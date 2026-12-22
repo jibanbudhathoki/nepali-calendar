@@ -133,8 +133,8 @@ export function Header({ slug, v }) {
         .includes(q.trim().toLowerCase()),
   );
   return (
-    <header>
-      <div className="wrap bar">
+    <header className="sticky top-0 z-20 border-0 border-b border-solid border-rule bg-paper">
+      <div className="wrap bar flex items-center">
         <Logo v={v} />
         <label className="version">
           <select
@@ -261,5 +261,6 @@ const keywords = {
   events: "holidays festivals disabled",
   "custom-ui": "hooks theme style",
   versions: "releases changelog",
-  about: "Jiban Budhathoki creator maintainer Senior Software Engineer author who built this contribute issues license contact sources",
+  about:
+    "Jiban Budhathoki creator maintainer Senior Software Engineer author who built this contribute issues license contact sources",
 };

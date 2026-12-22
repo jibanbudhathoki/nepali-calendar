@@ -41,7 +41,7 @@ npm ci
 npm run dev
 ```
 
-Open http://localhost:3000/nepali-calendar/. Edit JavaScript guides in `website/content` and platform examples in the Flutter, Android, iOS and .NET READMEs. The route list and version switcher use `website/lib/routes.js`. The unversioned URLs follow the current documentation. Maintain the original imports and feature set in the v1 guides when editing shared pages.
+Open http://localhost:3000/nepali-calendar/. Edit each guide in `website/features/<page>/content.md` and its optional `v1.md` override. Page-specific React views live in those same folders. The Next.js Pages Router resolves versioned URLs in `website/pages`. Shared layout components live in `website/components/layout`. Use Tailwind CSS utilities for layout and the theme variables in `website/styles` for appearance. Edit native examples in the Flutter, Android, iOS and .NET READMEs. The route list and version switcher use `website/lib/routes.js`. The unversioned URLs follow the current documentation. Maintain the original imports and feature set in the v1 guides when editing shared pages.
 
 Run `npm run build` to export static pages and validate links. Run `CHROMIUM_PATH="/path/to/chrome" npm test` with Python 3 and Chrome installed. GitHub Actions tests the exported site before deploying `website/out` to Pages from master. Keep the Pages source set to GitHub Actions and leave generated assets out of Git.
 

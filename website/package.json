@@ -16,7 +16,10 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
     "playwright-core": "1.66.1",
-    "prettier": "^3.6.2"
+    "postcss": "^8.5.35",
+    "prettier": "^3.6.2",
+    "tailwindcss": "^4.3.5"
   }
 }
