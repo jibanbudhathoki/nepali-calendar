@@ -2,8 +2,10 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.holidays2083 = void 0;
 exports.holidaysFor = holidaysFor;
+exports.observancesFor = observancesFor;
 const converters_1 = require("../core/converters");
 const formatters_1 = require("../core/formatters");
+const listings_1 = require("./listings");
 // Gazette 75/67, part 5, pp. 2–6 and the subsequent Bhadra decision.
 // See docs/calendar-data.md for the edition, amendments and exclusions.
 const records = [
@@ -91,6 +93,25 @@ for (const record of exports.holidays2083) {
     byDay.set(day, [...(byDay.get(day) ?? []), record]);
 }
 function holidaysFor(date, scope) {
-    const items = byDay.get((0, converters_1.ordinal)(date)) ?? [];
+    // Keep the scoped Gazette register authoritative for 2083.
+    const items = date.year === 2083
+        ? (byDay.get((0, converters_1.ordinal)(date)) ?? [])
+        : observancesFor(date)
+            .filter((item) => item.isHoliday)
+            .map(({ en, ne }) => ({
+            bs: { ...date },
+            ad: (0, formatters_1.iso)((0, converters_1.bsToAd)(date)),
+            en,
+            ne,
+            scope: "calendar",
+        }));
     return items.filter((h) => scope === undefined || scope === h.scope);
+}
+/** Source listings include festivals and commemorations. Flags do not imply nationwide closure. */
+function observancesFor(date) {
+    return (listings_1.listings[(0, converters_1.ordinal)(date)] ?? []).map(([en, ne, flag]) => ({
+        en,
+        ne,
+        isHoliday: flag === 1,
+    }));
 }

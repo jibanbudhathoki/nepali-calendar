@@ -14,6 +14,9 @@ private let gregorian: Calendar = {
     return c
 }()
 private let epoch = gregorian.date(from: DateComponents(year: 1943, month: 4, day: 14))!
+private let listings = Dictionary(grouping: Table.listings
+    .flatMap { $0.components(separatedBy: "~") }
+    .map { $0.components(separatedBy: "|") }, by: { $0[0] })
 private let observances = Table.holidays.components(separatedBy: "~").map { $0.components(separatedBy: "|") }
 
 func digits(_ value: String, _ nepali: Bool) -> String {
@@ -71,6 +74,9 @@ public struct BsDate: Hashable, Comparable, CustomStringConvertible {
     public static func months(_ nepali: Bool) -> [String] { (nepali ? Table.nepali : Table.english).components(separatedBy: " ") }
     public func format(nepali: Bool = false) -> String {
         digits("\(day) \(Self.months(nepali)[month-1]) \(year)",nepali)
+    }
+    public func calendarObservances(nepali: Bool = false, holidaysOnly: Bool = false) -> [String] {
+        (listings[String(ordinal)] ?? []).filter { !holidaysOnly || $0[3] == "1" }.map { $0[nepali ? 2 : 1] }
     }
     public func holidays(nepali: Bool = false) -> [String] {
         observances.filter { $0[0] == String(ordinal) }.map { $0[nepali ? 2 : 1] }

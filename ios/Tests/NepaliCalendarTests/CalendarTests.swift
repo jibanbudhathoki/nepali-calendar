@@ -12,6 +12,7 @@ final class CalendarTests: XCTestCase {
             if d.day == 1 { XCTAssertEqual(d.grid().compactMap{$0}.count, BsDate.daysInMonth(d.year,d.month)) }
         }
         XCTAssertEqual(BsDate.parse("२०८३-०१-०१")?.holidays().first,"Nepali New Year")
+        XCTAssertEqual(BsDate.parse("2083-01-01")?.calendarObservances().count, 3)
         XCTAssertNil(BsDate.parse("2083-04-32"))
         XCTAssertNil(BsDate.maximum.adding(days:1))
     }

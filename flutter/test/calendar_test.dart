@@ -32,6 +32,7 @@ void main() {
     expect(parseBS('2083-01/01'), isNull);
     expect(parseBS('2083-04-32'), isNull);
     expect(holidaysFor(first), contains('Nepali New Year'));
+    expect(observancesFor(first), contains("Mesh Sankranti"));
     expect(formatBS(first, nepali: true), '१ वैशाख २०८३');
   });
   test('reverse range, toggle and bounds', () {

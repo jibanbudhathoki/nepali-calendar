@@ -57,6 +57,11 @@ public sealed record BsDate : IComparable<BsDate>
     public static string Digits(string s,bool ne) => !ne ? s : new string(s.Select(c => char.IsAsciiDigit(c) ? (char)('०'+c-'0') : c).ToArray());
     public string Format(bool ne=false) => Digits($"{Day} {Months(ne)[Month-1]} {Year}",ne);
     public override string ToString() => FormattableString.Invariant($"{Year:D4}-{Month:D2}-{Day:D2}");
+    private static readonly ILookup<int,string[]> Listings = Table.listings
+        .SelectMany(s => s.Split('~')).Select(s => s.Split('|'))
+        .ToLookup(row => int.Parse(row[0], CultureInfo.InvariantCulture));
+    public IEnumerable<string> CalendarObservances(bool ne=false, bool holidaysOnly=false) =>
+        Listings[Ordinal].Where(row => !holidaysOnly || row[3]=="1").Select(row => row[ne ? 2 : 1]);
     public IEnumerable<string> Holidays(bool ne=false) => Observances.Where(r => r[0]==Ordinal.ToString(CultureInfo.InvariantCulture)).Select(r=>r[ne?2:1]);
     public static BsDate? Parse(string input)
     {

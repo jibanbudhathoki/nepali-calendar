@@ -9,6 +9,10 @@ private val offsets = Table.lengths.chunked(2).runningFold(0) { n, s -> n + s.to
 private val epoch = LocalDate.of(1943, 4, 14)
 private val holidays = Table.holidays.split('~').map { it.split('|') }
 
+private val listings by lazy {
+    Table.listings.flatMap { it.split('~') }.map { it.split('|') }.groupBy { it[0].toInt() }
+}
+
 internal fun digits(value: String, ne: Boolean) =
     if (!ne) value else value.map { if (it in '0'..'9') '०' + (it - '0') else it }.joinToString("")
 
@@ -28,6 +32,8 @@ data class BsDate(val year: Int, val month: Int, val day: Int) : Comparable<BsDa
         return BsDate(y, m, minOf(day, daysInMonth(y, m)))
     }
     fun format(ne: Boolean = false) = digits("$day ${months(ne)[month-1]} $year", ne)
+    fun observances(ne: Boolean = false, holidaysOnly: Boolean = false) =
+        listings[ordinal].orEmpty().filter { !holidaysOnly || it[3] == "1" }.map { it[if (ne) 2 else 1] }
     fun holidays(ne: Boolean = false) = holidays.filter { it[0] == ordinal.toString() }.map { it[if (ne) 2 else 1] }
     fun grid(weekly: Boolean = false): List<BsDate?> {
         val first = if (weekly) this else copy(day = 1)

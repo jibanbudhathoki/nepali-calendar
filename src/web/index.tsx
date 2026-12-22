@@ -14,6 +14,7 @@ export {
   fromOrdinal,
   holidays2083,
   holidaysFor,
+  observancesFor,
   type HolidayScope,
   isValidBS,
   iso,

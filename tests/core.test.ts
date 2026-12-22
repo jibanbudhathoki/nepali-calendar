@@ -163,3 +163,33 @@ it("pins all civil month boundaries in the national 2083 calendar", () => {
     ).toBe(expected),
   );
 });
+
+import { observancesFor } from "../src/core";
+import { listings } from "../src/data/listings";
+it("separates source festivals from government closures", () => {
+  let count = 0,
+    flags = 0;
+  for (const [key, rows] of Object.entries(listings)) {
+    const date = fromOrdinal(Number(key));
+    const items = observancesFor(date);
+    expect(items.length).toBe(rows.length);
+    count += rows.length;
+    const marked = items.filter((x) => x.isHoliday);
+    flags += marked.length;
+    if (date.year !== 2083) {
+      expect(holidaysFor(date, "calendar").map((x) => x.ne)).toEqual(
+        marked.map((x) => x.ne),
+      );
+      expect(holidaysFor(date, "national")).toEqual([]);
+    }
+  }
+  expect([count, flags]).toEqual([3359, 416]);
+  expect(observancesFor({ year: 2083, month: 1, day: 1 })).toContainEqual({
+    en: "Mesh Sankranti",
+    ne: "मेष सङ्क्रान्ति",
+    isHoliday: false,
+  });
+  expect(observancesFor(minDate)).toEqual([]);
+  expect(observancesFor({ year: 2100, month: 1, day: 1 })).toEqual([]);
+  expect(iso(bsToAd({ year: 2097, month: 1, day: 1 }))).toBe("2040-04-13");
+});

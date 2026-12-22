@@ -13,6 +13,7 @@ class ConversionTest {
             if (bs.day == 1) assertEquals(BsDate.daysInMonth(bs.year,bs.month),bs.grid().filterNotNull().size)
         }
         assertEquals("Nepali New Year",BsDate.parse("२०८३-०१-०१")!!.holidays().first())
+        assertTrue(BsDate(2083,1,1).observances().contains("Mesh Sankranti"))
         assertNull(BsDate.parse("2083-04-32"))
     }
 }

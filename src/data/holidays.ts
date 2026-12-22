@@ -2,8 +2,11 @@ import { bsToAd, fromOrdinal, ordinal } from "../core/converters";
 import { iso } from "../core/formatters";
 import type { CivilDate } from "../types";
 
+import { listings } from "./listings";
+
 // Dates are explicitly year-bound. Never project lunar festivals into other years.
 export type HolidayScope =
+  | "calendar"
   | "national"
   | "valley"
   | "hills"
@@ -108,6 +111,27 @@ for (const record of holidays2083) {
   byDay.set(day, [...(byDay.get(day) ?? []), record]);
 }
 export function holidaysFor(date: CivilDate, scope?: HolidayScope) {
-  const items = byDay.get(ordinal(date)) ?? [];
+  // Keep the scoped Gazette register authoritative for 2083.
+  const items =
+    date.year === 2083
+      ? (byDay.get(ordinal(date)) ?? [])
+      : observancesFor(date)
+          .filter((item) => item.isHoliday)
+          .map(({ en, ne }) => ({
+            bs: { ...date },
+            ad: iso(bsToAd(date)),
+            en,
+            ne,
+            scope: "calendar" as const,
+          }));
   return items.filter((h) => scope === undefined || scope === h.scope);
+}
+
+/** Source listings include festivals and commemorations. Flags do not imply nationwide closure. */
+export function observancesFor(date: CivilDate) {
+  return (listings[ordinal(date)] ?? []).map(([en, ne, flag]) => ({
+    en,
+    ne,
+    isHoliday: flag === 1,
+  }));
 }

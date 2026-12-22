@@ -11,6 +11,7 @@ for (int i=0;i<36890;i++){
     if(d.Day==1 && d.Grid().Count(x=>x!=null)!=BsDate.DaysInMonth(d.Year,d.Month)) throw new Exception("grid");
 }
 var first = BsDate.Parse("२०८३-०१-०१")!;
+if(!first.CalendarObservances().Contains("Mesh Sankranti")) throw new Exception("festival");
 if(first.Holidays().First()!="Nepali New Year" || BsDate.Parse("2083-04-32")!=null) throw new Exception("parse");
 using var services = new ServiceCollection().AddLogging().BuildServiceProvider();
 await using var renderer = new HtmlRenderer(services,services.GetRequiredService<ILoggerFactory>());
