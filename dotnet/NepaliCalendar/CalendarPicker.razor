@@ -1,0 +1,99 @@
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Web
+@if (Popup) {
+    <button type="button" @onclick="Toggle" aria-expanded="@open">@(Value.FirstOrDefault()?.Format(Nepali) ?? (Nepali ? "मिति छान्नुहोस्" : "Choose date"))</button>
+}
+@if (!Popup || open) {
+<section class="calendar @(Popup ? "sheet" : "")" aria-label="Bikram Sambat" @onkeydown="Keys">
+    <header>
+        <button type="button" @onclick="() => Move(-1)" aria-label="Previous">‹</button>
+        <select aria-label="Year" value="@anchor.Year" @onchange="ChangeYear">
+            @for (int y=Min.Year;y<=Max.Year;y++) { <option value="@y">@Label(y)</option> }
+        </select>
+        <select aria-label="Month" value="@anchor.Month" @onchange="ChangeMonth">
+            @for (int m=1;m<=12;m++) { <option value="@m">@(BsDate.Months(Nepali)[m-1])</option> }
+        </select>
+        <button type="button" @onclick="() => Move(1)" aria-label="Next">›</button>
+    </header>
+    <div class="grid" @ontouchstart="Start" @ontouchend="End">
+        @foreach(var name in (Nepali ? Table.weekNe : Table.weekEn).Split(' ')) { <small>@name</small> }
+        @foreach(var d in anchor.Grid(Weekly)) {
+            if (d is null) { <span></span> }
+            else {
+                var state = new DayState(d, Value.Contains(d), !Available(d), Titles(d).ToArray());
+                <button type="button" disabled="@state.Disabled" aria-pressed="@state.Selected.ToString().ToLowerInvariant()"
+                    title="@string.Join(", ",state.Events)" class="@Style(d)" @onclick="() => Pick(d)">
+                    @if (DayTemplate != null) { @DayTemplate(state) }
+                    else {
+                        @Label(d.Day)
+                        @if(ShowAd) { <small>@d.Ad.Day</small> }
+                        @if(state.Events.Count>0) { <span>•</span> }
+                    }
+                </button>
+            }
+        }
+    </div>
+    <button type="button" @onclick="() => Go(BsDate.Today())">@(Nepali?"आज":"Today")</button>
+    <input aria-label="BS date" placeholder="YYYY-MM-DD" @onchange="Manual" />
+    @if (invalid) { <span role="alert">@(Nepali?"अमान्य मिति":"Invalid date")</span> }
+    @if (Popup) { <button type="button" @onclick="Toggle">@(Nepali?"बन्द":"Close")</button> }
+    @foreach (var title in Value.SelectMany(Titles)) { <p>@title</p> }
+</section>
+}
+@code {
+    [Parameter] public BsDate? Initial {get;set;}
+    [Parameter] public BsDate Min {get;set;} = BsDate.Minimum;
+    [Parameter] public BsDate Max {get;set;} = BsDate.Maximum;
+    [Parameter] public BsDate[] Value {get;set;} = [];
+    [Parameter] public EventCallback<BsDate[]> ValueChanged {get;set;}
+    [Parameter] public SelectionMode Mode {get;set;}
+    [Parameter] public bool Weekly {get;set;}
+    [Parameter] public bool Nepali {get;set;}
+    [Parameter] public bool Popup {get;set;}
+    [Parameter] public bool ShowAd {get;set;} = true;
+    [Parameter] public bool ShowHolidays {get;set;}
+    [Parameter] public Func<BsDate,bool>? Disabled {get;set;}
+    [Parameter] public Func<BsDate,IEnumerable<string>>? Events {get;set;}
+    [Parameter] public RenderFragment<DayState>? DayTemplate {get;set;}
+    private BsDate anchor = BsDate.Minimum;
+    private bool open,invalid;
+    private double? start;
+    protected override void OnInitialized() => Go(Initial ?? Value.FirstOrDefault() ?? BsDate.Today());
+    protected override void OnParametersSet() => Go(anchor);
+    private string Label(int n) => BsDate.Digits(n.ToString(),Nepali);
+    private void Toggle() => open = !open;
+    private void Keys(KeyboardEventArgs e) { if(e.Key=="Escape") open=false; }
+    private void Go(BsDate d) => anchor = BsDate.FromOrdinal(Math.Clamp(d.Ordinal,Min.Ordinal,Max.Ordinal));
+    private void ChangeYear(ChangeEventArgs e) => Go(new(int.Parse(e.Value!.ToString()!),anchor.Month,1));
+    private void ChangeMonth(ChangeEventArgs e) => Go(new(anchor.Year,int.Parse(e.Value!.ToString()!),1));
+    private bool Available(BsDate d) => d.Ordinal>=Min.Ordinal && d.Ordinal<=Max.Ordinal && Disabled?.Invoke(d)!=true;
+    private IEnumerable<string> Titles(BsDate d) => (Events?.Invoke(d) ?? []).Concat(ShowHolidays ? d.Holidays(Nepali) : []);
+    private string Style(BsDate d) => Value.Contains(d) ? "chosen" :
+        Mode==SelectionMode.Range && Value.Length==2 && Value[0].Ordinal<d.Ordinal && Value[1].Ordinal>d.Ordinal ? "between" : "";
+    private void Start(TouchEventArgs e) => start=e.Touches.FirstOrDefault()?.ClientX;
+    private void End(TouchEventArgs e) {
+        if(start is double x && e.ChangedTouches.FirstOrDefault() is {} touch && Math.Abs(touch.ClientX-x)>50) Move(touch.ClientX<x ? 1 : -1);
+        start=null;
+    }
+    private void Move(int n) {
+        if(Weekly) Go(BsDate.FromOrdinal(Math.Clamp(anchor.Ordinal+n*7,Min.Ordinal,Max.Ordinal)));
+        else if((anchor.Year-2000)*12+anchor.Month-1+n is >=0 and <1092) Go(anchor.AddMonths(n));
+    }
+    private async Task Manual(ChangeEventArgs e) {
+        var d=BsDate.Parse(e.Value?.ToString() ?? "");
+        invalid=d==null || !Available(d);
+        if(!invalid) await Pick(d!);
+    }
+    private async Task Pick(BsDate d) {
+        if(!Available(d)) return;
+        invalid=false;
+        Go(d);
+        BsDate[] next = Mode switch {
+            SelectionMode.Multiple => Value.Contains(d) ? Value.Where(v=>v!=d).ToArray() : Value.Append(d).Order().ToArray(),
+            SelectionMode.Range when Value.Length==1 => Value.Append(d).Order().ToArray(),
+            _ => [d]
+        };
+        if(Mode==SelectionMode.Single) open=false;
+        await ValueChanged.InvokeAsync(next);
+    }
+}

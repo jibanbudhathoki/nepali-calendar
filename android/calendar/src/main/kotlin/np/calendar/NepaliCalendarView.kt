@@ -97,7 +97,7 @@ class NepaliCalendarView(context: Context) : LinearLayout(context) {
             if(d == null) Space(context) else {
                 val labels = titles(d)
                 val active = d in selected
-                val label = digits(d.day.toString(),nepali) + (if(labels.isEmpty()) "" else " •") + (if(showEnglishDate) "\n${d.ad.day}" else "")
+                val label = digits(d.day.toString(),nepali) + (if(labels.isEmpty()) "" else " •") + (if(showEnglishDate) "\n${d.ad.dayOfMonth}" else "")
                 val cell = dayBuilder?.invoke(d,active,labels) ?: button(label){}.apply {
                     if(active) { setBackgroundColor(accent); setTextColor(Color.WHITE) }
                     else if(mode==Selection.RANGE && selected.size==2 && d in selected.first()..selected.last()) setBackgroundColor((accent and 0xffffff) or 0x33000000)
