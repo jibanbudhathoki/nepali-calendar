@@ -74,10 +74,7 @@ try {
       "Portfolio label must be visible against the button background",
     );
     assert.equal(author.url, "https://jibanbudhathoki.com.np");
-    assert.equal(
-      await portfolio.getAttribute("href"),
-      author.url,
-    );
+    assert.equal(await portfolio.getAttribute("href"), author.url);
     assert.equal(
       await card.getByRole("link", { name: "GitHub" }).getAttribute("href"),
       "https://github.com/jibanbudhathoki",
@@ -178,6 +175,50 @@ try {
   await click("Open navigation");
   await page.getByRole("dialog").getByText("Guides", { exact: true }).click();
   await page.waitForURL("**/v2.0.0/guides/");
+  for (const [path, count, width] of [
+    ["v1.0.0/", 3, 1440],
+    ["", 9, 320],
+  ]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.mouse.move(0, 0);
+    await go(path);
+    const strip = page.locator(".platforms");
+    const links = strip.getByRole("link");
+    assert.equal(await links.count(), count);
+    assert.equal(await links.locator("svg:first-child").count(), count);
+    const track = strip.locator("div:has(>div>a)").first();
+    await page.waitForFunction(() =>
+      document
+        .querySelector(".platforms")
+        .getAnimations({ subtree: true })
+        .some((a) => a.currentTime > 0),
+    );
+    assert.ok(
+      await track.evaluate((el) => {
+        const animation = el.getAnimations()[0];
+        const group = el.firstElementChild;
+        return (
+          animation.effect.getTiming().iterations === Infinity &&
+          el.offsetWidth - group.offsetWidth >= el.parentElement.offsetWidth
+        );
+      }),
+    );
+    await click("Pause platform scrolling");
+    await strip
+      .locator('[aria-hidden="true"] > a')
+      .first()
+      .waitFor({ state: "hidden" });
+    await click("Resume platform scrolling");
+    await page.keyboard.press("Tab");
+    assert.ok(
+      await links.first().evaluate((el) => el === document.activeElement),
+    );
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.keyboard.press("Shift+Tab");
+    assert.equal(await strip.getByRole("button").count(), 0);
+    assert.equal(await strip.locator("a:visible").count(), count);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+  }
   const paths =
     base === local
       ? fs

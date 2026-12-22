@@ -1,0 +1,100 @@
+.section {
+  border-block: 1px solid var(--line);
+}
+.control {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--sub);
+}
+.control:hover {
+  color: var(--ink);
+  background: var(--soft);
+}
+.window {
+  min-width: 0;
+  overflow: clip;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 24px,
+    black calc(100% - 24px),
+    transparent
+  );
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide var(--duration) linear infinite;
+}
+@keyframes slide {
+  to {
+    transform: translateX(var(--step));
+  }
+}
+.group {
+  display: flex;
+  column-gap: 36px;
+  padding-left: 36px;
+}
+.group a {
+  gap: 8px;
+  min-height: 46px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.group a svg:last-child {
+  color: var(--sub);
+  margin-left: -4px;
+}
+.group a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (hover: hover) {
+  .window:hover .track {
+    animation-play-state: paused;
+  }
+}
+/* Expose every destination in a static list when navigating with the keyboard. */
+:is(.section[data-paused="true"] .window, .window:has(:focus-visible)) {
+  overflow: visible;
+  mask-image: none;
+}
+:is(.section[data-paused="true"] .window, .window:has(:focus-visible)) .track {
+  animation: none;
+  width: auto;
+}
+:is(.section[data-paused="true"] .window, .window:has(:focus-visible)) .group {
+  flex-wrap: wrap;
+  padding: 0;
+  column-gap: 24px;
+}
+:is(.section[data-paused="true"] .window, .window:has(:focus-visible))
+  .group[aria-hidden] {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    overflow: visible;
+    mask-image: none;
+  }
+  .control,
+  .group[aria-hidden] {
+    display: none;
+  }
+  .track {
+    animation: none;
+    width: auto;
+  }
+  .group {
+    flex-wrap: wrap;
+    padding: 0;
+    column-gap: 24px;
+  }
+}

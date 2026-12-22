@@ -1,8 +1,9 @@
 import { Today, useNepalToday } from "../../components/Today";
 import { formatBS, iso, bsToAd } from "np-calendar/core";
 import { Icon, Copy } from "../../components/Controls";
+import PlatformSupport from "./PlatformSupport";
 import Demo from "../../components/Demo";
-import { latest, pathFor, names, supports, groups } from "../../lib/routes";
+import { latest, pathFor } from "../../lib/routes";
 import { descriptions } from "../../lib/descriptions";
 export default function Home({ v }) {
   const old = v !== latest;
@@ -55,19 +56,7 @@ export default function Home({ v }) {
           )}
         </div>
       </section>
-      <section className="platforms">
-        <h2>Platform support</h2>
-        <div>
-          {["core", ...groups.Platforms]
-            .filter((s) => supports(s, v))
-            .map((s) => (
-              <a key={s} href={pathFor(s, v)}>
-                {s === "core" ? "JavaScript" : names[s]}{" "}
-                <Icon name="up" size={14} />
-              </a>
-            ))}
-        </div>
-      </section>
+      <PlatformSupport version={v} />
       <section className="features grid min-[841px]:grid-cols-3">
         {[
           ["book", "guides", "Browse guides"],
