@@ -45,7 +45,8 @@
   min-height: 46px;
   white-space: nowrap;
   font-size: 14px;
-  font-weight: 550;
+  font-weight: 500;
+  color: var(--sub);
   letter-spacing: -0.02em;
 }
 .group a svg:last-child {
@@ -53,8 +54,7 @@
   margin-left: -4px;
 }
 .group a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--ink);
 }
 @media (hover: hover) {
   .window:hover .track {

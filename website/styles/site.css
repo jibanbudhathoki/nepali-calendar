@@ -82,7 +82,7 @@ p {
   color: var(--sub);
 }
 .wrap {
-  width: min(1180px, 91%);
+  width: min(1140px, 90%);
   margin-inline: auto;
 }
 .skip {
@@ -118,15 +118,18 @@ p {
   align-items: center;
 }
 .bar {
-  height: 76px;
+  height: 68px;
   gap: 12px;
 }
 .brand {
-  font-size: 19px;
-  letter-spacing: -0.055em;
+  font-size: 17px;
+  letter-spacing: -0.045em;
   font-weight: 670;
   gap: 10px;
   white-space: nowrap;
+}
+.brand svg {
+  width: 25px;
 }
 .version {
   position: relative;
@@ -226,7 +229,7 @@ dialog::backdrop {
 }
 .hero {
   gap: 4%;
-  padding: 58px 0 54px;
+  padding: 64px 0;
 }
 .micro,
 .platforms h2,
@@ -249,31 +252,46 @@ dialog::backdrop {
 }
 .release {
   width: fit-content;
+  font:
+    500 13px var(--font-sans),
+    sans-serif;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  gap: 8px;
+}
+.release span {
+  border: 1px solid var(--line);
+  padding: 3px 8px;
+  border-radius: 20px;
+  font: 12px var(--mono);
+  color: var(--ink);
 }
 .release:hover {
   color: var(--ink);
 }
 .hero h1 {
-  font-size: clamp(72px, 7.5vw, 103px);
-  line-height: 0.99;
-  letter-spacing: -0.077em;
-  margin: 26px 0;
-  font-weight: 620;
+  font-size: clamp(52px, 5.85vw, 76px);
+  line-height: 1.1;
+  letter-spacing: -0.075em;
+  margin: 18px 0;
+  font-weight: 560;
 }
-.hero h1 span {
-  color: var(--sub);
+.hero h1 em {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.06em;
 }
 .hero p {
-  font-size: clamp(17px, 1.6vw, 21px);
-  line-height: 1.52;
-  letter-spacing: -0.024em;
-  max-width: 445px;
+  font-size: clamp(17px, 1.45vw, 19px);
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  max-width: 435px;
   text-wrap: pretty;
 }
 .command {
-  margin: 32px 0 22px;
-  padding: 8px 9px 8px 18px;
-  width: min(100%, 372px);
+  margin: 28px 0 18px;
+  padding: 7px 9px 7px 16px;
+  width: min(100%, 344px);
   font: 14px var(--mono);
 }
 .command span {
@@ -305,7 +323,7 @@ dialog::backdrop {
 .actions .primary {
   background: var(--ink);
   color: var(--bg);
-  padding: 12px 21px;
+  padding: 12px 18px;
   border-radius: 9px;
   gap: 18px;
 }
@@ -313,25 +331,21 @@ dialog::backdrop {
   opacity: 0.75;
 }
 .visual {
-  padding: 28px 22px;
-  background: radial-gradient(var(--dot) 0.85px, transparent 1px) center/16px
-    16px;
-  min-height: 480px;
+  isolation: isolate;
+  min-height: 470px;
 }
-.visual:before,
-.visual:after {
-  content: "+";
+.contours {
   position: absolute;
-  color: var(--sub);
-  font: 20px var(--mono);
+  width: 134%;
+  pointer-events: none;
+  color: var(--ink);
+  opacity: 0.19;
+  mask-image: radial-gradient(ellipse at center, black 38%, transparent 72%);
+  z-index: -1;
 }
-.visual:before {
-  left: -5px;
-  top: -10px;
-}
-.visual:after {
-  right: -5px;
-  bottom: -10px;
+main:has(.hero) {
+  overflow: clip;
+  overflow-clip-margin: 4vw;
 }
 .demo {
   width: min(100%, 418px);
@@ -339,8 +353,8 @@ dialog::backdrop {
 }
 .frame {
   box-shadow:
-    0 20px 40px -18px #0002,
-    0 3px 8px #00000008;
+    0 16px 45px -14px #0002,
+    0 2px 5px #00000008;
   padding: 0 20px;
 }
 .legacy {
@@ -363,7 +377,7 @@ dialog::backdrop {
 }
 .demohead {
   border-bottom: 1px solid var(--line);
-  padding: 13px 0;
+  padding: 14px 0;
 }
 .switch {
   padding: 3px;
@@ -494,7 +508,7 @@ dialog::backdrop {
   text-decoration: underline;
 }
 .docs {
-  padding: 50px 0 80px;
+  padding: 44px 0 80px;
 }
 aside {
   position: sticky;
@@ -546,12 +560,12 @@ nav section a[aria-current="page"] {
   padding-top: 18px;
 }
 article h1 {
-  font-size: clamp(37px, 4vw, 52px);
+  font-size: clamp(35px, 3.7vw, 46px);
   margin: 14px 0;
   letter-spacing: -0.058em;
 }
 article h2 {
-  font-size: 26px;
+  font-size: 24px;
   margin: 42px 0 14px;
 }
 article p {
@@ -560,7 +574,7 @@ article p {
   color: color-mix(in srgb, var(--ink) 81%, var(--bg));
 }
 article .lead {
-  font-size: 19px;
+  font-size: 18px;
   line-height: 1.55;
   letter-spacing: -0.02em;
   color: var(--sub);
@@ -606,7 +620,7 @@ article > a {
   background: #121214;
   color: #eeeeef;
   border: 1px solid #303034;
-  border-radius: 12px;
+  border-radius: 9px;
   overflow: hidden;
 }
 .codebar {
@@ -761,7 +775,7 @@ footer .copyright {
     width: 100%;
   }
   .hero h1 {
-    font-size: 78px;
+    font-size: 64px;
   }
   .features {
     gap: 38px;
@@ -802,11 +816,11 @@ footer .copyright {
     right: 3px;
   }
   .hero h1 {
-    font-size: clamp(59px, 17.8vw, 76px);
-    margin: 22px 0;
+    font-size: clamp(38px, 11.7vw, 62px);
+    margin: 16px 0;
   }
   .hero p {
-    font-size: 18px;
+    font-size: 16px;
   }
   .command {
     margin: 24px 0 20px;
@@ -912,22 +926,43 @@ footer .copyright {
   z-index: 2;
 }
 .today-line {
-  margin: 0 0 20px;
-  min-height: 48px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 3px;
+  margin-top: 32px;
+  min-height: 46px;
+}
+.today-line svg {
+  grid-row: span 2;
+}
+.today-line .micro {
+  font-size: 10px;
 }
 .today-line time {
-  display: block;
-  margin-top: 5px;
-  font-size: clamp(14px, 1.3vw, 16px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-size: 14px;
+  color: var(--sub);
+  letter-spacing: -0.01em;
 }
 .today-line strong {
   font-size: 1.12em;
+  color: var(--ink);
 }
 .today-line time span {
   padding-inline: 4px;
-  color: var(--sub);
+}
+@media (max-width: 540px) {
+  .today-line {
+    margin-top: 24px;
+    column-gap: 10px;
+  }
+  .today-line time {
+    font-size: 13px;
+  }
+  .hero {
+    gap: 18px;
+  }
 }
 .loading-calendar {
   min-height: 450px;

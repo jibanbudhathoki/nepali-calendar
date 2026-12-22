@@ -1,3 +1,4 @@
+import Contours from "./Contours";
 import { Today, useNepalToday } from "../../components/Today";
 import { formatBS, iso, bsToAd } from "np-calendar/core";
 import { Icon, Copy } from "../../components/Controls";
@@ -11,22 +12,19 @@ export default function Home({ v }) {
   const command = "npm i np-calendar" + (v !== latest ? "@" + v : "");
   return (
     <main id="main" className="wrap">
-      <section className="hero grid min-w-0 items-center min-[841px]:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
+      <section className="hero grid min-w-0 items-center min-[841px]:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div>
           <a className="micro release" href={pathFor("versions", v)}>
-            <i />v{v} · {v !== latest ? "Previous" : "Latest"} release{" "}
+            <span>v{v}</span> {v !== latest ? "Previous" : "Latest"} release
             <Icon name="up" size={14} />
           </a>
           <h1>
-            Nepali
-            <br />
-            Calendar<span>.</span>
+            Nepali <em>Calendar</em>
           </h1>
-          <Today date={date} />
           <p>
             {old
               ? "Offline Bikram Sambat conversion and date pickers for React Native, Expo and JavaScript."
-              : "Bikram Sambat date pickers and offline conversion for web, mobile and native apps."}
+              : "Add a Bikram Sambat date picker to your app. Convert dates between BS and AD, even offline."}
           </p>
           <div className="command flex items-center gap-3 rounded-[10px] border border-solid border-rule bg-panel">
             <span>$</span>
@@ -37,13 +35,15 @@ export default function Home({ v }) {
             <a className="primary" href={pathFor("installation", v)}>
               Get started <Icon name="arrow" />
             </a>
-            <a href={pathFor(v !== latest ? "guides" : "playground", v)}>
+            <a href={pathFor(old ? "guides" : "playground", v)}>
               {old ? "Browse guides" : "Open playground"}{" "}
               <Icon name="up" size={16} />
             </a>
           </div>
+          <Today date={date} />
         </div>
         <div className="visual relative grid min-w-0 place-items-center">
+          <Contours />
           {old ? (
             <div className="frame legacy rounded-[18px] border border-solid border-rule bg-paper">
               <span className="micro">BS → AD</span>

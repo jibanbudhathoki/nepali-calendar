@@ -25,6 +25,18 @@ export function Today({ date }) {
   const ad = date && iso(bsToAd(date));
   return (
     <div className="today-line">
+      <svg
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        aria-hidden="true"
+      >
+        <path d="M2 17h20M5 21h14M7 14a5 5 0 0 1 10 0M12 3v2M4 6l2 2m12 0 2-2M1 13h2m18 0h2" />
+      </svg>
       <span className="micro">Today in Nepal</span>
       {date && (
         <time dateTime={ad}>

@@ -10,20 +10,20 @@ import {
   SiBlazor,
 } from "react-icons/si";
 import { FiPause, FiPlay } from "react-icons/fi";
-import { Icon } from "../../components/Controls";
+
 import { groups, names, pathFor, supports } from "../../lib/routes";
 import styles from "./PlatformSupport.module.css";
 
 const logos = {
-  core: [SiJavascript, "#f7df1e"],
-  mobile: [SiReact, "light-dark(#087ea4, #61dafb)"],
-  expo: [SiExpo],
-  react: [SiReact, "light-dark(#087ea4, #61dafb)"],
-  nextjs: [SiNextdotjs],
-  flutter: [SiFlutter, "light-dark(#0277bd, #54c5f8)"],
-  android: [SiAndroid, "light-dark(#138347, #3ddc84)"],
-  ios: [SiSwift, "#f05138"],
-  dotnet: [SiBlazor, "light-dark(#512bd4, #af98ff)"],
+  core: SiJavascript,
+  mobile: SiReact,
+  expo: SiExpo,
+  react: SiReact,
+  nextjs: SiNextdotjs,
+  flutter: SiFlutter,
+  android: SiAndroid,
+  ios: SiSwift,
+  dotnet: SiBlazor,
 };
 
 export default function PlatformSupport({ version }) {
@@ -67,23 +67,15 @@ export default function PlatformSupport({ version }) {
               aria-hidden={copy > 0 || undefined}
             >
               {platforms.map((slug) => {
-                const [Logo, color] = logos[slug];
+                const Logo = logos[slug];
                 return (
                   <a
                     key={slug}
                     href={pathFor(slug, version)}
                     tabIndex={copy ? -1 : undefined}
                   >
-                    <Logo
-                      aria-hidden="true"
-                      size={21}
-                      style={{
-                        color,
-                        background: slug === "core" ? "#111" : undefined,
-                      }}
-                    />
+                    <Logo aria-hidden="true" size={21} />
                     {slug === "core" ? "JavaScript" : names[slug]}
-                    <Icon name="up" size={14} />
                   </a>
                 );
               })}
