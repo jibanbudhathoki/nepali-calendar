@@ -233,7 +233,41 @@ try {
           "v2.0.0/flutter/",
           "nextjs/",
         ];
-  for (const path of paths) await go(path);
+  for (const path of [...paths, ...(base === local ? ["404.html"] : [])]) {
+    await go(path);
+    const brand = page.locator(".brand img");
+    await brand.evaluate((img) => img.decode());
+    const logo = await brand.getAttribute("src");
+    assert.equal(logo, "/nepali-calendar/icon.svg?v=mountain");
+    assert.equal(
+      await page.locator('link[rel="icon"][sizes="any"]').getAttribute("href"),
+      logo,
+    );
+    assert.equal(
+      await page.locator('link[rel="icon"][sizes="32x32"]').count(),
+      1,
+    );
+    assert.equal(await page.locator('link[rel="apple-touch-icon"]').count(), 1);
+    for (const theme of ["light", "dark"]) {
+      if ((await page.locator("html").getAttribute("data-theme")) !== theme)
+        await click("Toggle light and dark theme");
+      const colors = await page.evaluate(() => {
+        const artwork = document.querySelector(".summit, .landscape");
+        return [
+          getComputedStyle(document.body).backgroundColor,
+          getComputedStyle(artwork.querySelector("circle")).fill,
+          getComputedStyle(document.body).getPropertyValue("--accent").trim(),
+        ];
+      });
+      assert.equal(
+        colors[0],
+        theme === "dark" ? "rgb(16, 23, 44)" : "rgb(255, 255, 255)",
+        path,
+      );
+      assert.match(colors[1], /sunset/);
+      assert.equal(colors[2], theme === "dark" ? "#a6b8ff" : "#384ed1", path);
+    }
+  }
   assert.deepEqual(errors, []);
   console.log(
     "Passed interactions, theme, versions and mobile widths:",

@@ -72,15 +72,7 @@ export function Copy({ text }) {
 export function Logo({ v }) {
   return (
     <a className="brand" href={pathFor("home", v)}>
-      <svg width="29" height="31" viewBox="0 0 32 34" aria-hidden="true">
-        <rect x="1" y="4" width="30" height="29" rx="6" fill="currentColor" />
-        <path d="M9 1v6M23 1v6" stroke="currentColor" strokeWidth="3" />
-        <path
-          stroke="var(--bg)"
-          strokeWidth="2"
-          d="M5 12h22M10 17v4m6-4v4m6-4v4m-12 3v4m6-4v4"
-        />
-      </svg>
+      <img src={root + "/icon.svg?v=mountain"} width="34" height="34" alt="" />
       Nepali Calendar
     </a>
   );

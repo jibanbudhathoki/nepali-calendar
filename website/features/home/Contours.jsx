@@ -1,10 +1,10 @@
 // Original vector landscape. The skyline stays anchored to the calendar on wide screens.
-export default function Landscape() {
+export default function Landscape({ compact = false } = {}) {
   return (
     <svg
-      className="landscape"
+      className={compact ? "summit" : "landscape"}
       aria-hidden="true"
-      viewBox="0 0 1440 340"
+      viewBox={compact ? "308 0 568 340" : "0 0 1440 340"}
       preserveAspectRatio="none"
     >
       <defs>

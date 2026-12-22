@@ -1,1 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6"/><path d="M4 10h24M9 15v4m7-4v4m7-4v4M9 23v4m7-4v4" stroke="white" stroke-width="3"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Nepali Calendar</title>
+  <defs>
+    <linearGradient id="indigo" x1="0" x2="0.85" y1="0" y2="1">
+      <stop stop-color="#536af5"/>
+      <stop offset="1" stop-color="#2e41c2"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#indigo)" d="M12 10h1v3a6 6 0 0 0 12 0v-3h14v3a6 6 0 0 0 12 0v-3h1a11 11 0 0 1 11 11v31a11 11 0 0 1-11 11H12A11 11 0 0 1 1 52V21A11 11 0 0 1 12 10Z"/>
+  <path stroke="#5066eb" stroke-width="8" stroke-linecap="round" d="M19 5v8M45 5v8"/>
+  <circle cx="16.5" cy="29" r="6.5" fill="#ff825a"/>
+  <path fill="white" d="m5 53 25-26 12 13 6-5 12 15-13-8-4 3 1 3-14-13-4.5 10-2.5-3Z"/>
+</svg>

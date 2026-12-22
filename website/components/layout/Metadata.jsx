@@ -1,5 +1,5 @@
 import Head from "next/head";
-import { root, site, pathFor, repo, names, latest } from "../../lib/routes";
+import { site, pathFor, repo, names, latest } from "../../lib/routes";
 import { descriptions } from "../../lib/descriptions";
 import { creator } from "../../features/about/Creator";
 export default function Metadata({ slug, v }) {
@@ -12,7 +12,7 @@ export default function Metadata({ slug, v }) {
     v;
   const description =
     (home
-      ? v === latest
+      ? v !== "1.0.0"
         ? "Offline Nepali calendar for React, Next.js, React Native, Expo, Flutter, Android, SwiftUI and .NET."
         : "Bikram Sambat library for React Native, Expo and JavaScript."
       : descriptions[slug]) +
@@ -58,7 +58,7 @@ export default function Metadata({ slug, v }) {
       <meta property="og:type" content={home ? "website" : "article"} />
       <meta property="og:url" content={url} />
       <meta name="twitter:card" content="summary" />
-      <link rel="icon" href={root + "/icon.svg"} />
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

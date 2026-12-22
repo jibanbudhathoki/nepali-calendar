@@ -1,3 +1,4 @@
+import Landscape from "../../features/home/Contours";
 import { descriptions } from "../../lib/descriptions";
 import { Fragment } from "react";
 import { Side, Copy } from "../Controls";
@@ -34,10 +35,13 @@ export default function Article({ slug, v, blocks }) {
         <Side slug={slug} v={v} />
       </aside>
       <article className="min-w-0 [overflow-wrap:anywhere]">
-        <div className="micro">
-          {active} <span>/</span> v{v}
+        <div className="article-title">
+          <Landscape compact />
+          <div className="micro">
+            {active} <span>/</span> v{v}
+          </div>
+          <h1>{names[slug]}</h1>
         </div>
-        <h1>{names[slug]}</h1>
         <p className="lead">{descriptions[slug]}</p>
         {slug === "core" && <Converter />}
         {v !== latest && (
