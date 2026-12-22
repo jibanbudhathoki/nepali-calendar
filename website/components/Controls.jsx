@@ -157,7 +157,7 @@ export function Header({ slug, v }) {
           <Icon name="down" size={14} />
         </label>
         <nav className="toplinks">
-          {["guides", "playground", "versions"]
+          {["guides", "playground", "versions", "about"]
             .filter((s) => supports(s, v))
             .map((s) => (
               <a
@@ -261,4 +261,5 @@ const keywords = {
   events: "holidays festivals disabled",
   "custom-ui": "hooks theme style",
   versions: "releases changelog",
+  about: "Jiban Budhathoki creator contribute issues license contact",
 };

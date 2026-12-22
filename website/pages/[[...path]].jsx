@@ -1,6 +1,6 @@
 import Converter from "../components/Converter";
 import Head from "next/head";
-import { Header, Icon, Copy, Side, Logo } from "../components/Controls";
+import { Header, Icon, Copy, Side } from "../components/Controls";
 import Demo from "../components/Demo";
 import {
   repo,
@@ -28,6 +28,8 @@ export function getStaticProps({ params }) {
   return { props: { slug, v, blocks: content(slug, v) } };
 }
 const descriptions = {
+  about:
+    "Nepali Calendar is an open-source library for developers building apps that use Bikram Sambat dates.",
   guides:
     "Start with installation, then choose a platform or learn how to build your own date picker.",
   installation:
@@ -239,6 +241,19 @@ function Article({ slug, v, blocks }) {
             </p>
           ),
         )}
+        {slug === "about" && (
+          <section className="listing">
+            <a href={repo + "/issues/new"}>
+              Report an issue <Icon name="up" />
+            </a>
+            <a href={repo + "/blob/master/CONTRIBUTING.md"}>
+              Contributing guide <Icon name="up" />
+            </a>
+            <a href={pathFor("guides", v)}>
+              Explore v{v} guides <Icon name="arrow" />
+            </a>
+          </section>
+        )}
         <div className="pager">
           {[at - 1, at + 1].map((i) =>
             order[i] ? (
@@ -294,7 +309,11 @@ export default function Page(props) {
       : "https://jibanbudhathoki.github.io" + pathFor(slug, v);
   const schema = {
     "@context": "https://schema.org",
-    "@type": home ? "SoftwareSourceCode" : "TechArticle",
+    "@type": home
+      ? "SoftwareSourceCode"
+      : slug === "about"
+        ? "AboutPage"
+        : "TechArticle",
     name: title,
     url,
     description,
@@ -327,9 +346,10 @@ export default function Page(props) {
       {home ? <Home v={v} /> : <Article {...props} />}
       <footer>
         <div className="wrap">
-          <Logo v={v} />
-          <span>MIT License</span>
-          <a href={root + "/NOTICE.txt"}>Credits</a>
+          <span className="copyright">© 2026 Jiban Budhathoki</span>
+          <a href={pathFor("about", v)}>About Us</a>
+          <a href={repo + "/blob/master/LICENSE"}>MIT License</a>
+          <a href={repo}>GitHub ↗</a>
           <a href={"https://www.npmjs.com/package/np-calendar/v/" + v}>
             npm ↗
           </a>

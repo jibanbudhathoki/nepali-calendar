@@ -741,13 +741,19 @@ footer .wrap {
   color: var(--sub);
   font-size: 13px;
 }
-footer .brand {
+footer .copyright {
   margin-right: auto;
   color: var(--ink);
-  font-size: 16px;
+  font-weight: 550;
 }
-footer svg {
-  width: 21px;
+@media (max-width: 960px) {
+  .toplinks {
+    gap: 14px;
+    margin-right: 0;
+  }
+  .bar {
+    gap: 6px;
+  }
 }
 @media (max-width: 1060px) {
   .docs {
@@ -891,7 +897,7 @@ footer svg {
   .features {
     padding-block: 38px;
   }
-  footer .brand {
+  footer .copyright {
     flex-basis: 100%;
   }
   footer .wrap {

@@ -16,7 +16,7 @@ export const groups = {
     "dotnet",
   ],
   "Using the calendar": ["pickers", "custom-ui", "events", "playground"],
-  Project: ["versions"],
+  Project: ["versions", "about"],
 };
 export const names = {
   home: "Home",
@@ -36,6 +36,7 @@ export const names = {
   events: "Events & holidays",
   playground: "Playground",
   versions: "Versions",
+  about: "About Us",
 };
 export const legacy = [
   "home",
@@ -47,6 +48,7 @@ export const legacy = [
   "pickers",
   "custom-ui",
   "versions",
+  "about",
 ];
 export const supports = (slug, v) => v === latest || legacy.includes(slug);
 export const pathFor = (slug, v = latest) =>

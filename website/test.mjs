@@ -31,6 +31,21 @@ try {
     page.getByRole("button", { name, exact: true }).click();
   await go("");
   if (process.env.CAPTURE) await page.screenshot({ path: "/tmp/home.png" });
+  const footer = page.locator("footer");
+  assert.match(await footer.innerText(), /© 2026 Jiban Budhathoki/);
+  assert.doesNotMatch(await footer.innerText(), /Credits/);
+  assert.ok(
+    (await footer.getByText("MIT License").getAttribute("href")).endsWith(
+      "/blob/master/LICENSE",
+    ),
+  );
+  await footer.getByText("About Us").click();
+  await page.waitForURL("**/v2.0.0/about/");
+  assert.equal(await page.locator("h1").innerText(), "About Us");
+  await page.getByLabel("Documentation version").selectOption("1.0.0");
+  await page.waitForURL("**/v1.0.0/about/");
+  assert.match(await footer.innerText(), /v1.0.0/);
+  await go("");
   await click("Nepali");
   await page.locator(".nc-day").nth(1).click();
   assert.match(await page.locator(".output").innerText(), /2026-04-15/);
