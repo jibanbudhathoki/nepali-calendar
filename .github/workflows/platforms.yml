@@ -11,7 +11,7 @@ jobs:
         with:
           channel: stable
           cache: true
-      - run: node scripts/platform-data.mjs && node scripts/platform-docs.mjs && git diff --exit-code
+      - run: node scripts/platform-data.mjs && git diff --exit-code
       - working-directory: flutter
         run: |
           flutter pub get

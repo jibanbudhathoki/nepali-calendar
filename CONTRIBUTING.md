@@ -25,14 +25,28 @@ For releases, update package.json and README installation instructions, rerun al
 | `src/locales`, `src/data` | Store translated labels, month lengths and holiday observations. |
 | `src/types`, `src/utils` | Share date and picker types and convert numeral systems. |
 
-Keep the package entry points in `src/index.ts`, `src/core/index.ts` and `src/animated.tsx`. Run `pnpm compile` to regenerate `dist` and the browser copies in `docs/core`, `docs/data`, `docs/locales` and `docs/utils`. Commit those outputs with the source. The Expo app is in `example`. Automated checks live in `tests` and `.github/workflows`.
+Keep the package entry points in `src/index.ts`, `src/core/index.ts` and `src/animated.tsx`. Run `pnpm compile` to regenerate `dist`. Commit those outputs with the source. The Expo app is in `example`. Automated checks live in `tests` and `.github/workflows`.
 
 ## Web and Node 18
 
-The compiled library supports Node 18. Use Node 22 for repository tooling. After compiling, run `npm ci` in `example/web` to get a fresh copy of the local package. Run `npm run check` and `npm run build` there on Node 18.20.8. With Node 22 run `npx playwright install chromium` and `npm test` there. From the repository root run `node scripts/playground.mjs` to sync the Vite demo and licenses into GitHub Pages. Other guides are static HTML under docs. Update their canonical links and sitemap when adding pages.
+The compiled library supports Node 18. Use Node 22 for repository tooling. After compiling, run `npm ci` in `example/web` to get a fresh copy of the local package. Run `npm run check` and `npm run build` there on Node 18.20.8. With Node 22 run `npx playwright install chromium` and `npm test` there.
+
+## Next.js documentation
+
+Run these commands with Node 22 from the repository root.
+
+```sh
+cd website
+npm ci
+npm run dev
+```
+
+Open http://localhost:3000/nepali-calendar/. Edit JavaScript guides in `website/content` and platform examples in the Flutter, Android, iOS and .NET READMEs. The route list and version switcher use `website/lib/routes.js`. The unversioned URLs follow the current documentation. Maintain the original imports and feature set in the v1 guides when editing shared pages.
+
+Run `npm run build` to export static pages and validate links. Run `CHROMIUM_PATH="/path/to/chrome" npm test` with Python 3 and Chrome installed. GitHub Actions tests the exported site before deploying `website/out` to Pages from master. Keep the Pages source set to GitHub Actions and leave generated assets out of Git.
 
 ## Platform packages
 
-The TypeScript month table, holiday list and locale labels are the source of truth. After compiling TypeScript, regenerate the Dart, Kotlin, Swift and C# constants with `node scripts/platform-data.mjs`. Update each platform README and run `node scripts/platform-docs.mjs` for the four GitHub Pages guides. Keep MIT attribution with distributed copies.
+The TypeScript month table, holiday list and locale labels are the source of truth. After compiling TypeScript, regenerate the Dart, Kotlin, Swift and C# constants with `node scripts/platform-data.mjs`. Update each platform README and rebuild the website to verify its examples. Keep MIT attribution with distributed copies.
 
 Run Flutter tests from flutter, Gradle tests from android, Swift tests from the repository root and `dotnet run --project dotnet/Tests` from the root. The Platform packages workflow also installs the Flutter package by commit in a new consumer, builds an Android AAR and an iOS Simulator target, and packs the local .NET archive. Install examples are in the platform guides.

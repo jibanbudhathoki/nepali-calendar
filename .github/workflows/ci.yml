@@ -18,8 +18,8 @@ jobs:
       - run: pnpm check
       - run: pnpm test
       - run: pnpm compile
-      - run: git diff --exit-code -- dist docs
-      - run: test -z "$(git ls-files --others --exclude-standard dist docs)"
+      - run: git diff --exit-code -- dist
+      - run: test -z "$(git ls-files --others --exclude-standard dist)"
       - run: bash scripts/test-install.sh
   web:
     runs-on: ubuntu-latest
