@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nepali date picker for React | Nepali Calendar</title>
+    <meta
+      name="description"
+      content="Choose a BS year, month and day in React and read both Nepali and Gregorian dates."
+    />
+    <link
+      rel="canonical"
+      href="https://jibanbudhathoki.github.io/nepali-calendar/react/"
+    />
+    <meta
+      property="og:url"
+      content="https://jibanbudhathoki.github.io/nepali-calendar/react/"
+    />
+    <meta
+      property="og:title"
+      content="Nepali date picker for React | Nepali Calendar"
+    />
+    <meta
+      property="og:description"
+      content="Choose a BS year, month and day in React and read both Nepali and Gregorian dates."
+    />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "name": "Nepali date picker for React",
+        "description": "Choose a BS year, month and day in React and read both Nepali and Gregorian dates.",
+        "url": "https://jibanbudhathoki.github.io/nepali-calendar/react/",
+        "author": {
+          "@type": "Person",
+          "name": "Jiban Budhathoki",
+          "url": "https://github.com/jibanbudhathoki"
+        }
+      }
+    </script>
+    <script>
+      let t;
+      try {
+        t = localStorage.getItem("nc-theme");
+      } catch {}
+      document.documentElement.dataset.theme =
+        t ||
+        (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+    </script>
+    <link rel="stylesheet" href="../style.css" />
+    <script defer src="../theme.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="../"><b>१</b> Nepali Calendar</a>
+      <nav>
+        <a href="../installation/">Install</a
+        ><a href="../react/" aria-current="page">React</a
+        ><a href="../nextjs/">Next.js</a><a href="../mobile/">Mobile</a
+        ><a href="../custom-ui/">Custom UI</a><a href="../core/">Date API</a
+        ><a href="../playground/">Playground</a>
+      </nav>
+      <button id="theme">Theme</button>
+    </header>
+    <main class="guide">
+      <a class="eyebrow" href="../">NEPALI CALENDAR / 2.0.3</a>
+      <h1>Nepali date picker for React</h1>
+      <p>
+        Choose a BS year, month and day in React and read both Nepali and
+        Gregorian dates.
+      </p>
+      <h2>Set up your project</h2>
+      <p>
+        Follow the <a href="../installation/">installation steps</a> in your app
+        directory.
+      </p>
+      <div class="snippet">
+        <button class="copy">Copy</button>
+        <pre>
+npm i nepali-calendar@github:jibanbudhathoki/nepali-calendar#v2.0.3</pre>
+      </div>
+      <p>
+        Use React 19 and React DOM 19. Import the stylesheet once in
+        src/main.tsx. Render the picker below as your App component.
+      </p>
+      <div class="snippet">
+        <button class="copy">Copy</button>
+        <pre>import &#x27;nepali-calendar/styles.css&#x27;;</pre>
+      </div>
+      <h2>Pick a date</h2>
+      <div class="snippet">
+        <button class="copy">Copy</button>
+        <pre>
+import { NepaliDateSelect } from &#x27;nepali-calendar/react&#x27;;
+
+export default function Picker() {
+  return (
+    &lt;NepaliDateSelect
+      language=&quot;ne&quot;
+      initialMonth={{ year: 2083, month: 1, day: 1 }}
+      onChange={({ bs, ad }) =&gt; console.log(bs, ad)}
+    /&gt;
+  );
+}</pre>
+      </div>
+      <p>
+        Choose the year and month first. The list updates to show valid days.
+        Choosing a day calls onChange. For a controlled picker, store bs in
+        state and pass it back as value.
+      </p>
+      <h2>Choose a range</h2>
+      <p>
+        Import NepaliDateRangePicker from the same entry point. The first choice
+        sets start and the second sets end. Use NepaliMultiDatePicker for
+        separate days.
+      </p>
+      <div class="snippet">
+        <button class="copy">Copy</button>
+        <pre>
+&lt;NepaliDateRangePicker onChange={({ start, end }) =&gt; console.log(start, end)} /&gt;</pre>
+      </div>
+      <h2>Keyboard and touch</h2>
+      <p>
+        Use arrow keys to move through selectable days in the calendar. Press
+        Enter to select or Escape to dismiss a dialog. Swipe horizontally to
+        navigate. The web controls honor reduced motion.
+      </p>
+      <p><a href="../custom-ui/">Build your own controls →</a></p>
+      <div class="actions">
+        <a class="button" href="../playground/">Try the controls ↗</a
+        ><a
+          href="https://github.com/jibanbudhathoki/nepali-calendar/tree/master/example"
+          >Examples ↗</a
+        >
+      </div>
+    </main>
+    <footer>
+      MIT ·
+      <a href="https://github.com/jibanbudhathoki/nepali-calendar">GitHub ↗</a>
+      ·
+      <a
+        href="https://github.com/jibanbudhathoki/nepali-calendar/releases/tag/v2.0.3"
+        >Release 2.0.3</a
+      >
+      · Jiban Budhathoki
+    </footer>
+  </body>
+</html>

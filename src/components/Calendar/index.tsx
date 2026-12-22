@@ -1,8 +1,8 @@
 import { useColors } from "../../hooks/useColors";
-import type { ThemeOptions } from "../../themes";
 import { SwipeContext } from "./SwipeContext";
-import { indexEvents, type CalendarEvent } from "./Events";
-import { useMemo, useContext, useState, type ReactNode } from "react";
+import { useContext, useState } from "react";
+import { useCalendarModel } from "../../hooks/useCalendarModel";
+import type { CalendarProps } from "../../types/calendar";
 import { MonthJump } from "./MonthJump";
 import { View, Pressable, Text, StyleSheet } from "react-native";
 import {
@@ -12,80 +12,25 @@ import {
   formatBS,
   iso,
   monthNames,
-  ordinal,
   weekdays,
-  type CivilDate,
-  type CalendarDate,
-  type Language,
 } from "../../core";
-import {
-  useNepaliCalendar,
-  type NavigationOptions,
-} from "../../hooks/useNepaliCalendar";
-
-export type DateRange = { start: CivilDate; end?: CivilDate };
-export type DayState = {
-  events: readonly CalendarEvent[];
-  date: CalendarDate;
-  isSelected: boolean;
-  isToday: boolean;
-  disabled: boolean;
-  inRange: boolean;
-};
-export type CalendarProps = NavigationOptions &
-  ThemeOptions & {
-    language?: Language;
-    value?: CivilDate | null;
-    onDateSelect?: (d: CalendarDate) => void;
-    showEnglishDate?: boolean;
-    highlightSaturday?: boolean;
-    disabledDates?: readonly CivilDate[];
-    isDateDisabled?: (d: CalendarDate) => boolean;
-    renderDay?: (state: DayState) => ReactNode;
-    events?: readonly CalendarEvent[];
-    showHolidays?: boolean;
-    selectedDates?: readonly CivilDate[];
-    weekly?: boolean;
-    range?: DateRange | null;
-  };
-export type SingleDateProps = Omit<
+export type {
+  DateRange,
+  DayState,
   CalendarProps,
-  "selectedDates" | "weekly" | "range"
->;
+  SingleDateProps,
+} from "../../types/calendar";
 export function NepaliCalendar(props: CalendarProps) {
   const {
     language: lang = "en",
 
     showEnglishDate = true,
     highlightSaturday = true,
-    range,
   } = props;
   const Swipe = useContext(SwipeContext);
-  const eventsFor = useMemo(
-    () => indexEvents(props.events ?? [], !!props.showHolidays, lang),
-    [props.events, props.showHolidays, lang],
-  );
-  const multiple = props.selectedDates
-    ? new Set(props.selectedDates.map(ordinal))
-    : null;
   const c = useColors(props);
-  const [internal, setInternal] = useState<CivilDate>();
-  const selected = props.value === undefined ? internal : props.value;
-  const nav = useNepaliCalendar(
-    {
-      ...props,
-      initialMonth:
-        props.initialMonth ??
-        selected ??
-        range?.start ??
-        props.selectedDates?.[0],
-    },
-    props.weekly,
-  );
-  const { year, month, now } = nav;
-  const blocked = new Set(props.disabledDates?.map(ordinal));
-  const start = range ? ordinal(range.start) : undefined,
-    end = range?.end ? ordinal(range.end) : undefined;
+  const { nav, year, month, now, eventsFor, stateFor, select } =
+    useCalendarModel(props);
   const [jump, setJump] = useState(false);
   const ne = lang === "ne";
   const arrow = (prev: boolean) => {
@@ -146,21 +91,9 @@ export function NepaliCalendar(props: CalendarProps) {
         <View key={week} style={s.row}>
           {nav.days.slice(week * 7, week * 7 + 7).map((date, i) => {
             if (!date) return <View key={i} style={{ flex: 1 }} />;
-            const { bs, ad } = date,
-              n = ordinal(bs);
-            const events = eventsFor(bs, ad);
-            const isSelected = multiple
-              ? multiple.has(n)
-              : range !== undefined
-                ? n === start || n === end
-                : !!selected && n === ordinal(selected);
-            const inRange =
-              start !== undefined && end !== undefined && start < n && n < end;
-            const isToday = n === ordinal(now);
-            const disabled =
-              !nav.inBounds(bs) ||
-              blocked.has(n) ||
-              !!props.isDateDisabled?.(date);
+            const { bs, ad } = date;
+            const { events, isSelected, inRange, isToday, disabled } =
+              stateFor(date);
             const color = isSelected
               ? c.onAccent
               : i === 6 && highlightSaturday
@@ -177,10 +110,7 @@ export function NepaliCalendar(props: CalendarProps) {
                   events.map((e) => ", " + e.title).join("")
                 }
                 disabled={disabled}
-                onPress={() => {
-                  setInternal(bs);
-                  props.onDateSelect?.(date);
-                }}
+                onPress={() => select(date)}
                 style={({ pressed }) => [
                   s.cell,
                   {

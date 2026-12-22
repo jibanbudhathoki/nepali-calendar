@@ -4,6 +4,7 @@ import { Pressable, ScrollView, Text, View, StatusBar } from "react-native";
 import {
   NepaliCalendar,
   NepaliCalendarSheet,
+  NepaliDateSelect,
   NepaliDateInput,
   NepaliWeekCalendar,
   NepaliMultiDatePicker,
@@ -120,7 +121,16 @@ export default function App() {
           </View>
           <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
             {(ne
-              ? ["पात्रो", "मिति", "अवधि", "हप्ता", "बहु", "लेख्नुहोस्", "खोल्नुहोस्"]
+              ? [
+                  "पात्रो",
+                  "मिति",
+                  "अवधि",
+                  "हप्ता",
+                  "बहु",
+                  "लेख्नुहोस्",
+                  "खोल्नुहोस्",
+                  "वर्ष · महिना · गते",
+                ]
               : [
                   "Calendar",
                   "Picker",
@@ -129,6 +139,7 @@ export default function App() {
                   "Multiple",
                   "Input",
                   "Sheet",
+                  "Year · month · day",
                 ]
             ).map((label, i) => chip(label, () => setMode(i), mode === i))}
           </View>
@@ -154,6 +165,12 @@ export default function App() {
             <NepaliMultiDatePicker {...props} />
           ) : mode === 5 ? (
             <NepaliDateInput
+              {...props}
+              value={date}
+              onChange={(d) => setDate(d.bs)}
+            />
+          ) : mode === 7 ? (
+            <NepaliDateSelect
               {...props}
               value={date}
               onChange={(d) => setDate(d.bs)}

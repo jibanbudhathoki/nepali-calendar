@@ -1,1 +1,14 @@
-{"expo":{"name":"Nepali Calendar","slug":"nepali-calendar-demo","version":"0.2.0","userInterfaceStyle":"automatic","android":{"package":"com.jiban.nepalicalendardemo"},"ios":{"bundleIdentifier":"com.jiban.nepalicalendardemo"}}}
+{
+  "expo": {
+    "name": "Nepali Calendar",
+    "slug": "nepali-calendar-demo",
+    "version": "2.0.3",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.jiban.nepalicalendardemo"
+    },
+    "ios": {
+      "bundleIdentifier": "com.jiban.nepalicalendardemo"
+    }
+  }
+}

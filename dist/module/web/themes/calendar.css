@@ -1,0 +1,292 @@
+.nc {
+  --nc-surface: #fff;
+  --nc-ink: #18243a;
+  --nc-soft: #58677c;
+  --nc-accent: #11685e;
+  --nc-onAccent: #fff;
+  --nc-weekend: #af304a;
+  --nc-range: #d9f3ec;
+  --nc-line: color-mix(in srgb, var(--nc-soft) 25%, transparent);
+  font:
+    400 15px/1.4 system-ui,
+    sans-serif;
+  color: var(--nc-ink);
+  color-scheme: light;
+  max-width: 100%;
+  text-align: left;
+}
+.nc[data-theme="dark"] {
+  --nc-surface: #14212f;
+  --nc-ink: #f5f9ff;
+  --nc-soft: #b2c1d6;
+  --nc-accent: #72e1c7;
+  --nc-onAccent: #102c26;
+  --nc-weekend: #ff96a7;
+  --nc-range: #254a4a;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  .nc[data-theme="system"] {
+    --nc-surface: #14212f;
+    --nc-ink: #f5f9ff;
+    --nc-soft: #b2c1d6;
+    --nc-accent: #72e1c7;
+    --nc-onAccent: #102c26;
+    --nc-weekend: #ff96a7;
+    --nc-range: #254a4a;
+    color-scheme: dark;
+  }
+}
+.nc,
+.nc * {
+  box-sizing: border-box;
+}
+.nc button,
+.nc select,
+.nc input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.nc button,
+.nc select {
+  cursor: pointer;
+  min-height: 42px;
+  border-radius: 10px;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+.nc button:disabled {
+  cursor: not-allowed;
+  opacity: 0.34;
+}
+.nc button:focus-visible,
+.nc select:focus-visible,
+.nc input:focus-visible {
+  outline: 2px solid var(--nc-accent);
+  outline-offset: -2px;
+}
+.nc button:focus-visible[aria-pressed="true"] {
+  outline-color: var(--nc-onAccent);
+  outline-offset: -4px;
+}
+.nc button:enabled:hover:not([aria-pressed="true"]) {
+  background: var(--nc-range);
+}
+.nc-calendar,
+.nc-picker,
+.nc-input,
+.nc-loading {
+  width: 100%;
+  max-width: 30rem;
+}
+.nc-loading {
+  min-height: 18rem;
+}
+.nc-calendar,
+.nc-sheet {
+  background: var(--nc-surface);
+  padding: clamp(8px, 2vw, 16px);
+  border: 1px solid var(--nc-line);
+  border-radius: 20px;
+}
+.nc-head {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.nc-head button {
+  font-size: 25px;
+  color: var(--nc-accent);
+}
+.nc-head button:nth-child(2) {
+  font-size: 17px;
+  color: var(--nc-ink);
+}
+.nc-panel {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.nc-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  --nc-slide: 16%;
+  animation: nc-enter 0.2s ease-out;
+}
+.nc-grid[data-direction="-1"] {
+  --nc-slide: -16%;
+}
+.nc-label {
+  padding: 6px 0;
+  text-align: center;
+  color: var(--nc-soft);
+  font-weight: 600;
+  font-size: 12px;
+}
+.nc .nc-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  line-height: 1.25;
+  padding: 5px 0 2px;
+  position: relative;
+}
+.nc-day small {
+  font-size: 11px;
+  color: var(--nc-soft);
+  font-weight: 400;
+}
+.nc [data-sat] {
+  color: var(--nc-weekend);
+}
+.nc [data-range] {
+  background: var(--nc-range);
+}
+.nc [aria-current="date"] {
+  box-shadow: inset 0 0 0 1.5px var(--nc-accent);
+}
+.nc button[aria-pressed="true"] {
+  background: var(--nc-accent);
+  color: var(--nc-onAccent);
+}
+.nc button[aria-pressed="true"] small {
+  color: inherit;
+}
+.nc-dots {
+  display: flex;
+  gap: 2px;
+  height: 5px;
+  margin-top: 2px;
+}
+.nc-dots i,
+.nc-event i {
+  flex: none;
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 100%;
+}
+.nc-event {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 7px;
+  color: var(--nc-soft);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.nc .nc-today,
+.nc .nc-close {
+  color: var(--nc-accent);
+  font-size: 14px;
+  padding: 0 12px;
+}
+.nc .nc-today {
+  margin-top: 10px;
+  width: 100%;
+}
+.nc .nc-close {
+  display: block;
+  margin-left: auto;
+}
+.nc-jump select,
+.nc-input input,
+.nc .nc-trigger {
+  width: 100%;
+  border: 1px solid var(--nc-line);
+  background: var(--nc-surface);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.nc-months {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 0;
+}
+.nc-months button {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.nc-input [aria-invalid="true"] {
+  border-color: var(--nc-weekend);
+}
+.nc-input [role="alert"] {
+  color: var(--nc-weekend);
+  font-size: 13px;
+  margin-top: 6px;
+}
+.nc .nc-trigger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nc-picker .nc-calendar {
+  margin-top: 6px;
+}
+.nc.nc-sheet {
+  position: fixed;
+  margin: auto auto 0;
+  inset: auto 0 0;
+  width: min(100%, 32rem);
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 0;
+  border-radius: 24px 24px 0 0;
+}
+.nc-sheet[open] {
+  animation: nc-rise 0.23s ease-out;
+}
+.nc-sheet > div {
+  padding: 12px 12px max(16px, env(safe-area-inset-bottom));
+}
+.nc-sheet .nc-calendar {
+  border: none;
+}
+.nc-sheet::backdrop {
+  background: #0c1c30a1;
+}
+@keyframes nc-enter {
+  from {
+    transform: translateX(var(--nc-slide));
+    opacity: 0.65;
+  }
+}
+@keyframes nc-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nc-grid,
+  .nc-sheet[open] {
+    animation: none;
+  }
+}
+.nc-fields {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 0.85fr;
+  gap: 8px;
+  width: 100%;
+}
+.nc-fields label {
+  display: grid;
+  gap: 6px;
+  color: var(--nc-ink);
+  min-width: 0;
+  font-weight: 600;
+}
+.nc-fields select {
+  border: 1px solid var(--nc-line);
+  padding: 8px;
+  background: var(--nc-surface);
+  width: 100%;
+}

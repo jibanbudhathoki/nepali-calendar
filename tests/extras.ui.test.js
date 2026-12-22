@@ -74,3 +74,30 @@ test("sheet returns day and closes", () => {
     expect.objectContaining({ bs: first }),
   );
 });
+test("date columns update the valid day list and respect disabled dates", () => {
+  const { NepaliDateSelect } = require("../src");
+  const onChange = jest.fn();
+  const v = render(
+    <NepaliDateSelect
+      initialMonth={first}
+      minDate={first}
+      maxDate={{ year: 2084, month: 3, day: 10 }}
+      disabledDates={[first]}
+      onChange={onChange}
+    />,
+  );
+  fireEvent.press(v.getByLabelText("Day 1"));
+  expect(onChange).not.toHaveBeenCalled();
+  fireEvent.press(v.getByLabelText("Month Asar"));
+  fireEvent.press(v.getByLabelText("Day 32"));
+  expect(onChange).toHaveBeenLastCalledWith(
+    expect.objectContaining({ bs: { year: 2083, month: 3, day: 32 } }),
+  );
+  fireEvent.press(v.getByLabelText("Year 2084"));
+  fireEvent.press(v.getByLabelText("Day 11"));
+  expect(onChange).toHaveBeenCalledTimes(1);
+  fireEvent.press(v.getByLabelText("Day 10"));
+  expect(onChange).toHaveBeenLastCalledWith(
+    expect.objectContaining({ bs: { year: 2084, month: 3, day: 10 } }),
+  );
+});

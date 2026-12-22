@@ -5,3 +5,4 @@ for (const dir of ["core", "data", "locales", "utils"]) {
   await cp("dist/module/" + dir, "docs/" + dir, { recursive: true });
 }
 await copyFile("NOTICE", "docs/NOTICE.txt");
+await copyFile("src/web/themes/calendar.css", "dist/calendar.css");

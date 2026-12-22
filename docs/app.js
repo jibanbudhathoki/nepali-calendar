@@ -110,7 +110,7 @@ function draw() {
   $("sample").textContent =
     "import { " +
     name +
-    " } from '@jibanbudhathoki/nepali-calendar';\n\nexport default function Example() {\n  return (\n    <" +
+    " } from 'nepali-calendar';\n\nexport default function Example() {\n  return (\n    <" +
     name +
     '\n      language="' +
     lang +
@@ -153,20 +153,4 @@ $("manual").oninput = () => {
     : "Enter a valid BS date (2000–2090)";
 };
 $("manual").oninput();
-document.querySelectorAll(".copy").forEach(
-  (b) =>
-    (b.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(b.nextElementSibling.textContent);
-        b.textContent = "Copied";
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents(b.nextElementSibling);
-        getSelection().removeAllRanges();
-        getSelection().addRange(range);
-        b.textContent = "Selected";
-      }
-      setTimeout(() => (b.textContent = "Copy"), 1800);
-    }),
-);
 draw();

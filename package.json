@@ -1,8 +1,8 @@
 {
   "name": "@jibanbudhathoki/nepali-calendar",
-  "version": "0.2.0",
+  "version": "2.0.3",
   "license": "MIT",
-  "description": "Offline Bikram Sambat calendar and date pickers for React Native and Expo",
+  "description": "Bikram Sambat calendars, date pickers and offline date conversion for React, Next.js, React Native and Expo",
   "main": "./dist/module/index.js",
   "types": "./dist/typescript/index.d.ts",
   "exports": {
@@ -12,22 +12,34 @@
     },
     "./core": {
       "types": "./dist/typescript/core/index.d.ts",
+      "require": "./dist/cjs/core/index.js",
       "default": "./dist/module/core/index.js"
     },
     "./package.json": "./package.json",
     "./animated": {
       "types": "./dist/typescript/animated.d.ts",
       "default": "./dist/module/animated.js"
-    }
+    },
+    "./react": {
+      "types": "./dist/typescript/web/index.d.ts",
+      "default": "./dist/module/web/index.js"
+    },
+    "./next": {
+      "types": "./dist/typescript/web/index.d.ts",
+      "default": "./dist/module/web/index.js"
+    },
+    "./styles.css": "./dist/calendar.css"
   },
   "files": [
     "dist",
     "NOTICE",
     "LICENSE"
   ],
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "scripts": {
-    "compile": "bob build && node scripts/docs.mjs",
+    "compile": "bob build && tsc -p tsconfig.node.json && node scripts/docs.mjs",
     "test": "vitest run tests/core.test.ts && jest --runInBand",
     "check": "tsc --noEmit",
     "format": "prettier --write src tests example/App.tsx package.json"
@@ -89,5 +101,8 @@
   "publishConfig": {
     "access": "public"
   },
-  "homepage": "https://jibanbudhathoki.github.io/nepali-calendar/"
+  "homepage": "https://jibanbudhathoki.github.io/nepali-calendar/",
+  "engines": {
+    "node": ">=18"
+  }
 }

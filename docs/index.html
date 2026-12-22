@@ -1,30 +1,78 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nepali Calendar · React Native & Expo</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Bikram Sambat date picker for React, Next.js and Expo | Nepali Calendar
+    </title>
     <meta
       name="description"
-      content="Try the Bikram Sambat calendar and date range picker. Convert Nepali dates and copy React Native examples."
+      content="Choose Nepali dates and ranges, convert BS to AD and try an offline calendar for React Native and the web."
     />
-    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="canonical"
+      href="https://jibanbudhathoki.github.io/nepali-calendar/"
+    />
+    <meta
+      property="og:url"
+      content="https://jibanbudhathoki.github.io/nepali-calendar/"
+    />
+    <meta
+      property="og:title"
+      content="Bikram Sambat date picker for React, Next.js and Expo | Nepali Calendar"
+    />
+    <meta
+      property="og:description"
+      content="Choose Nepali dates and ranges, convert BS to AD and try an offline calendar for React Native and the web."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "Bikram Sambat date picker for React, Next.js and Expo",
+        "description": "Choose Nepali dates and ranges, convert BS to AD and try an offline calendar for React Native and the web.",
+        "url": "https://jibanbudhathoki.github.io/nepali-calendar/",
+        "author": {
+          "@type": "Person",
+          "name": "Jiban Budhathoki",
+          "url": "https://github.com/jibanbudhathoki"
+        },
+        "codeRepository": "https://github.com/jibanbudhathoki/nepali-calendar",
+        "programmingLanguage": "TypeScript",
+        "license": "https://github.com/jibanbudhathoki/nepali-calendar/blob/master/LICENSE"
+      }
+    </script>
+    <script>
+      let t;
+      try {
+        t = localStorage.getItem("nc-theme");
+      } catch {}
+      document.documentElement.dataset.theme =
+        t ||
+        (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+    </script>
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./theme.js"></script>
   </head>
   <body>
     <header>
-      <a class="brand" href="#"><b>१</b> Nepali Calendar</a>
+      <a class="brand" href="./"><b>१</b> Nepali Calendar</a>
       <nav>
-        <a href="#guide">Guide</a
-        ><a href="https://github.com/jibanbudhathoki/nepali-calendar"
-          >GitHub ↗</a
-        >
+        <a href="./installation/">Install</a><a href="./react/">React</a
+        ><a href="./nextjs/">Next.js</a><a href="./mobile/">Mobile</a
+        ><a href="./custom-ui/">Custom UI</a><a href="./core/">Date API</a
+        ><a href="./playground/">Playground</a>
       </nav>
+      <button id="theme">Theme</button>
     </header>
     <main>
       <section class="hero">
         <div class="intro">
           <span class="eyebrow"
-            >REACT NATIVE &nbsp; / &nbsp; EXPO &nbsp; · &nbsp; v0.2.0</span
+            >REACT · NEXT.JS · EXPO · REACT NATIVE &nbsp; / &nbsp; 2.0.3</span
           >
           <h1>Nepali dates,<br /><em>built in.</em></h1>
           <p>
@@ -32,7 +80,7 @@
             date range or convert to Gregorian dates, even offline.
           </p>
           <div class="actions">
-            <a class="button" href="#guide">Get started ↓</a
+            <a class="button" href="./playground/">React playground ↗</a
             ><a
               href="https://github.com/jibanbudhathoki/nepali-calendar/tree/master/example"
               >Expo example ↗</a
@@ -63,21 +111,23 @@
           <span class="eyebrow">01 / INSTALL</span>
           <h2>Add the package</h2>
           <p>
-            Run this in your React Native project. The package ships the compiled
-            library with TypeScript types.
+            Use the GitHub alias below. The plain npm name belongs to a
+            different library.
+            <a href="./installation/">Installation guide →</a>
           </p>
         </div>
         <div>
           <div class="snippet">
             <button class="copy">Copy</button>
-            <pre>npm install @jibanbudhathoki/nepali-calendar@0.2.0</pre>
+            <pre>
+npm i nepali-calendar@github:jibanbudhathoki/nepali-calendar#v2.0.3</pre>
           </div>
         </div>
         <div>
           <span class="eyebrow">02 / RENDER</span>
           <h2>Choose a picker</h2>
           <p>
-            Switch modes or languages in the playground to update this example.
+            Switch modes or languages above to update the React Native example.
             The preview uses the same calendar math as the mobile library.
           </p>
           <a href="#">Back to playground ↑</a>
@@ -106,6 +156,28 @@
       </section>
       <section class="reference">
         <h2>Component guide</h2>
+        <details open>
+          <summary>React and Next.js</summary>
+          <p>
+            Try the <a href="./playground/">live React components</a>. Use the
+            /next import in the Next.js App Router. Put event handlers in a
+            client component and load styles in your root layout.
+          </p>
+          <div class="snippet">
+            <button class="copy">Copy</button>
+            <pre>
+import { NepaliCalendar } from 'nepali-calendar/react';
+import 'nepali-calendar/styles.css';
+
+export default function Calendar() {
+  return &lt;NepaliCalendar language="ne" showHolidays /&gt;;
+}</pre>
+          </div>
+          <a
+            href="https://github.com/jibanbudhathoki/nepali-calendar/tree/master/example/web"
+            >View both web examples ↗</a
+          >
+        </details>
         <details>
           <summary>Swipe navigation</summary>
           <p>
@@ -118,8 +190,8 @@
 npx expo install react-native-reanimated react-native-worklets</pre>
           </div>
           <pre>
-import { SwipeProvider } from '@jibanbudhathoki/nepali-calendar/animated';
-import { NepaliCalendar } from '@jibanbudhathoki/nepali-calendar';
+import { SwipeProvider } from 'nepali-calendar/animated';
+import { NepaliCalendar } from 'nepali-calendar';
 
 export default function App() {
   return &lt;SwipeProvider&gt;&lt;NepaliCalendar /&gt;&lt;/SwipeProvider&gt;;
@@ -163,10 +235,16 @@ export default function App() {
         </details>
       </section>
     </main>
-    <footer>
-      Nepali Calendar · MIT &nbsp; / &nbsp;
-      <a href="https://github.com/jibanbudhathoki">Jiban Budhathoki</a>
-    </footer>
     <script type="module" src="app.js"></script>
+    <footer>
+      MIT ·
+      <a href="https://github.com/jibanbudhathoki/nepali-calendar">GitHub ↗</a>
+      ·
+      <a
+        href="https://github.com/jibanbudhathoki/nepali-calendar/releases/tag/v2.0.3"
+        >Release 2.0.3</a
+      >
+      · Jiban Budhathoki
+    </footer>
   </body>
 </html>

@@ -4,3 +4,9 @@ node_modules/
 coverage/
 *.tgz
 .DS_Store
+.next/
+example/web/dist/
+example/web/next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/

@@ -9,3 +9,10 @@ export * from "./components/DateRangePicker";
 export * from "./hooks/useNepaliCalendar";
 export { palettes } from "./themes";
 export type { CalendarEvent } from "./components/Calendar/Events";
+export { NepaliDateSelect } from "./components/DatePicker/DateSelect";
+export {
+  useNepaliDatePicker,
+  type DateSelectProps,
+  type DatePart,
+  type DateOption,
+} from "./hooks/useNepaliDatePicker";

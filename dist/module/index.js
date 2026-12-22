@@ -10,4 +10,6 @@ export * from "./components/DatePicker/DateInput.js";
 export * from "./components/DateRangePicker/index.js";
 export * from "./hooks/useNepaliCalendar.js";
 export { palettes } from "./themes/index.js";
+export { NepaliDateSelect } from "./components/DatePicker/DateSelect.js";
+export { useNepaliDatePicker } from "./hooks/useNepaliDatePicker.js";
 //# sourceMappingURL=index.js.map

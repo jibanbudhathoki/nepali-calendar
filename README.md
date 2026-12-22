@@ -1,30 +1,87 @@
 # Nepali Calendar · नेपाली पात्रो
 
-Offline Bikram Sambat calendar, date picker and range picker for React Native and Expo. English and Nepali labels, Devanagari digits, secondary Gregorian days, Saturday highlights and light/dark themes. The standalone conversion module works without React.
+Offline Bikram Sambat calendars for React, Next.js, React Native and Expo, with a framework-independent date engine. All UI entry points support English and Nepali, Devanagari numerals, Gregorian day labels, dark mode, events, selected 2083 BS holidays and custom cells.
 
-## Install
+[React playground](https://jibanbudhathoki.github.io/nepali-calendar/playground/) · [React and Next.js examples](example/web) · [Mobile example](example/App.tsx) · [Changelog](CHANGELOG.md)
 
-In a React Native or Expo project, install [the npm package](https://www.npmjs.com/package/@jibanbudhathoki/nepali-calendar).
+## Install 2.0.3 from GitHub
 
-```sh
-npm install @jibanbudhathoki/nepali-calendar@0.2.0
-```
-
-To install directly from GitHub with the same import name, use the named Git dependency below.
+Install Git, then run this inside your application.
 
 ```sh
-npm install @jibanbudhathoki/nepali-calendar@github:jibanbudhathoki/nepali-calendar#v0.2.0
+npm i nepali-calendar@github:jibanbudhathoki/nepali-calendar#v2.0.3
 ```
 
-The original GitHub tags v0.1.0 and v0.2.0 use the earlier name `@jiban/nepali-calendar` when installed without an alias. Existing projects pinned to those tags can keep that import. When switching to npm, replace the import prefix with `@jibanbudhathoki/nepali-calendar`, including subpaths.
+This command sets the local import name to `nepali-calendar`. **Plain `npm i nepali-calendar` installs another project.** The repository examples use the scoped package name because they load a local build. Node 18+ supports the compiled date engine via ESM and CommonJS. Frameworks may require newer Node versions.
 
-The base library works offline and ships compiled files and TypeScript declarations. The example targets React 19.1, React Native 0.81.5 and Expo SDK 54. Use a runtime with Intl support for Asia/Kathmandu.
+Version 2.0.3 is a GitHub-only release. The [npm registry](https://www.npmjs.com/package/@jibanbudhathoki/nepali-calendar) still distributes 0.2.0 for React Native, Expo and date math. Installing the registry version does not include the web entry points.
 
-[Interactive documentation and playground](https://jibanbudhathoki.github.io/nepali-calendar/) · [Expo example](example/App.tsx)
+| Target | Import from |
+| --- | --- |
+| React Native and Expo | `nepali-calendar` |
+| React and Vite | `nepali-calendar/react` |
+| Next.js App Router | `nepali-calendar/next` |
+| Node, server components and date math | `nepali-calendar/core` |
+| Optional mobile animations | `nepali-calendar/animated` |
 
-## New in 0.2.0
+## Year, month and day
 
-All components below come from `@jibanbudhathoki/nepali-calendar` except the opt-in swipe provider.
+Use `<NepaliDateSelect language="ne" onChange={({ bs, ad }) => console.log(bs, ad)} />` for three native lists or web dropdowns. Choosing a year or month updates the available days. Choosing a day commits the selection. Supply `value` and update it on change for controlled use.
+
+For a fully custom picker, use [useNepaliDatePicker](https://jibanbudhathoki.github.io/nepali-calendar/custom-ui/) and render your own controls with `fields`, `labels` and `choose(part, value)`.
+
+## React and Next.js
+
+Use React 19 and React DOM 19. Import the stylesheet once in your React entry file or Next.js root layout.
+
+```tsx
+import 'nepali-calendar/styles.css';
+```
+
+For React, use the calendar directly.
+
+```tsx
+import { NepaliCalendar } from 'nepali-calendar/react';
+
+export default function App() {
+  return (
+    <NepaliCalendar
+      language="ne"
+      showHolidays
+      onDateSelect={({ bs, ad }) => console.log(bs, ad)}
+    />
+  );
+}
+```
+
+In Next.js, put state and callbacks in a client component.
+
+```tsx
+'use client';
+
+import { useState } from 'react';
+import { NepaliDateRangePicker, type DateRange } from 'nepali-calendar/next';
+
+export default function LeaveDates() {
+  const [range, setRange] = useState<DateRange | null>(null);
+  return (
+    <NepaliDateRangePicker
+      value={range}
+      onChange={setRange}
+      initialMonth={{ year: 2083, month: 1, day: 1 }}
+      showHolidays
+    />
+  );
+}
+```
+
+A Next.js server component can render the calendar with serializable props. Provide an explicit BS date via `initialMonth` or a nonempty selection to get date cells in the server HTML. Without a date the component waits for hydration to choose the current Kathmandu month, so cached pages cannot show an old month. Use `/core` for conversion in server code. See the [server example](example/web/app/server/page.tsx).
+
+The web calendar supports swipes without native dependencies. Wrap it in `<SwipeProvider enabled={false}>` from the web entry point to disable swipe navigation. Use arrow keys to move between selectable days, Enter or Space to select, and Escape to dismiss a picker or sheet. CSS honors reduced motion. The sheet uses the browser's native modal dialog.
+
+## Mobile and shared components
+
+Use the root import for React Native and Expo. In the examples below, change the import to `/react` or `/next` for the web. Keep the `/core` import unchanged. The optional Reanimated setup applies only to mobile.
 
 | Component | Usage |
 | --- | --- |
@@ -34,7 +91,7 @@ All components below come from `@jibanbudhathoki/nepali-calendar` except the opt
 | NepaliCalendarSheet | Supply visible and onClose. Selecting a day calls onDateSelect and closes the sheet. |
 
 ```tsx
-import { NepaliMultiDatePicker } from '@jibanbudhathoki/nepali-calendar';
+import { NepaliMultiDatePicker } from 'nepali-calendar';
 
 export default function LeavePlanner() {
   return (
@@ -55,8 +112,8 @@ Each day displays up to three dots. All labels are listed below the grid and pro
 Install matching native dependencies in a New Architecture Expo app with `npx expo install react-native-reanimated react-native-worklets`. For bare React Native, configure Reanimated 4 and Worklets per their installation guide. Rebuild the native app if needed.
 
 ```tsx
-import { SwipeProvider } from '@jibanbudhathoki/nepali-calendar/animated';
-import { NepaliWeekCalendar } from '@jibanbudhathoki/nepali-calendar';
+import { SwipeProvider } from 'nepali-calendar/animated';
+import { NepaliWeekCalendar } from 'nepali-calendar';
 
 export default function Schedule() {
   return <SwipeProvider><NepaliWeekCalendar showHolidays /></SwipeProvider>;
@@ -68,7 +125,7 @@ Swipe left or right by at least 48 points to navigate. Reduced motion disables t
 ## Select a day
 
 ```tsx
-import { NepaliCalendar } from '@jibanbudhathoki/nepali-calendar';
+import { NepaliCalendar } from 'nepali-calendar';
 
 export default function App() {
   return (
@@ -89,7 +146,7 @@ Tap the title to jump to a year and month. The arrows change months. Today retur
 
 ```tsx
 import { View } from 'react-native';
-import { NepaliDatePicker, NepaliDateRangePicker } from '@jibanbudhathoki/nepali-calendar';
+import { NepaliDatePicker, NepaliDateRangePicker } from 'nepali-calendar';
 
 export function Booking() {
   return (
@@ -128,7 +185,7 @@ For a completely custom view use `useNepaliCalendar({ initialMonth, minDate, max
 ## Calendar math
 
 ```ts
-import { adToBs, bsToAd, formatBS, iso, addDays } from '@jibanbudhathoki/nepali-calendar/core';
+import { adToBs, bsToAd, formatBS, iso, addDays } from 'nepali-calendar/core';
 
 const bs = adToBs({ year: 2026, month: 12, day: 21 });
 console.log(iso(bs));                 // 2083-09-06
@@ -167,13 +224,13 @@ MIT © 2026 Jiban Budhathoki. See LICENSE and NOTICE.
 | React Native | TypeScript | 1 | Calendar and pickers for Android and iOS |
 | Expo | TypeScript | 1 | Example app and Android and iOS bundle checks |
 | JavaScript | TypeScript compiled to JavaScript | 1 | Framework-independent math and formatting through `/core` |
-| React.js | TypeScript | 2 | Planned web components |
-| Next.js | TypeScript | 2 | Planned Next.js integration |
+| React.js | TypeScript | 2 | DOM components and Vite example |
+| Next.js | TypeScript | 2 | App Router, client components and server-rendered markup |
 | Flutter | Dart | 3 | Planned |
 | Native Android | Kotlin | 4 | Planned |
 | Native iOS | Swift | 4 | Planned |
 | .NET | C# | 5 | Planned |
 
-Web projects can already import `@jibanbudhathoki/nepali-calendar/core` for date math. The interactive site uses that module with browser DOM controls. The mobile components require React Native.
+The React and Next.js entry points share a DOM implementation. Neither imports React Native or Reanimated.
 
 See the [source guide](CONTRIBUTING.md) and [changelog](CHANGELOG.md).

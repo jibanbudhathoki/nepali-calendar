@@ -26,3 +26,7 @@ For releases, update package.json and README installation instructions, rerun al
 | `src/types`, `src/utils` | Share date and picker types and convert numeral systems. |
 
 Keep the package entry points in `src/index.ts`, `src/core/index.ts` and `src/animated.tsx`. Run `pnpm compile` to regenerate `dist` and the browser copies in `docs/core`, `docs/data`, `docs/locales` and `docs/utils`. Commit those outputs with the source. The Expo app is in `example`. Automated checks live in `tests` and `.github/workflows`.
+
+## Web and Node 18
+
+The compiled library supports Node 18. Use Node 22 for repository tooling. After compiling, run `npm ci` in `example/web` to get a fresh copy of the local package. Run `npm run check` and `npm run build` there on Node 18.20.8. With Node 22 run `npx playwright install chromium` and `npm test` there. From the repository root run `node scripts/playground.mjs` to sync the Vite demo and licenses into GitHub Pages. Other guides are static HTML under docs. Update their canonical links and sitemap when adding pages.
