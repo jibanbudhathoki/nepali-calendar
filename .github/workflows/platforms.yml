@@ -17,6 +17,30 @@ jobs:
           flutter pub get
           flutter analyze
           flutter test --reporter expanded
+      - name: Install the git subdirectory into a new Flutter project
+        if: github.event_name == 'push'
+        run: |
+          mkdir -p "$RUNNER_TEMP/consumer/test"
+          cp flutter/test/calendar_test.dart "$RUNNER_TEMP/consumer/test/"
+          cd "$RUNNER_TEMP/consumer"
+          cat > pubspec.yaml <<END
+          name: calendar_consumer
+          environment:
+            sdk: '>=3.6.0 <4.0.0'
+          dependencies:
+            flutter:
+              sdk: flutter
+            nepali_calendar:
+              git:
+                url: https://github.com/$GITHUB_REPOSITORY.git
+                path: flutter
+                ref: $GITHUB_SHA
+          dev_dependencies:
+            flutter_test:
+              sdk: flutter
+          END
+          flutter pub get
+          flutter test --reporter expanded
   android:
     runs-on: ubuntu-latest
     steps:
@@ -42,6 +66,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: swift test
+        working-directory: .
       - run: xcodebuild -scheme NepaliCalendar -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
   dotnet:
     runs-on: ubuntu-latest

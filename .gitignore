@@ -21,3 +21,5 @@ ios/.build/
 ios/.swiftpm/
 dotnet/**/bin/
 dotnet/**/obj/
+/.build/
+/.swiftpm/

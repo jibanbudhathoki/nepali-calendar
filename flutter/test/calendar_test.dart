@@ -2,6 +2,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/services.dart';
 import 'package:nepali_calendar/nepali_calendar.dart';
 
 void main() {
@@ -58,10 +59,10 @@ void main() {
     expect(multi.selected, isEmpty);
   });
   Widget app(Widget w) => MaterialApp(
-    home: Scaffold(
-      body: SingleChildScrollView(child: SizedBox(width: 340, child: w)),
-    ),
-  );
+        home: Scaffold(
+          body: SingleChildScrollView(child: SizedBox(width: 340, child: w)),
+        ),
+      );
   testWidgets('custom days, disabled cell, holidays, swipe and week', (
     tester,
   ) async {
@@ -120,6 +121,23 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
     expect(c.selected.single, first);
+  });
+  testWidgets('keyboard skips unavailable dates and crosses a month',
+      (tester) async {
+    final c = NepaliCalendarController(
+        initialMonth: first, disabledDates: [BsDate(2083, 1, 31)]);
+    await tester.pumpWidget(app(NepaliCalendar(controller: c)));
+    tester
+        .widget<InkWell>(find.byKey(const ValueKey('bs-2083-01-30')))
+        .focusNode!
+        .requestFocus();
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pumpAndSettle();
+    expect(c.anchor, BsDate(2083, 2, 1));
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(c.selected, [BsDate(2083, 2, 1)]);
   });
   for (final sheet in [true, false]) {
     testWidgets('modal selection sheet=$sheet', (tester) async {
