@@ -43,7 +43,7 @@ export function Today({ date }) {
           <strong lang="ne">{formatBS(date, "ne")}</strong>
           <span aria-hidden="true"> · </span>
           {new Intl.DateTimeFormat("en-GB", {
-            dateStyle: "full",
+            dateStyle: "long",
             timeZone: "UTC",
           }).format(new Date(ad + "T00:00:00Z"))}
         </time>

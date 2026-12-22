@@ -49,9 +49,27 @@
   color: var(--sub);
   letter-spacing: -0.02em;
 }
-.group a svg:last-child {
-  color: var(--sub);
-  margin-left: -4px;
+.group svg {
+  color: var(--ink);
+}
+.group [data-platform="core"] svg {
+  color: #f5d441;
+  background: #1b253a;
+}
+.group :is([data-platform="mobile"], [data-platform="react"]) svg {
+  color: light-dark(#007da3, #61dafb);
+}
+.group [data-platform="flutter"] svg {
+  color: light-dark(#087aca, #63cbff);
+}
+.group [data-platform="android"] svg {
+  color: light-dark(#128952, #4ade95);
+}
+.group [data-platform="ios"] svg {
+  color: #f45e37;
+}
+.group [data-platform="dotnet"] svg {
+  color: light-dark(#622db2, #c0a5ff);
 }
 .group a:hover {
   color: var(--ink);

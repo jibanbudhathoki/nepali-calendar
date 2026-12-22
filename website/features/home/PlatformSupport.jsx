@@ -71,6 +71,7 @@ export default function PlatformSupport({ version }) {
                 return (
                   <a
                     key={slug}
+                    data-platform={slug}
                     href={pathFor(slug, version)}
                     tabIndex={copy ? -1 : undefined}
                   >
