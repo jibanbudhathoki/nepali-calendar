@@ -1,0 +1,18 @@
+package np.calendar
+import java.time.LocalDate
+import org.junit.Test
+import org.junit.Assert.*
+
+class ConversionTest {
+    @Test fun conversions() {
+        for (n in 0..33237) {
+            val ad = LocalDate.of(1943,4,14).plusDays(n.toLong())
+            val bs = BsDate.fromAd(ad)
+            assertEquals(ad,bs.ad)
+            assertEquals(n,bs.ordinal)
+            if (bs.day == 1) assertEquals(BsDate.daysInMonth(bs.year,bs.month),bs.grid().filterNotNull().size)
+        }
+        assertEquals("Nepali New Year",BsDate.parse("२०८३-०१-०१")!!.holidays().first())
+        assertNull(BsDate.parse("2083-04-32"))
+    }
+}
