@@ -10,13 +10,13 @@ The project started with React Native, Expo and a standalone JavaScript date lib
 
 Use a single date for a birthday, a range for a hotel stay or multiple dates for a shift schedule. Developers can use the built-in controls or design their own interface around the same calendar rules.
 
-## Where the dates come from
+## Our mission
 
-Bikram Sambat months have 29 to 32 days, and their lengths can change from year to year. The library bundles a month table adapted from Subesh Bhandari’s nepali-date-converter 3.4.2. It covers 2000 through 2090 BS and works offline.
+A person booking an appointment in Nepal should be able to choose a familiar date on any device. Our goal is to make that possible even when the connection drops, and to give developers control over how the calendar looks and works.
 
-The conversion tests check all 33,238 supported dates by converting each one to AD and back. This checks that both directions agree. For critical deadlines, confirm the date against an official calendar.
+## How we build
 
-The optional holiday markers in version 2.0.0 use selected dates from Nepal Rastra Bank’s 2083 BS holiday list. Some observances apply only to certain regions or communities.
+We test dates in both directions, pay special attention to month boundaries and keep date calculations separate from the interface. Developers can start with a ready-made picker or use the same date tools to build their own.
 
 ## License and contributions
 
