@@ -2,7 +2,7 @@
   "expo": {
     "name": "Nepali Calendar",
     "slug": "nepali-calendar-demo",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "userInterfaceStyle": "automatic",
     "android": {
       "package": "com.jiban.nepalicalendardemo"

@@ -1,6 +1,5 @@
 import {
-  holidays2083,
-  iso,
+  holidaysFor,
   ordinal,
   type CivilDate,
   type Language,
@@ -18,14 +17,15 @@ export function indexEvents(
     group.push(event);
     map.set(key, group);
   }
-  return (date: CivilDate, ad: CivilDate) => {
+  return (date: CivilDate, _ad: CivilDate) => {
     const custom = map.get(ordinal(date)) ?? [];
-    if (!showHolidays || date.year !== 2083) return custom;
-    const key = iso(ad);
+    if (!showHolidays) return custom;
     return [
-      ...holidays2083
-        .filter((h) => h.ad === key)
-        .map((h) => ({ date, title: h[lang], color: "#DF5C55" })),
+      ...holidaysFor(date).map((h) => ({
+        date,
+        title: h[lang],
+        color: "#DF5C55",
+      })),
       ...custom,
     ];
   };

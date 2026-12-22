@@ -7,8 +7,8 @@ import 'package:nepali_calendar/nepali_calendar.dart';
 
 void main() {
   final first = BsDate(2083, 1, 1);
-  test('all 33238 days, bounds and all 1092 month grids', () {
-    expect(totalDays, 33238);
+  test('all 36890 days, bounds and all 1212 month grids', () {
+    expect(totalDays, 36890);
     for (int i = 0; i < totalDays; i++) {
       final d = fromOrdinal(i);
       expect(adToBs(DateTime.utc(1943, 4, 14 + i)), d);

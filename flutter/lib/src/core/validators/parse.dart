@@ -1,7 +1,7 @@
 part of '../calendar.dart';
 
 int daysInMonth(int year, int month) {
-  RangeError.checkValueInInterval(year, 2000, 2090);
+  RangeError.checkValueInInterval(year, 2000, 2100);
   RangeError.checkValueInInterval(month, 1, 12);
   final i = (year - 2000) * 12 + month - 1;
   return _offsets[i + 1] - _offsets[i];
@@ -9,7 +9,7 @@ int daysInMonth(int year, int month) {
 
 bool isValidBS(int y, int m, int d) =>
     y >= 2000 &&
-    y <= 2090 &&
+    y <= 2100 &&
     m >= 1 &&
     m <= 12 &&
     d > 0 &&

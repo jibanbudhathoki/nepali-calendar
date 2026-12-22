@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-for (int i=0;i<33238;i++){
+for (int i=0;i<36890;i++){
     var ad = new DateOnly(1943,4,14).AddDays(i);
     var d = BsDate.FromAd(ad);
     if(d.Ad!=ad || d.Ordinal!=i) throw new Exception(d.ToString());
@@ -19,4 +19,4 @@ await renderer.Dispatcher.InvokeAsync(async () => {
     var html = (await renderer.RenderComponentAsync<CalendarPicker>(parameters)).ToHtmlString();
     if(!html.Contains("Baisakh") || !html.Contains("Nepali New Year")) throw new Exception("render");
 });
-Console.WriteLine("33238 conversions and Blazor rendering passed.");
+Console.WriteLine("36890 conversions and Blazor rendering passed.");

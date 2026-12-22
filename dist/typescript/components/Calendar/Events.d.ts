@@ -4,5 +4,5 @@ export type CalendarEvent = {
     title: string;
     color?: string;
 };
-export declare function indexEvents(events: readonly CalendarEvent[], showHolidays: boolean, lang: Language): (date: CivilDate, ad: CivilDate) => CalendarEvent[];
+export declare function indexEvents(events: readonly CalendarEvent[], showHolidays: boolean, lang: Language): (date: CivilDate, _ad: CivilDate) => CalendarEvent[];
 //# sourceMappingURL=Events.d.ts.map

@@ -3,7 +3,7 @@
 
 import { SwipeContext } from "./hooks/useSwipe.js";
 import { jsx as _jsx } from "react/jsx-runtime";
-export { adToBs, addDays, addMonths, bsToAd, daysInMonth, describeDate, differenceInDays, digits, formatBS, fromOrdinal, holidays2083, isValidBS, iso, maxDate, minDate, monthGrid, monthNames, ordinal, parseBS, today, totalDays, weekGrid, weekdays } from "../core/index.js";
+export { adToBs, addDays, addMonths, bsToAd, daysInMonth, describeDate, differenceInDays, digits, formatBS, fromOrdinal, holidays2083, holidaysFor, isValidBS, iso, maxDate, minDate, monthGrid, monthNames, ordinal, parseBS, today, totalDays, weekGrid, weekdays } from "../core/index.js";
 export { NepaliCalendar, NepaliWeekCalendar } from "./components/Calendar/index.js";
 export { NepaliCalendarSheet } from "./components/Calendar/Sheet.js";
 export { NepaliDatePicker } from "./components/DatePicker/index.js";

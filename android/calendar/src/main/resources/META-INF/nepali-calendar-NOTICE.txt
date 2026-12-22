@@ -1,3 +1,13 @@
+Calendar data in 2.0.1
+
+Month lengths calculated from civil date observations on Hamro Patro
+(https://www.hamropatro.com/calendar/2000/1 through 2100/12).
+Selected 2083 holiday dates from the Nepal Gazette and Ministry of Home Affairs.
+See docs/calendar-data.md in the project repository for coverage and limitations.
+
+Historical notice for the month table in earlier releases, retained for
+provenance. The 2.0.1 generator uses a separate set of month anchors.
+
 MIT License
 
 Copyright (c) 2020 Subesh Bhandari <subeshb1@gmail.com>

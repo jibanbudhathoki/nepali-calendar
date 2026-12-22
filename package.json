@@ -1,6 +1,6 @@
 {
   "name": "np-calendar",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "license": "MIT",
   "description": "Bikram Sambat calendars, date pickers and offline date conversion for React, Next.js, React Native and Expo",
   "main": "./dist/module/index.js",
@@ -45,7 +45,7 @@
   ],
   "scripts": {
     "compile": "bob build && tsc -p tsconfig.node.json && node scripts/styles.mjs",
-    "test": "vitest run tests/core.test.ts && jest --runInBand",
+    "test": "node scripts/months.mjs --check && vitest run tests/core.test.ts && jest --runInBand",
     "check": "tsc --noEmit",
     "format": "prettier --write src tests example/App.tsx package.json"
   },

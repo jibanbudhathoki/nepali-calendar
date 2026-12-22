@@ -13,7 +13,7 @@ dependencies:
   nepali_calendar:
     git:
       url: https://github.com/jibanbudhathoki/nepali-calendar.git
-      ref: v2.0.0
+      ref: v2.0.1-development
       path: flutter
 ```
 
@@ -112,7 +112,7 @@ assert(formatBS(bs, nepali: true) == '१ वैशाख २०८३');
 assert(addDays(bs, 1).day == 2);
 ```
 
-Dates run from 2000-01-01 to 2090-12-30 BS. Sunday is 0. Gregorian inputs use their civil fields. today() uses Nepal time. Selected Nepal Rastra Bank observances cover 2083 BS only. Community month lengths may change. Check official sources for critical deadlines. See NOTICE for attribution.
+Dates run from 2000-01-01 to 2100-12-31 BS. Sunday is 0. Gregorian inputs use their civil fields. today() uses Nepal time. Selected government holiday markers cover 2083 BS only. Community month lengths may change. Check official sources for critical deadlines. See NOTICE for attribution.
 
 ## Run the example
 

@@ -25,7 +25,7 @@ func digits(_ value: String, _ nepali: Bool) -> String {
 public struct BsDate: Hashable, Comparable, CustomStringConvertible {
     public let year, month, day: Int
     public static let minimum = BsDate(2000,1,1)!
-    public static let maximum = BsDate(2090,12,30)!
+    public static let maximum = BsDate(2100,12,31)!
     public init?(_ year: Int, _ month: Int, _ day: Int) {
         guard let count = Self.daysInMonth(year,month), day > 0, day <= count else { return nil }
         self.year = year
@@ -33,7 +33,7 @@ public struct BsDate: Hashable, Comparable, CustomStringConvertible {
         self.day = day
     }
     public static func daysInMonth(_ year: Int, _ month: Int) -> Int? {
-        guard (2000...2090).contains(year), (1...12).contains(month) else { return nil }
+        guard (2000...2100).contains(year), (1...12).contains(month) else { return nil }
         let i = (year - 2000) * 12 + month - 1
         return offsets[i+1] - offsets[i]
     }
@@ -62,9 +62,9 @@ public struct BsDate: Hashable, Comparable, CustomStringConvertible {
         return BsDate(ordinal: ordinal + days)
     }
     public func adding(months: Int) -> BsDate? {
-        guard (-1091...1091).contains(months) else { return nil }
+        guard (-1211...1211).contains(months) else { return nil }
         let i = (year-2000)*12+month-1+months
-        guard (0...1091).contains(i) else { return nil }
+        guard (0...1211).contains(i) else { return nil }
         let y = 2000+i/12, m = i%12+1
         return BsDate(y,m,min(day,Self.daysInMonth(y,m)!))
     }

@@ -1,6 +1,6 @@
 export type { CivilDate, Language, CalendarDate } from "../types/index.js";
 export { monthNames, weekdays } from "../locales/index.js";
-export { holidays2083 } from "../data/holidays.js";
+export { holidays2083, holidaysFor, type HolidayScope } from "../data/holidays.js";
 export * from "./converters/index.js";
 export * from "./validators/index.js";
 export * from "./formatters/index.js";

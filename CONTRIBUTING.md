@@ -47,6 +47,6 @@ Run `npm run build` to export static pages and validate links. Run `CHROMIUM_PAT
 
 ## Platform packages
 
-The TypeScript month table, holiday list and locale labels are the source of truth. After compiling TypeScript, regenerate the Dart, Kotlin, Swift and C# constants with `node scripts/platform-data.mjs`. Update each platform README and rebuild the website to verify its examples. Keep MIT attribution with distributed copies.
+Edit the month anchors in data/month-starts.csv and run `node scripts/months.mjs`. See [data review](docs/calendar-data.md) before changing an anchor or holiday. After compiling TypeScript, regenerate the Dart, Kotlin, Swift and C# constants with `node scripts/platform-data.mjs`. Update each platform README and rebuild the website to verify its examples. Keep MIT attribution with distributed copies.
 
 Run Flutter tests from flutter, Gradle tests from android, Swift tests from the repository root and `dotnet run --project dotnet/Tests` from the root. The Platform packages workflow also installs the Flutter package by commit in a new consumer, builds an Android AAR and an iOS Simulator target, and packs the local .NET archive. Install examples are in the platform guides.

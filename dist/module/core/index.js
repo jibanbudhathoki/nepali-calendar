@@ -1,7 +1,7 @@
 "use strict";
 
 export { monthNames, weekdays } from "../locales/index.js";
-export { holidays2083 } from "../data/holidays.js";
+export { holidays2083, holidaysFor } from "../data/holidays.js";
 export * from "./converters/index.js";
 export * from "./validators/index.js";
 export * from "./formatters/index.js";

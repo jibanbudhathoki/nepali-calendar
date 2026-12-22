@@ -1,44 +1,39 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.maxDate = exports.minDate = exports.totalDays = void 0;
-exports.ordinal = ordinal;
 exports.fromOrdinal = fromOrdinal;
+exports.ordinal = ordinal;
 const months_1 = require("../../data/months");
 const validators_1 = require("../validators");
-const offsets = [0];
-for (const row of months_1.months)
-    for (const days of row)
-        offsets.push(offsets[offsets.length - 1] + days);
-exports.totalDays = offsets[offsets.length - 1];
-exports.minDate = Object.freeze({
-    year: 2000,
-    month: 1,
-    day: 1,
+// A direct day-to-month index costs two bytes per supported day. Each
+// conversion uses a single indexed lookup, including at BS year boundaries.
+const lengths = months_1.months.flat();
+exports.totalDays = lengths.reduce((sum, length) => sum + length, 0);
+const owner = new Uint16Array(exports.totalDays);
+const start = new Uint32Array(lengths.length);
+let cursor = 0;
+lengths.forEach((length, month) => {
+    start[month] = cursor;
+    owner.fill(month, cursor, cursor + length);
+    cursor += length;
 });
-exports.maxDate = Object.freeze({
-    year: 1999 + months_1.months.length,
-    month: 12,
-    day: months_1.months[months_1.months.length - 1][11],
-});
-function ordinal(d) {
-    if (!(0, validators_1.isValidBS)(d))
-        throw new RangeError("Invalid BS date or outside 2000–2090 BS");
-    return offsets[(d.year - 2000) * 12 + d.month - 1] + d.day - 1;
-}
 function fromOrdinal(n) {
     if (!Number.isInteger(n) || n < 0 || n >= exports.totalDays)
-        throw new RangeError("Outside 2000–2090 BS");
-    let lo = 0, hi = offsets.length - 1;
-    while (lo + 1 < hi) {
-        const mid = (lo + hi) >> 1;
-        if (offsets[mid] <= n)
-            lo = mid;
-        else
-            hi = mid;
-    }
+        throw new RangeError("Outside supported BS calendar");
+    const index = owner[n];
     return {
-        year: 2000 + Math.floor(lo / 12),
-        month: (lo % 12) + 1,
-        day: n - offsets[lo] + 1,
+        year: 2000 + Math.trunc(index / 12),
+        month: 1 + (index % 12),
+        day: 1 + n - start[index],
     };
+}
+exports.minDate = Object.freeze(fromOrdinal(0));
+exports.maxDate = Object.freeze(fromOrdinal(exports.totalDays - 1));
+function ordinal(date) {
+    if (!date ||
+        !Number.isInteger(date.day) ||
+        date.day < 1 ||
+        date.day > (0, validators_1.daysInMonth)(date.year, date.month))
+        throw new RangeError("Invalid BS date");
+    return start[12 * (date.year - exports.minDate.year) + date.month - 1] + date.day - 1;
 }

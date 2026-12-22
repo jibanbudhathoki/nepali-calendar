@@ -104,7 +104,7 @@ export default function Demo({ framework }: { framework: string }) {
       </header>
       <main>
         <div className="intro">
-          <div className="overline">{framework} / 2.0.0</div>
+          <div className="overline">{framework} / 2.0.1</div>
           <h1>Calendar playground</h1>
           <p>
             Choose a component, then try it with Nepali dates. The preview

@@ -23,4 +23,4 @@ final class BsDate implements Comparable<BsDate> {
       '$year-${month.toString().padLeft(2, "0")}-${day.toString().padLeft(2, "0")}';
 }
 
-const minDate = BsDate._(2000, 1, 1), maxDate = BsDate._(2090, 12, 30);
+const minDate = BsDate._(2000, 1, 1), maxDate = BsDate._(2100, 12, 31);

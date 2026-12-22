@@ -5,7 +5,7 @@ import org.junit.Assert.*
 
 class ConversionTest {
     @Test fun conversions() {
-        for (n in 0..33237) {
+        for (n in 0..36889) {
             val ad = LocalDate.of(1943,4,14).plusDays(n.toLong())
             val bs = BsDate.fromAd(ad)
             assertEquals(ad,bs.ad)

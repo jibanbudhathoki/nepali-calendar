@@ -22,7 +22,7 @@ data class BsDate(val year: Int, val month: Int, val day: Int) : Comparable<BsDa
     fun addDays(n: Int) = fromOrdinal(Math.addExact(ordinal, n))
     fun addMonths(n: Int): BsDate {
         val i = Math.addExact((year - 2000) * 12 + month - 1, n)
-        require(i in 0..1091)
+        require(i in 0..1211)
         val y = i / 12 + 2000
         val m = i % 12 + 1
         return BsDate(y, m, minOf(day, daysInMonth(y, m)))
@@ -39,10 +39,10 @@ data class BsDate(val year: Int, val month: Int, val day: Int) : Comparable<BsDa
     }
     companion object {
         val min = BsDate(2000,1,1)
-        val max = BsDate(2090,12,30)
+        val max = BsDate(2100,12,31)
         fun months(ne: Boolean) = (if (ne) Table.nepali else Table.english).split(' ')
         fun daysInMonth(y: Int, m: Int): Int {
-            require(y in 2000..2090 && m in 1..12)
+            require(y in 2000..2100 && m in 1..12)
             val i = (y - 2000) * 12 + m - 1
             return offsets[i+1] - offsets[i]
         }

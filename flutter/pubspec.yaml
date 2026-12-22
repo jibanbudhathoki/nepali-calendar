@@ -1,6 +1,6 @@
 name: nepali_calendar
 description: Offline Bikram Sambat calendar, customizable Material pickers and date conversion.
-version: 2.0.0
+version: 2.0.1
 publish_to: none
 repository: https://github.com/jibanbudhathoki/nepali-calendar
 environment:

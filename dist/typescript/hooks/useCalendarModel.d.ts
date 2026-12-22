@@ -25,7 +25,7 @@ export declare function useCalendarModel(props: CalendarProps): {
         month: number;
         day: number;
     }>;
-    eventsFor: (date: CivilDate, ad: CivilDate) => import("../index.js").CalendarEvent[];
+    eventsFor: (date: CivilDate, _ad: CivilDate) => import("../index.js").CalendarEvent[];
     stateFor: (date: CalendarDate) => DayState;
     select: (date: CalendarDate) => void;
     selected: Readonly<{

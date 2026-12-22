@@ -77,7 +77,7 @@
     }
     private void Move(int n) {
         if(Weekly) Go(BsDate.FromOrdinal(Math.Clamp(anchor.Ordinal+n*7,Min.Ordinal,Max.Ordinal)));
-        else if((anchor.Year-2000)*12+anchor.Month-1+n is >=0 and <1092) Go(anchor.AddMonths(n));
+        else if((anchor.Year-2000)*12+anchor.Month-1+n is >=0 and <1212) Go(anchor.AddMonths(n));
     }
     private async Task Manual(ChangeEventArgs e) {
         var d=BsDate.Parse(e.Value?.ToString() ?? "");

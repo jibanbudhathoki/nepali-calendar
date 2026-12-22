@@ -1,6 +1,6 @@
 "use strict";
 
-import { holidays2083, iso, ordinal } from "../../core/index.js";
+import { holidaysFor, ordinal } from "../../core/index.js";
 export function indexEvents(events, showHolidays, lang) {
   const map = new Map();
   for (const event of events) {
@@ -9,11 +9,10 @@ export function indexEvents(events, showHolidays, lang) {
     group.push(event);
     map.set(key, group);
   }
-  return (date, ad) => {
+  return (date, _ad) => {
     const custom = map.get(ordinal(date)) ?? [];
-    if (!showHolidays || date.year !== 2083) return custom;
-    const key = iso(ad);
-    return [...holidays2083.filter(h => h.ad === key).map(h => ({
+    if (!showHolidays) return custom;
+    return [...holidaysFor(date).map(h => ({
       date,
       title: h[lang],
       color: "#DF5C55"

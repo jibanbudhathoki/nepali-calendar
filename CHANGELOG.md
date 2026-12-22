@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 (unreleased)
+
+- Rebuilt the offline engine with civil Gregorian arithmetic and a direct BS day index.
+- Extended date selection through 2100 BS across platforms. Rebuilt the month table from dated observations. Verify stored conversions before migrating.
+- Added scoped bilingual holiday lookups and overlapping observances for 2083 BS. See [coverage and sources](docs/calendar-data.md).
+
 ## 2.0.0
 
 Install with `npm i np-calendar`. Flutter and Swift Package Manager use the Git tag `v2.0.0`. The previous mobile-only snapshot is still available at `v0.2.0`. Existing Flutter and Swift projects pinned to the historical platform tag can keep that pin.

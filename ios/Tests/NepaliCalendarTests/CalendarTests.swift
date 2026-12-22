@@ -4,7 +4,7 @@ import XCTest
 final class CalendarTests: XCTestCase {
     func testConversion() {
         let first = BsDate.minimum.ad
-        for n in 0..<33238 {
+        for n in 0..<36890 {
             let ad = first.addingTimeInterval(Double(n)*86400)
             let d = BsDate(ad:ad)!
             XCTAssertEqual(d.ordinal,n)

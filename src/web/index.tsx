@@ -13,6 +13,8 @@ export {
   formatBS,
   fromOrdinal,
   holidays2083,
+  holidaysFor,
+  type HolidayScope,
   isValidBS,
   iso,
   maxDate,

@@ -8,7 +8,7 @@ public sealed record BsDate : IComparable<BsDate>
     private static readonly int[] Offsets = BuildOffsets();
     private static readonly DateOnly Epoch = new(1943,4,14);
     private static readonly string[][] Observances = Table.holidays.Split('~').Select(s => s.Split('|')).ToArray();
-    public static readonly BsDate Minimum = new(2000,1,1), Maximum = new(2090,12,30);
+    public static readonly BsDate Minimum = new(2000,1,1), Maximum = new(2100,12,31);
     public int Year { get; }
     public int Month { get; }
     public int Day { get; }
@@ -30,7 +30,7 @@ public sealed record BsDate : IComparable<BsDate>
     }
     public static int DaysInMonth(int year,int month)
     {
-        if (year is <2000 or >2090) throw new ArgumentOutOfRangeException(nameof(year));
+        if (year is <2000 or >2100) throw new ArgumentOutOfRangeException(nameof(year));
         if (month is <1 or >12) throw new ArgumentOutOfRangeException(nameof(month));
         int i = (year-2000)*12+month-1;
         return Offsets[i+1]-Offsets[i];
@@ -49,7 +49,7 @@ public sealed record BsDate : IComparable<BsDate>
     public BsDate AddMonths(int n)
     {
         int i = checked((Year-2000)*12+Month-1+n);
-        if (i is <0 or >=1092) throw new ArgumentOutOfRangeException(nameof(n));
+        if (i is <0 or >=1212) throw new ArgumentOutOfRangeException(nameof(n));
         int y = 2000+i/12, m = i%12+1;
         return new(y,m,Math.Min(Day,DaysInMonth(y,m)));
     }

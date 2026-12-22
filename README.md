@@ -4,6 +4,8 @@ Offline Bikram Sambat calendars for Flutter, React, Next.js, React Native, Expo,
 
 [Guides](https://jibanbudhathoki.github.io/nepali-calendar/guides/) · [Playground](https://jibanbudhathoki.github.io/nepali-calendar/playground/) · [React and Next.js examples](example/web) · [Mobile example](example/App.tsx) · [Changelog](CHANGELOG.md)
 
+**Development branch for 2.0.1.** The npm command below installs the published release. To test the new engine, run `npm i github:jibanbudhathoki/nepali-calendar#v2.0.1-development`.
+
 ## Install from npm
 
 ```sh
@@ -127,7 +129,7 @@ export default function LeavePlanner() {
 }
 ```
 
-Each day displays up to three dots. All labels are listed below the grid and provided in the day accessibility label. Custom renderDay receives events. showHolidays includes selected fixed-date observances for 2083 BS from the [Nepal Rastra Bank calendar](https://www.nrb.org.np/contents/uploads/2026/03/Holiday-List-2083-English.pdf). Regional and community observances are included. It is not a nationwide closure list. Other years, dates pending announcements, and lunar calculations are excluded. Dates remain selectable.
+Each day displays up to three dots. All labels are listed below the grid and provided in the day accessibility label. Custom renderDay receives events. showHolidays displays selected 2083 BS observances. Use `holidaysFor(date, 'national')` from `np-calendar/core` for the national subset. Other years have no holiday data. Dates remain selectable.
 
 ### Optional horizontal swipes
 
@@ -219,9 +221,9 @@ Months and days are one-based. Weekdays run from Sunday (0) to Saturday (6). Pla
 
 ## Coverage and sources
 
-The table covers 2000-01-01 through 2090-12-30 BS (1943-04-14 through 2034-04-13 AD). Month lengths are adapted from [nepali-date-converter 3.4.2](https://www.npmjs.com/package/nepali-date-converter/v/3.4.2), MIT, Subesh Bhandari. See NOTICE. Tests check all 33,238 round trips and 1,092 month grids. Selected dates are cross-checked against [Hamro Patro](https://www.hamropatro.com/calendar/2083/9?d=2083-9-6) and the [2083 month table](https://englishnepalidate.com/calendar/2083/).
+2.0.1 covers 2000-01-01 through 2100-12-31 BS (1943-04-14 through 2044-04-12 AD). We computed the 1,212 month lengths from Gregorian first-day observations on Hamro Patro. The new engine converts all 36,890 dates offline. See [data sources, checks and limitations](docs/calendar-data.md).
 
-This is a community dataset. Round trips cannot establish historical accuracy. Future month lengths may change. Check applicable dates against [published Panchanga](https://www.npns.gov.np/) before relying on them for deadlines.
+**Projection warning.** The 2096–2097 New Year boundary differs between reference calendars. This build matches Hamro Patro, including its 364-day projection for 2096. Round trips cannot establish historical accuracy. Future month lengths may change. Check applicable dates against [published Panchanga](https://www.npns.gov.np/) before relying on them for deadlines.
 
 ## Run the example
 

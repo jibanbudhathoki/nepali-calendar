@@ -138,3 +138,13 @@ test("choose BS year, month and day independently", async ({ page }) => {
   await field("Month").selectOption("4");
   await expect(field("Day").locator('option[value="32"]')).toHaveCount(0);
 });
+test("year and month controls reach the last supported day", async ({
+  page,
+}) => {
+  await page.locator(".nc-head button").nth(1).click();
+  await page.getByLabel("Year", { exact: true }).selectOption("2100");
+  await button(page, "Chaitra").click();
+  await page.getByRole("button", { name: /^31 Chaitra 2100/ }).click();
+  await expect(output(page)).toHaveText("31 Chaitra 2100");
+  await expect(button(page, "Next month")).toBeDisabled();
+});
