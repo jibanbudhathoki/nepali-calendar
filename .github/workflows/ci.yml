@@ -42,25 +42,3 @@ jobs:
         with:
           node-version: 22
       - run: CHROMIUM_PATH="$(which google-chrome)" npm test
-  release:
-    needs: [check, web]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && github.event.head_commit.message == 'Release Nepali Calendar 2.0.3' && github.repository == 'jibanbudhathoki/nepali-calendar'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Publish the tested revision
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          api="repos/$GH_REPO"
-          if ! gh release view v2.0.3 >/dev/null 2>&1; then
-            gh release create v2.0.3 --latest --target "$GITHUB_SHA" --title 'Nepali Calendar v2.0.3' --notes 'React, Next.js, React Native and Expo now share year, month and day selection and a custom picker hook. The date engine supports Node 18 with ESM and CommonJS.
-
-          Install from GitHub with `npm i nepali-calendar@github:jibanbudhathoki/nepali-calendar#v2.0.3`.
-
-          [Installation guide](https://jibanbudhathoki.github.io/nepali-calendar/installation/) · [Playground](https://jibanbudhathoki.github.io/nepali-calendar/playground/)'
-          fi
-          test "$(gh api "$api/git/ref/tags/v2.0.3" --jq .object.sha)" = "$GITHUB_SHA"

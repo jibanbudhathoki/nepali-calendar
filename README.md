@@ -15,11 +15,11 @@ A fresh install uses the [latest npm release](https://www.npmjs.com/package/np-c
 - `npm i np-calendar@1.0.0` installs the original React Native and Expo components and date engine.
 - `npm i np-calendar@2.0.0` adds React and Next.js support and includes the platform sources.
 
-When migrating from the scoped package or GitHub alias, update imports to `np-calendar` and its subpaths. Remove the old dependency after migrating. The JavaScript package and GitHub platform releases use separate version numbers.
+When migrating from the scoped package or GitHub alias, update imports to `np-calendar` and its subpaths. Remove the old dependency after migrating. The GitHub release includes the platform packages and installation guides below.
 
-## Platform packages · v3.0.0
+## Platform packages · v2.0.0
 
-[Flutter guide](flutter/README.md) · [Kotlin AAR](android/README.md) · [Swift Package](ios/README.md) · [C# and Blazor](dotnet/README.md) · [Release downloads](https://github.com/jibanbudhathoki/nepali-calendar/releases/tag/v3.0.0)
+[Flutter guide](flutter/README.md) · [Kotlin AAR](android/README.md) · [Swift Package](ios/README.md) · [C# and Blazor](dotnet/README.md) · [Release downloads](https://github.com/jibanbudhathoki/nepali-calendar/releases/tag/v2.0.0)
 
 In a Flutter app, add this dependency to pubspec.yaml and run `flutter pub get`.
 
@@ -28,7 +28,7 @@ dependencies:
   nepali_calendar:
     git:
       url: https://github.com/jibanbudhathoki/nepali-calendar.git
-      ref: v3.0.0
+      ref: v2.0.0
       path: flutter
 ```
 

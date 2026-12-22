@@ -1,6 +1,6 @@
 # SwiftUI for iOS
 
-In Xcode choose File → Add Package Dependencies. Paste https://github.com/jibanbudhathoki/nepali-calendar.git and select exact version 3.0.0. Add the NepaliCalendar product to an iOS 16+ target. Swift Package Manager reads the manifest at the repository root.
+In Xcode choose File → Add Package Dependencies. Paste https://github.com/jibanbudhathoki/nepali-calendar.git and select exact version 2.0.0. Add the NepaliCalendar product to an iOS 16+ target. Swift Package Manager reads the manifest at the repository root.
 
 ```swift
 import SwiftUI

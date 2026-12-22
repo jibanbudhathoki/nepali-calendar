@@ -62,19 +62,19 @@ for (const [key, [name, description]] of Object.entries(pages)) {
     .join("\n");
   const footer = template
     .slice(template.indexOf("<footer>"))
-    .replace("https://www.npmjs.com/package/np-calendar", repo + "/releases/tag/v3.0.0")
-    .replace("npm 2.0.0", "Release 3.0.0");
+    .replace("https://www.npmjs.com/package/np-calendar", repo + "/releases/tag/v2.0.0")
+    .replace("npm 2.0.0", "Release 2.0.0");
   mkdirSync("docs/" + key, { recursive: true });
   writeFileSync(
     "docs/" + key + "/index.html",
     head +
-      '<main class="guide"><a class="eyebrow" href="../">NEPALI CALENDAR / 3.0.0</a><h1>' +
+      '<main class="guide"><a class="eyebrow" href="../">NEPALI CALENDAR / 2.0.0</a><h1>' +
       title +
       '</h1><div class="actions"><a class="button" href="' +
       repo +
-      '/releases/tag/v3.0.0">GitHub release ↗</a><a href="' +
+      '/releases/tag/v2.0.0">GitHub release ↗</a><a href="' +
       repo +
-      "/tree/v3.0.0/" +
+      "/tree/v2.0.0/" +
       key +
       '">Source ↗</a></div>' +
       body +
