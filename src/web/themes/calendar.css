@@ -290,3 +290,22 @@
   background: var(--nc-surface);
   width: 100%;
 }
+.nc-switch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: var(--nc-surface);
+  border-radius: 14px;
+}
+.nc-switch button {
+  padding: 0 16px;
+}
+.nc-switch button[aria-pressed="true"] {
+  background: var(--nc-accent);
+  color: var(--nc-onAccent);
+}
+.nc-switch button:last-child {
+  margin-left: auto;
+  color: var(--nc-accent);
+}

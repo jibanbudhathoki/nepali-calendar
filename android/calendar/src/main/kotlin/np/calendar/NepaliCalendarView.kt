@@ -136,9 +136,24 @@ class NepaliCalendarView(context: Context) : LinearLayout(context) {
             val dialog = Dialog(context)
             val calendar = NepaliCalendarView(context).apply {
                 configure();render()
-                onChange={ if(mode==Selection.SINGLE || (mode==Selection.RANGE && it.size==2)){ if(it.isNotEmpty()){dialog.dismiss();picked(it.last())} } }
+                val changed = onChange
+                onChange = { days ->
+                    changed(days)
+                    if (days.isNotEmpty() && (mode == Selection.SINGLE || mode == Selection.RANGE && days.size == 2)) {
+                        dialog.dismiss()
+                        picked(days.last())
+                    }
+                }
             }
-            dialog.setContentView(ScrollView(context).apply { addView(calendar) })
+            val content = LinearLayout(context).apply {
+                orientation = VERTICAL
+                addView(calendar)
+                if (calendar.mode == Selection.MULTIPLE) addView(Button(context).apply {
+                    text = if (calendar.nepali) "ठीक छ" else "Done"
+                    setOnClickListener { dialog.dismiss(); calendar.selected.lastOrNull()?.let(picked) }
+                })
+            }
+            dialog.setContentView(ScrollView(context).apply { addView(content) })
             dialog.show()
             if(bottom) dialog.window?.setGravity(Gravity.BOTTOM)
             dialog.window?.setLayout(LayoutParams.MATCH_PARENT,LayoutParams.WRAP_CONTENT)

@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef, useSyncExternalStore } from "react";
 import { useCalendarModel } from "../../../hooks/useCalendarModel.js";
-import { describeDate, digits, weekdays, ordinal, fromOrdinal, formatBS, iso, totalDays } from "../../../core/index.js";
+import { describeDate, digits, weekdays, bsToAd, ordinal, fromOrdinal, formatBS, iso, totalDays } from "../../../core/index.js";
 import { themeProps } from "../../themes/index.js";
 import { useSwipe } from "../../hooks/useSwipe.js";
 import { Day } from "./Day.js";
@@ -192,7 +192,7 @@ function CalendarView(props) {
           style: {
             background: event.color ?? "var(--nc-accent)"
           }
-        }), formatBS(s.date.bs, lang), " \xB7 ", event.title]
+        }), nav.ad ? digits(iso(s.date.ad), lang) : formatBS(s.date.bs, lang), " ", "\xB7 ", event.title]
       }, iso(s.date.bs) + i)))]
     }), hydrated && nav.inBounds(now) && /*#__PURE__*/_jsxs("button", {
       type: "button",
@@ -202,7 +202,7 @@ function CalendarView(props) {
         setJump(false);
         setFocus(ordinal(now));
       },
-      children: [ne ? "आज" : "Today", " \xB7 ", formatBS(now, lang)]
+      children: [ne ? "आज" : "Today", " \xB7", " ", nav.ad ? digits(iso(bsToAd(now)), lang) : formatBS(now, lang)]
     })]
   });
 }

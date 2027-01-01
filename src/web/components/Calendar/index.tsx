@@ -9,10 +9,8 @@ import { useCalendarModel } from "../../../hooks/useCalendarModel";
 import {
   describeDate,
   digits,
-  monthNames,
   weekdays,
-  minDate,
-  maxDate,
+  bsToAd,
   ordinal,
   fromOrdinal,
   formatBS,
@@ -249,7 +247,10 @@ function CalendarView(props: CalendarProps & { hydrated: boolean }) {
                   <i
                     style={{ background: event.color ?? "var(--nc-accent)" }}
                   />
-                  {formatBS(s.date.bs, lang)} · {event.title}
+                  {nav.ad
+                    ? digits(iso(s.date.ad), lang)
+                    : formatBS(s.date.bs, lang)}{" "}
+                  · {event.title}
                 </div>
               )),
           )}
@@ -265,7 +266,8 @@ function CalendarView(props: CalendarProps & { hydrated: boolean }) {
             setFocus(ordinal(now));
           }}
         >
-          {ne ? "आज" : "Today"} · {formatBS(now, lang)}
+          {ne ? "आज" : "Today"} ·{" "}
+          {nav.ad ? digits(iso(bsToAd(now)), lang) : formatBS(now, lang)}
         </button>
       )}
     </section>

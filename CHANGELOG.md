@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.2 (development)
+
+- Added Gregorian grids and switchable AD and BS views. Added EnglishDatePicker and NeplaiDatePicker while preserving NepaliDatePicker.
+- Added single, range and multiple selection in inline, sheet and modal layouts for React Native and web.
+- Added bilingual preview guides and leap-day and boundary checks.
+
 ## 2.0.1
 
 - Added observancesFor and native equivalents with 3,360 dated entries. Coverage is partial.

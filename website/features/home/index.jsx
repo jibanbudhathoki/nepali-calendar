@@ -10,7 +10,10 @@ export default function Home({ v }) {
   const { pathFor, descriptions, t, ne } = useLocale();
   const old = v === "1.0.0";
   const date = useNepalToday();
-  const command = "npm i np-calendar" + (v !== latest ? "@" + v : "");
+  const command =
+    v === "2.0.2"
+      ? "npm i github:jibanbudhathoki/nepali-calendar#v2.0.2-development"
+      : "npm i np-calendar" + (v !== latest ? "@" + v : "");
   return (
     <main id="main" className="home">
       <section className="hero">
@@ -18,9 +21,11 @@ export default function Home({ v }) {
           <div>
             <a className="micro release" href={pathFor("versions", v)}>
               <span>v{v}</span>{" "}
-              {v !== latest
-                ? t("Previous release", "अघिल्लो संस्करण")
-                : t("Latest release", "पछिल्लो संस्करण")}
+              {v === "2.0.2"
+                ? t("Preview", "परीक्षण संस्करण")
+                : v !== latest
+                  ? t("Previous release", "अघिल्लो संस्करण")
+                  : t("Latest release", "पछिल्लो संस्करण")}
               <Icon name="up" size={14} />
             </a>
             <h1>

@@ -1,9 +1,21 @@
+import { DatePicker } from "np-calendar/react";
 import { useLocale } from "../../lib/locale";
 import Demo from "../../components/Demo";
 export default function Playground({ v }) {
-  const { t, pathFor } = useLocale();
+  const { t, pathFor, lang } = useLocale();
   return (
     <>
+      {v === "2.0.2" && (
+        <section className="dual-example">
+          <h2>{t("Switch between AD and BS", "ई.सं. र वि.सं. बदल्नुहोस्")}</h2>
+          <DatePicker
+            language={lang}
+            defaultCalendar="ad"
+            presentation="sheet"
+            placeholder={t("Choose a date", "मिति छान्नुहोस्")}
+          />
+        </section>
+      )}
       <Demo full />
       <p>
         {t(

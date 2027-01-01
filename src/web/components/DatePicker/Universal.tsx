@@ -31,17 +31,13 @@ export function DatePicker(p: UniversalDatePickerProps) {
   const close = () => setOpen(false);
   const panel = (
     <div>
-      <div className="nc-head">
+      <div className="nc-switch">
         {canSwitch &&
           (["bs", "ad"] as const).map((tab) => (
             <button
               type="button"
               key={tab}
               aria-pressed={view === tab}
-              style={{
-                color: view === tab ? "var(--nc-accent)" : "inherit",
-                fontWeight: view === tab ? 800 : 400,
-              }}
               onClick={() => setTab(tab)}
             >
               {tab.toUpperCase()}
@@ -49,7 +45,7 @@ export function DatePicker(p: UniversalDatePickerProps) {
           ))}
         <button
           type="button"
-          style={{ gridColumn: 3, width: "max-content", justifySelf: "end" }}
+
           onClick={close}
         >
           {done}

@@ -6,7 +6,7 @@ import { useContext, useState } from "react";
 import { useCalendarModel } from "../../hooks/useCalendarModel.js";
 import { MonthJump } from "./MonthJump.js";
 import { View, Pressable, Text, StyleSheet } from "react-native";
-import { digits, formatBS, iso, weekdays } from "../../core/index.js";
+import { bsToAd, digits, formatBS, iso, weekdays } from "../../core/index.js";
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 export function NepaliCalendar(props) {
   const {
@@ -182,7 +182,7 @@ export function NepaliCalendar(props) {
         color: c.ink,
         padding: 4
       },
-      children: [formatBS(d.bs, lang), " \xB7 ", event.title]
+      children: [nav.ad ? digits(iso(d.ad), lang) : formatBS(d.bs, lang), " \xB7", " ", event.title]
     }, iso(d.bs) + i))), nav.inBounds(now) && /*#__PURE__*/_jsx(Pressable, {
       style: s.arrow,
       accessibilityRole: "button",
@@ -195,7 +195,7 @@ export function NepaliCalendar(props) {
           color: c.accent,
           fontWeight: "700"
         },
-        children: [ne ? "आज" : "Today", " \xB7 ", formatBS(now, lang)]
+        children: [ne ? "आज" : "Today", " \xB7", " ", nav.ad ? digits(iso(bsToAd(now)), lang) : formatBS(now, lang)]
       })
     })]
   });

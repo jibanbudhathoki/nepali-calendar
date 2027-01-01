@@ -51,7 +51,7 @@ function parse(raw) {
 }
 import translations from "./guides.ne.json";
 export function content(slug, v, lang) {
-  const blocks = englishContent(slug, v);
+  const blocks = v === "2.0.2" ? previewContent(slug) : englishContent(slug, v);
   if (lang !== "ne") return blocks;
   return blocks.map((block) => {
     if (block.kind === "code") return block;
@@ -60,6 +60,24 @@ export function content(slug, v, lang) {
     if (!text) throw Error("Missing Nepali translation for " + key);
     return { ...block, text: text.replaceAll("VERSION", v) };
   });
+}
+function previewContent(slug) {
+  const file = "features/preview/" + slug + ".md";
+  if (fs.existsSync(file)) return parse(read(file));
+  return englishContent(slug, "2.0.1").map((b) =>
+    b.kind === "code" && b.text.includes("npm i np-calendar@2.0.1")
+      ? parse(
+          "```" +
+            b.lang +
+            "\n" +
+            b.text.replace(
+              "npm i np-calendar@2.0.1",
+              "npm i github:jibanbudhathoki/nepali-calendar#v2.0.2-development",
+            ) +
+            "\n```",
+        )[0]
+      : b,
+  );
 }
 function englishContent(slug, v) {
   if (["home", "guides", "playground", "versions"].includes(slug)) return [];

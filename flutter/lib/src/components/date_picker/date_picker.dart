@@ -7,6 +7,13 @@ import '../../themes/calendar_theme.dart';
 import '../../core/calendar.dart';
 import '../calendar/calendar.dart';
 
+void _finish(BuildContext context, NepaliCalendarController controller, BsDate date) {
+  if (controller.mode == SelectionMode.single ||
+      controller.mode == SelectionMode.range && controller.selected.length == 2) {
+    Navigator.pop(context, date);
+  }
+}
+
 Future<BsDate?> showNepaliCalendarSheet({
   bool gregorian=false, bool switchable=false,
   required BuildContext context,
@@ -22,7 +29,7 @@ Future<BsDate?> showNepaliCalendarSheet({
       child: NepaliCalendar(
         gregorian: gregorian, switchable: switchable, controller: controller,
         theme: theme,
-        onDateSelect: (d) => Navigator.pop(ctx, d),
+        onDateSelect: (d) => _finish(ctx, controller, d),
       ),
     ),
   ),
@@ -61,7 +68,7 @@ class NepaliDatePicker extends StatelessWidget {
                   child: NepaliCalendar(
                     gregorian: gregorian, switchable: switchable, controller: controller,
                     theme: theme,
-                    onDateSelect: (d) => Navigator.pop(ctx, d),
+                    onDateSelect: (d) => _finish(ctx, controller, d),
                   ),
                 ),
               ),

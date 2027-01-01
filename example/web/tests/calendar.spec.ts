@@ -159,7 +159,7 @@ test("AD modal and cross-calendar range sheet", async ({ page }) => {
   await day(page, 3).click();
   await button(page, "AD").click();
   await expect(
-    page.getByRole("button", { name: /^2026-04-16/ }),
+    page.getByRole("dialog").getByRole("button", { name: /^2026-04-16/ }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: /^2026-04-14/ }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);

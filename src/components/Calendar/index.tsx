@@ -5,15 +5,7 @@ import { useCalendarModel } from "../../hooks/useCalendarModel";
 import type { CalendarProps } from "../../types/calendar";
 import { MonthJump } from "./MonthJump";
 import { View, Pressable, Text, StyleSheet } from "react-native";
-import {
-  minDate,
-  maxDate,
-  digits,
-  formatBS,
-  iso,
-  monthNames,
-  weekdays,
-} from "../../core";
+import { bsToAd, digits, formatBS, iso, weekdays } from "../../core";
 export type {
   DateRange,
   DayState,
@@ -229,7 +221,8 @@ export function NepaliCalendar(props: CalendarProps) {
             d &&
             eventsFor(d.bs, d.ad).map((event, i) => (
               <Text key={iso(d.bs) + i} style={{ color: c.ink, padding: 4 }}>
-                {formatBS(d.bs, lang)} · {event.title}
+                {nav.ad ? digits(iso(d.ad), lang) : formatBS(d.bs, lang)} ·{" "}
+                {event.title}
               </Text>
             )),
         )}
@@ -243,7 +236,8 @@ export function NepaliCalendar(props: CalendarProps) {
           }}
         >
           <Text style={{ color: c.accent, fontWeight: "700" }}>
-            {ne ? "आज" : "Today"} · {formatBS(now, lang)}
+            {ne ? "आज" : "Today"} ·{" "}
+            {nav.ad ? digits(iso(bsToAd(now)), lang) : formatBS(now, lang)}
           </Text>
         </Pressable>
       )}

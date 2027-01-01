@@ -44,23 +44,14 @@ export function DatePicker(p) {
   const close = () => setOpen(false);
   const panel = /*#__PURE__*/_jsxs("div", {
     children: [/*#__PURE__*/_jsxs("div", {
-      className: "nc-head",
+      className: "nc-switch",
       children: [canSwitch && ["bs", "ad"].map(tab => /*#__PURE__*/_jsx("button", {
         type: "button",
         "aria-pressed": view === tab,
-        style: {
-          color: view === tab ? "var(--nc-accent)" : "inherit",
-          fontWeight: view === tab ? 800 : 400
-        },
         onClick: () => setTab(tab),
         children: tab.toUpperCase()
       }, tab)), /*#__PURE__*/_jsx("button", {
         type: "button",
-        style: {
-          gridColumn: 3,
-          width: "max-content",
-          justifySelf: "end"
-        },
         onClick: close,
         children: done
       })]

@@ -240,7 +240,10 @@ try {
   await go("ne/");
   await page.waitForSelector('.nc-day[aria-current="date"]');
   assert.match(await page.locator(".nc-head").innerText(), /२०८३/);
-  assert.match(await page.locator(".today-line").innerText(), /२२ डिसेम्बर २०२६/);
+  assert.match(
+    await page.locator(".today-line").innerText(),
+    /२२ डिसेम्बर २०२६/,
+  );
   await page
     .getByRole("link", { name: "प्रयोग गरेर हेर्नुहोस्", exact: true })
     .click();
@@ -249,6 +252,21 @@ try {
   await page.locator(".nc-day").nth(2).click();
   await page.locator(".nc-day").nth(6).click();
   assert.equal(await page.locator(".output div").count(), 2);
+  if (base === local) {
+    await go("v2.0.2/playground/");
+    await click("Choose a date");
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", { name: "BS", exact: true }).click();
+    await dialog.locator(".nc-day[aria-current=date]").click();
+    await page.locator(".language-link").click();
+    await page.waitForURL("**/ne/v2.0.2/playground/");
+    await click("मिति छान्नुहोस्");
+    assert.match(
+      await dialog.locator(".nc-calendar .nc-head").innerText(),
+      /डिसेम्बर/,
+    );
+    await page.keyboard.press("Escape");
+  }
   const paths =
     base === local
       ? fs

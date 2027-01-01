@@ -13,8 +13,22 @@ export default function Footer({ v }) {
           {t("MIT License", "MIT अनुमतिपत्र")}
         </a>
         <a href={repo}>GitHub ↗</a>
-        <a href={"https://www.npmjs.com/package/np-calendar/v/" + v}>npm ↗</a>
-        <a href={repo + "/releases/tag/v" + v}>v{v} ↗</a>
+        <a
+          href={
+            "https://www.npmjs.com/package/np-calendar/v/" +
+            (v === "2.0.2" ? "2.0.1" : v)
+          }
+        >
+          npm ↗
+        </a>
+        <a
+          href={
+            repo +
+            (v === "2.0.2" ? "/tree/v2.0.2-development" : "/releases/tag/v" + v)
+          }
+        >
+          v{v} ↗
+        </a>
       </div>
     </footer>
   );
