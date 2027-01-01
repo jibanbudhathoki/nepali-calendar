@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import {
+  DatePicker,
+  EnglishDatePicker,
   NepaliCalendar,
   NepaliDateSelect,
   NepaliDatePicker,
@@ -27,6 +29,8 @@ const labels = [
   "Input",
   "Sheet",
   "Year · month · day",
+  "AD picker",
+  "BS and AD",
 ];
 const names = [
   "NepaliCalendar",
@@ -37,6 +41,8 @@ const names = [
   "NepaliDateInput",
   "NepaliCalendarSheet",
   "NepaliDateSelect",
+  "EnglishDatePicker",
+  "DatePicker",
 ];
 export default function Demo({ framework }: { framework: string }) {
   const [mode, setMode] = useState(0);
@@ -104,7 +110,7 @@ export default function Demo({ framework }: { framework: string }) {
       </header>
       <main>
         <div className="intro">
-          <div className="overline">{framework} / 2.0.1</div>
+          <div className="overline">{framework} / 2.0.2 preview</div>
           <h1>Calendar playground</h1>
           <p>
             Choose a component, then try it with Nepali dates. The preview
@@ -132,6 +138,23 @@ export default function Demo({ framework }: { framework: string }) {
               <div className="frame" key={mode}>
                 {mode === 0 && (
                   <NepaliCalendar {...props} onDateSelect={pick} />
+                )}
+                {mode === 8 && (
+                  <EnglishDatePicker
+                    language={lang}
+                    theme={theme}
+                    presentation="modal"
+                    initialMonth={bsToAd(first)}
+                    onChange={pick}
+                  />
+                )}
+                {mode === 9 && (
+                  <DatePicker
+                    {...props}
+                    presentation="sheet"
+                    mode="range"
+                    onChange={(list) => select(list.map((d) => d.bs))}
+                  />
                 )}
                 {mode === 1 && <NepaliDatePicker {...props} onChange={pick} />}
                 {mode === 2 && (

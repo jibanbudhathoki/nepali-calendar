@@ -91,6 +91,7 @@ export function useDatePicker(p: UniversalDatePickerProps) {
     minDate: convertOptional(p.minDate),
     maxDate: convertOptional(p.maxDate),
     disabledDates: p.disabledDates?.map(convert),
+    events: p.events?.map((e) => ({ ...e, date: convert(e.date) })),
     value: mode === "single" ? (values[0] ?? null) : null,
     selectedDates: mode === "multiple" ? values : undefined,
     range:

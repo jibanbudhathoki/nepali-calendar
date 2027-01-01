@@ -47,6 +47,7 @@ export function useCalendarModel(props) {
   }
   function select(date) {
     if (props.value === undefined) setInternal(date.bs);
+    if (props.displayCalendar) nav.goTo(date.bs);
     props.onDateSelect?.(date);
   }
   return {

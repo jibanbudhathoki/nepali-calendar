@@ -1,6 +1,6 @@
 {
   "name": "np-calendar-docs",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "private": true,
   "scripts": {
     "build": "next build && node lib/export.mjs",

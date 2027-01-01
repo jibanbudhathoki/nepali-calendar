@@ -148,3 +148,20 @@ test("year and month controls reach the last supported day", async ({
   await expect(output(page)).toHaveText("31 Chaitra 2100");
   await expect(button(page, "Next month")).toBeDisabled();
 });
+test("AD modal and cross-calendar range sheet", async ({ page }) => {
+  await button(page, "AD picker").click();
+  await button(page, "Select date").click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByRole("button", { name: /^2026-04-14/ }).click();
+  await expect(output(page)).toHaveText("1 Baisakh 2083");
+  await button(page, "BS and AD").click();
+  await button(page, "Select date").click();
+  await day(page, 3).click();
+  await button(page, "AD").click();
+  await expect(
+    page.getByRole("button", { name: /^2026-04-16/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: /^2026-04-14/ }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(output(page)).toContainText("1 Baisakh 2083 · 3 Baisakh 2083");
+});

@@ -193,3 +193,24 @@ it("separates source festivals from government closures", () => {
   expect(observancesFor({ year: 2100, month: 1, day: 1 })).toEqual([]);
   expect(iso(bsToAd({ year: 2097, month: 1, day: 1 }))).toBe("2040-04-13");
 });
+
+import { gregorianGrid } from "../src/core";
+it("places every supported AD date exactly once, in weekday order", () => {
+  let n = 0;
+  for (let m = 1943 * 12 + 3; m <= 2044 * 12 + 3; m++) {
+    const grid = gregorianGrid(Math.floor(m / 12), (m % 12) + 1);
+    expect(grid.length % 7).toBe(0);
+    grid.forEach((d, i) => {
+      if (
+        d &&
+        (d.weekday !== i % 7 ||
+          ordinal(d.bs) !== n++ ||
+          d.ad.month !== (m % 12) + 1)
+      )
+        throw Error("grid " + m);
+    });
+  }
+  expect(n).toBe(totalDays);
+  expect(gregorianGrid(2000, 2).filter(Boolean)).toHaveLength(29);
+  expect(gregorianGrid(2025, 2).filter(Boolean)).toHaveLength(28);
+});
