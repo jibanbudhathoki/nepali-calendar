@@ -103,20 +103,10 @@ function englishContent(slug, v) {
   if (v === "2.0.1" && slug === "installation")
     raw = raw.replace("npm i np-calendar\n", "npm i np-calendar@2.0.1\n");
   if (v === "2.0.2") {
-    if (slug === "installation")
-      raw =
-        read("features/preview/installation.md") +
-        "\n" +
-        raw.slice(
-          raw.indexOf("## Check the installation"),
-          raw.indexOf("## Upgrade"),
-        );
+    if (slug === "installation" || slug === "pickers")
+      raw += "\n\n" + read("features/preview/installation.md");
     if (slug === "pickers")
       raw = read("features/preview/pickers.md") + "\n" + raw;
-    raw = raw.replaceAll(
-      "npm i np-calendar@2.0.2",
-      "npm i github:jibanbudhathoki/nepali-calendar#v2.0.2",
-    );
   }
   return parse(raw);
 }

@@ -97,7 +97,7 @@ try {
   await page.locator("article .icon").first().click();
   assert.equal(
     await page.evaluate(() => navigator.clipboard.readText()),
-    "npm i github:jibanbudhathoki/nepali-calendar#v2.0.2",
+    "npm i np-calendar",
   );
   if (process.env.CAPTURE) await page.screenshot({ path: "/tmp/guide.png" });
   const version = async (v) =>

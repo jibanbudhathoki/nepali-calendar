@@ -4,5 +4,4 @@ Run this command in a React Native, Expo, React or Next.js project with Git inst
 
 ```bash
 npm i github:jibanbudhathoki/nepali-calendar#v2.0.2
-npm ls np-calendar
 ```

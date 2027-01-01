@@ -10,10 +10,7 @@ export default function Home({ v }) {
   const { pathFor, descriptions, t, ne } = useLocale();
   const old = v === "1.0.0";
   const date = useNepalToday();
-  const command =
-    v === "2.0.2"
-      ? "npm i github:jibanbudhathoki/nepali-calendar#v2.0.2"
-      : "npm i np-calendar" + (v !== latest ? "@" + v : "");
+  const command = "npm i np-calendar" + (v !== latest ? "@" + v : "");
   return (
     <main id="main" className="home">
       <section className="hero">
