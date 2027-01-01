@@ -86,7 +86,21 @@ try {
   assert.match(await footer.innerText(), /v1.0.0/);
   await checkCreator();
   await go("");
+  await click("English (AD)");
+  assert.match(await page.locator(".nc-head").innerText(), /December 2026/);
+  assert.equal(await page.locator(".nc-day").count(), 31);
+  assert.match(await page.locator(".nc-today").innerText(), /2026-12-22/);
+  await page.getByRole("button", { name: /^2026-12-31,/ }).click();
+  await click("Nepali (BS)");
+  const chosen = page.locator('.nc-day[aria-pressed="true"]');
+  assert.match(await chosen.getAttribute("aria-label"), /2026-12-31/);
+  await go("v2.0.2/?calendar=ad");
+  await page.waitForSelector(
+    '.calendar-switch button:nth-child(2)[aria-pressed="true"]',
+  );
   await click("Nepali");
+  assert.match(await page.locator(".nc-head").innerText(), /डिसेम्बर २०२६/);
+  await click("Nepali (BS)");
   await page.locator(".nc-day").nth(1).click();
   assert.match(await page.locator(".output").innerText(), /2026-12-17/);
   assert.match(await page.locator(".today-line").innerText(), /७ पुस २०८३/);
@@ -124,6 +138,9 @@ try {
   await click("Range");
   const days = page.locator(".nc-day");
   await days.nth(3).click();
+  await click("English (AD)");
+  assert.equal(await page.locator(".output div").count(), 1);
+  await click("Nepali (BS)");
   await days.nth(7).click();
   assert.equal(await page.locator(".output div").count(), 2);
   await click("Multiple");
@@ -146,6 +163,13 @@ try {
   await jump.waitFor();
   for (const width of [320, 360, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
+    await click("English (AD)");
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    );
+    await click("Nepali (BS)");
     const { left, right, center, buttons } = await head.evaluate((el) => {
       const rect = el.getBoundingClientRect();
       const buttons = Array.from(el.querySelectorAll("button"), (b) =>

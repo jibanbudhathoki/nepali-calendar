@@ -20,15 +20,15 @@ const widgets = {
   Fields: NepaliDateSelect,
   Input: NepaliDateInput,
 };
-export default function Demo({ full = false, initial }) {
-  if (full) return <Playground />;
-  return <Preview full={false} initial={initial} />;
+export default function Demo({ full = false, initial, dual }) {
+  if (full) return <Playground dual={dual} />;
+  return <Preview dual={dual} full={false} initial={initial} />;
 }
-function Playground() {
+function Playground({ dual }) {
   const date = useNepalToday();
-  return <Preview full initial={date} />;
+  return <Preview dual={dual} full initial={date} />;
 }
-function Preview({ full, initial }) {
+function Preview({ full, initial, dual }) {
   const { t } = useLocale();
   if (!initial)
     return (
@@ -38,21 +38,38 @@ function Preview({ full, initial }) {
         aria-label={t("Loading current month", "चालु महिना लोड हुँदै छ")}
       />
     );
-  return <CalendarDemo full={full} initial={initial} />;
+  return <CalendarDemo dual={dual} full={full} initial={initial} />;
 }
-function CalendarDemo({ full, initial }) {
+function CalendarDemo({ full, initial, dual }) {
   const { ne, t, lang: siteLang } = useLocale();
   const [lang, setLang] = useState(siteLang),
     [mode, setMode] = useState("Single"),
     [dates, setDates] = useState([initial]),
-    [ad, showAD] = useState(true),
+    [system, setSystem] = useState(() =>
+      dual &&
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("calendar") === "ad"
+        ? "ad"
+        : "bs",
+    ),
+    [secondary, setSecondary] = useState(true),
     [holidays, showHolidays] = useState(false);
+  const grid = mode !== "Fields" && mode !== "Input";
+  const switchable = dual && grid;
+  function chooseSystem(next) {
+    setSystem(next);
+    const url = new URL(window.location.href);
+    if (next === "ad") url.searchParams.set("calendar", "ad");
+    else url.searchParams.delete("calendar");
+    window.history.replaceState(window.history.state, "", url);
+  }
   const Widget = widgets[mode];
   const single = mode === "Single" || mode === "Week";
   const props = {
     initialMonth: initial,
     language: lang,
-    showEnglishDate: ad,
+    displayCalendar: switchable ? system : undefined,
+    showEnglishDate: secondary,
     showHolidays: holidays,
   };
   const select = ({ bs }) => setDates([bs]);
@@ -98,7 +115,11 @@ function CalendarDemo({ full, initial }) {
             <i />
             {t("Live preview", "प्रत्यक्ष झलक")}
           </span>
-          <div className="switch">
+          <div
+            className="switch"
+            role="group"
+            aria-label={t("Preview language", "झलकको भाषा")}
+          >
             {["en", "ne"].map((l) => (
               <button
                 key={l}
@@ -113,12 +134,32 @@ function CalendarDemo({ full, initial }) {
             ))}
           </div>
         </div>
+        {switchable && (
+          <div
+            className="calendar-switch"
+            role="group"
+            aria-label={t("Calendar system", "पात्रोको प्रकार")}
+          >
+            {["bs", "ad"].map((key) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={system === key}
+                onClick={() => chooseSystem(key)}
+              >
+                {key === "bs"
+                  ? t("Nepali (BS)", "नेपाली (वि.सं.)")
+                  : t("English (AD)", "इस्वी (ई.सं.)")}
+              </button>
+            ))}
+          </div>
+        )}
         <Widget key={mode} {...props} {...selection} />
         <div className="output" aria-live="polite">
           {dates.length === 0
             ? t("Choose a date", "मिति छान्नुहोस्")
-            : dates.map((date) => (
-                <div key={iso(date)}>
+            : dates.map((date, index) => (
+                <div key={iso(date) + index}>
                   <span>
                     {formatBS(date, lang)} <small>{t("BS", "वि.सं.")}</small>
                   </span>
@@ -129,15 +170,17 @@ function CalendarDemo({ full, initial }) {
               ))}
         </div>
       </div>
-      {full && !["Fields", "Input"].includes(mode) && (
+      {full && grid && (
         <div className="toggles flex flex-wrap items-center justify-center">
           <label>
             <input
               type="checkbox"
-              checked={ad}
-              onChange={(e) => showAD(e.target.checked)}
+              checked={secondary}
+              onChange={(e) => setSecondary(e.target.checked)}
             />{" "}
-            {t("Gregorian dates", "इस्वी मिति")}
+            {system === "ad"
+              ? t("Show BS dates", "वि.सं. मिति देखाउनुहोस्")
+              : t("Show AD dates", "ई.सं. मिति देखाउनुहोस्")}
           </label>
           <label>
             <input

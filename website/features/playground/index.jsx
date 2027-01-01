@@ -16,7 +16,7 @@ export default function Playground({ v }) {
           />
         </section>
       )}
-      <Demo full />
+      <Demo full dual={v === "2.0.2"} />
       <p>
         {t(
           "Click the month heading to jump to a year and month. Use the arrow keys to navigate dates.",

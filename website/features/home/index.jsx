@@ -72,7 +72,7 @@ export default function Home({ v }) {
                 </a>
               </div>
             ) : (
-              <Demo initial={date} />
+              <Demo initial={date} dual={v === "2.0.2"} />
             )}
           </div>
         </div>
