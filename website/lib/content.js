@@ -103,6 +103,15 @@ function englishContent(slug, v) {
   if (v === "2.0.1" && slug === "installation")
     raw = raw.replace("npm i np-calendar\n", "npm i np-calendar@2.0.1\n");
   if (v === "2.0.2") {
+    if (["mobile", "custom-ui", "pickers", "expo"].includes(slug)) {
+      // Use the README examples verbatim so the site and package stay in sync.
+      const readme = read("../README.md");
+      const start = readme.indexOf("## Switch between AD and BS in React Native");
+      const end = readme.indexOf("## Selection and limits", start);
+      if (start < 0 || end < 0) throw Error("Missing React Native picker examples");
+      const examples = readme.slice(start, end);
+      raw = slug === "custom-ui" ? examples + raw : raw + "\n\n" + examples;
+    }
     if (slug === "installation" || slug === "pickers")
       raw += "\n\n" + read("features/preview/installation.md");
     if (slug === "pickers")

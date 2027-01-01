@@ -36,6 +36,121 @@ export function Dates() {
 }
 ```
 
+## Switch between AD and BS in React Native
+
+Run `npm i np-calendar` in your React Native or Expo project. Save the example below as `BookingDate.tsx` and render `<BookingDate />` in your screen. It uses the root import and needs no web stylesheet.
+
+```tsx
+import { useState } from 'react'
+import { Pressable, Text, View } from 'react-native'
+import {
+  NepaliCalendar, useDatePicker, formatBS, iso, type CalendarDate,
+} from 'np-calendar'
+
+const accent = '#135D52'
+
+export default function BookingDate() {
+  const [date, setDate] = useState<CalendarDate | null>(null)
+  const { view, setTab, open, setOpen, calendar, label } = useDatePicker({
+    calendarType: 'both',
+    defaultCalendar: 'bs',
+    value: date?.bs ?? null,
+    onChange: setDate,
+    placeholder: 'Choose a date',
+    theme: 'light',
+    colors: { accent, onAccent: '#FFFFFF' },
+  })
+
+  return (
+    <View style={{ padding: 16, gap: 12, backgroundColor: '#FFFFFF' }}>
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        {(['bs', 'ad'] as const).map(tab => (
+          <Pressable
+            key={tab}
+            accessibilityRole="button"
+            accessibilityState={{ selected: view === tab }}
+            onPress={() => setTab(tab)}
+            style={{
+              flex: 1, padding: 14, borderRadius: 12, alignItems: 'center',
+              backgroundColor: view === tab ? accent : '#E7F3EF',
+            }}
+          >
+            <Text style={{ color: view === tab ? '#FFFFFF' : accent }}>
+              {tab === 'bs' ? 'BS · विक्रम संवत्' : 'AD · Gregorian'}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
+
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        onPress={() => setOpen(!open)}
+        style={{ padding: 14, borderRadius: 12, borderWidth: 1, borderColor: accent }}
+      >
+        <Text style={{ color: accent }}>{label} {open ? '▴' : '▾'}</Text>
+      </Pressable>
+
+      {open && (
+        <NepaliCalendar
+          {...calendar}
+          renderDay={({ date: day, isSelected, isToday }) => (
+            <Text style={{
+              color: isSelected ? '#FFFFFF' : '#18352F',
+              fontWeight: isToday || isSelected ? '800' : '400',
+            }}>
+              {day[view].day}
+            </Text>
+          )}
+        />
+      )}
+
+      {date && (
+        <Text style={{ color: '#18352F' }}>
+          {formatBS(date.bs, 'ne')} BS · {iso(date.ad)} AD
+        </Text>
+      )}
+    </View>
+  )
+}
+```
+
+Choose a day, then tap AD or BS. The field changes format and the same day stays selected. For example, 1 Baisakh 2083 BS is April 14, 2026 AD. Tap the field to reopen the grid. Tap the month heading to jump to a year and month.
+
+Keep one `CalendarDate` in state. In dual mode, pass `date?.bs` to `value` even when AD is visible. Use `setTab` to change the calendar and `day[view].day` to draw the correct number. The grid handles taps and disabled days. Change `accent` and the styles to match your app.
+
+To save the date, send `iso(date.ad)` to your API once a date is selected. To start with a saved AD date, initialize state with `describeDate(adToBs({ year: 2026, month: 4, day: 14 }))`. Import both helpers from `np-calendar`.
+
+## Use two separate picker fields
+
+If your form needs two fields, share the same state between them. Give `NeplaiDatePicker` the BS value and `EnglishDatePicker` the AD value. Changing either updates both. This example uses a bottom sheet for BS and a modal for AD.
+
+```tsx
+import { useState } from 'react'
+import { View } from 'react-native'
+import { NeplaiDatePicker, EnglishDatePicker, type CalendarDate } from 'np-calendar'
+
+export function LinkedDates() {
+  const [date, setDate] = useState<CalendarDate | null>(null)
+  return (
+    <View style={{ gap: 12 }}>
+      <NeplaiDatePicker
+        placeholder="Select BS date"
+        presentation="sheet"
+        value={date?.bs ?? null}
+        onChange={setDate}
+      />
+      <EnglishDatePicker
+        placeholder="Select AD date"
+        presentation="modal"
+        value={date?.ad ?? null}
+        onChange={setDate}
+      />
+    </View>
+  )
+}
+```
+
 ## Selection and limits
 
 Single selection returns one pair. Range selection returns one item followed by two sorted endpoints. Multiple selection toggles each day. Use `mode="multiple"` and Done to close. Callbacks run on every tap.
