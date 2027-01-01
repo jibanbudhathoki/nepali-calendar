@@ -1,27 +1,67 @@
 import { useLocale } from "../lib/locale";
 import { useEffect, useState } from "react";
-import { today, iso, bsToAd, formatBS } from "np-calendar/core";
+import { today, iso, bsToAd, formatBS, digits } from "np-calendar/core";
 
-// GitHub Pages serves a static export. Read Nepal's date only in the browser.
-export function useNepalToday() {
-  const [date, setDate] = useState(null);
+// GitHub Pages is static. Read the visitor's clock after hydration.
+const timeZone = "Asia/Kathmandu";
+const clock = new Intl.DateTimeFormat("en-GB", {
+  timeZone,
+  hourCycle: "h23",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+});
+const dayKey = new Intl.DateTimeFormat("en-GB", { timeZone });
+
+function useNepalTime(withSeconds) {
+  const [value, setValue] = useState(null);
   useEffect(() => {
-    const refresh = () => {
-      const next = today();
-      setDate((previous) =>
-        previous && iso(previous) === iso(next) ? previous : next,
-      );
-    };
+    let timer, previousDay;
+    function refresh() {
+      clearTimeout(timer);
+      const now = new Date();
+      if (withSeconds) {
+        setValue(clock.format(now));
+      } else {
+        const key = dayKey.format(now);
+        if (key !== previousDay) {
+          previousDay = key;
+          setValue(today(now));
+        }
+      }
+      // Re-sync to the wall clock after delayed callbacks or tab suspension.
+      if (!document.hidden)
+        timer = setTimeout(refresh, 1000 - now.getMilliseconds());
+    }
     refresh();
-    const timer = setInterval(refresh, 30000);
     document.addEventListener("visibilitychange", refresh);
     return () => {
-      clearInterval(timer);
+      clearTimeout(timer);
       document.removeEventListener("visibilitychange", refresh);
     };
-  }, []);
-  return date;
+  }, [withSeconds]);
+  return value;
 }
+export function useNepalToday() {
+  return useNepalTime(false);
+}
+
+function NepalClock() {
+  const { lang, t } = useLocale();
+  const time = useNepalTime(true);
+  return (
+    <time
+      className="nepal-clock"
+      dateTime={time ?? undefined}
+      aria-label={
+        time ? t("Nepal time ", "नेपालको समय ") + digits(time, lang) : undefined
+      }
+    >
+      {time ? digits(time, lang) : "--:--:--"}
+    </time>
+  );
+}
+
 // Some mobile browsers ship without Nepali locale data.
 function gregorian(ad, lang) {
   if (lang === "ne") {
@@ -57,7 +97,10 @@ export function Today({ date }) {
       >
         <path d="M2 17h20M5 21h14M7 14a5 5 0 0 1 10 0M12 3v2M4 6l2 2m12 0 2-2M1 13h2m18 0h2" />
       </svg>
-      <span className="micro">{t("Today in Nepal", "आज नेपालमा")}</span>
+      <div className="today-heading">
+        <span className="micro">{t("Today in Nepal", "आज नेपालमा")}</span>
+        <NepalClock />
+      </div>
       {date && (
         <time dateTime={ad}>
           <strong lang="ne">{formatBS(date, "ne")}</strong>

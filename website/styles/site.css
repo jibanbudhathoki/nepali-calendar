@@ -421,7 +421,7 @@ dialog::backdrop {
   }
   .hero-content .visual {
     position: relative;
-    padding-top: 144px;
+    padding-top: 0;
   }
   .hero-content .visual::before {
     content: "";
@@ -947,7 +947,7 @@ footer .copyright {
   .hero-content {
     grid-template-columns: minmax(0, 1fr);
     padding: 42px 0;
-    gap: 32px;
+    gap: 16px;
   }
   .hero-content > div:first-child {
     max-width: 490px;
@@ -1119,6 +1119,28 @@ footer .copyright {
   color: var(--warm);
   grid-row: span 2;
 }
+.today-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.today-line .nepal-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 14px/1.4 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.nepal-clock::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--live);
+}
 .today-line .micro {
   font-size: 10px;
 }
@@ -1142,9 +1164,7 @@ footer .copyright {
   .today-line time {
     font-size: 13px;
   }
-  .hero-content {
-    gap: 18px;
-  }
+
 }
 .loading-calendar {
   min-height: 450px;

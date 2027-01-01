@@ -37,10 +37,15 @@ try {
   );
   assert.match(await page.locator(".today-line").innerText(), /७ पुस २०८३/);
   assert.equal(
-    await page.locator(".today-line time").getAttribute("datetime"),
+    await page.locator(".today-line > time").getAttribute("datetime"),
     "2026-12-22",
   );
   assert.match(await page.locator(".output").innerText(), /2026-12-22/);
+  const clock = page.locator(".nepal-clock");
+  assert.equal(await clock.innerText(), "00:00:00");
+  await page.clock.setFixedTime(new Date("2026-12-21T18:15:01Z"));
+  await page.getByText("00:00:01", { exact: true }).waitFor();
+  await page.clock.setFixedTime(new Date("2026-12-21T18:15:00Z"));
   if (process.env.CAPTURE) await page.screenshot({ path: "/tmp/home.png" });
   const footer = page.locator("footer");
   assert.match(await footer.innerText(), /© 2027 Jiban Budhathoki/);
@@ -163,6 +168,14 @@ try {
   await jump.waitFor();
   for (const width of [320, 360, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 });
+    if (width <= 840) {
+      const gap = await page.evaluate(
+        () =>
+          document.querySelector(".visual .frame").getBoundingClientRect().top -
+          document.querySelector(".today-line").getBoundingClientRect().bottom,
+      );
+      assert.ok(gap >= 0 && gap <= 20, "mobile date gap: " + gap);
+    }
     await click("English (AD)");
     assert.ok(
       await page.evaluate(
@@ -262,6 +275,7 @@ try {
   await page.locator(".language-link").click();
   await page.waitForURL("**/v1.0.0/core/");
   await go("ne/");
+  await page.getByText("००:००:००", { exact: true }).waitFor();
   await page.waitForSelector('.nc-day[aria-current="date"]');
   assert.match(await page.locator(".nc-head").innerText(), /२०८३/);
   assert.match(
