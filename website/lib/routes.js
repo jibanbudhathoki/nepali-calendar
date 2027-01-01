@@ -1,9 +1,8 @@
 export const root = "/nepali-calendar";
 export const site = "https://jibanbudhathoki.github.io" + root;
 export const repo = "https://github.com/jibanbudhathoki/nepali-calendar";
-export const preview = "2.0.2";
-export const versions = [preview, "2.0.1", "2.0.0", "1.0.0"];
-export const latest = "2.0.1";
+export const versions = ["2.0.2", "2.0.1", "2.0.0", "1.0.0"];
+export const latest = versions[0];
 export const groups = {
   "Get started": ["guides", "installation", "core"],
   Platforms: [

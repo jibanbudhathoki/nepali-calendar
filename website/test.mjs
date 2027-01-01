@@ -43,7 +43,7 @@ try {
   assert.match(await page.locator(".output").innerText(), /2026-12-22/);
   if (process.env.CAPTURE) await page.screenshot({ path: "/tmp/home.png" });
   const footer = page.locator("footer");
-  assert.match(await footer.innerText(), /© 2026 Jiban Budhathoki/);
+  assert.match(await footer.innerText(), /© 2027 Jiban Budhathoki/);
   assert.doesNotMatch(await footer.innerText(), /Credits/);
   assert.ok(
     (await footer.getByText("MIT License").getAttribute("href")).endsWith(
@@ -51,7 +51,7 @@ try {
     ),
   );
   await footer.getByText("About Us").click();
-  await page.waitForURL("**/v2.0.1/about/");
+  await page.waitForURL("**/v2.0.2/about/");
   assert.equal(await page.locator("h1").innerText(), "About Us");
   const checkCreator = async () => {
     const card = page.locator(".creator");
@@ -92,12 +92,12 @@ try {
   assert.match(await page.locator(".today-line").innerText(), /७ पुस २०८३/);
   await click("Toggle light and dark theme");
   await page.getByRole("link", { name: "Get started", exact: true }).click();
-  await page.waitForURL("**/v2.0.1/installation/");
+  await page.waitForURL("**/v2.0.2/installation/");
   assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
   await page.locator("article .icon").first().click();
   assert.equal(
     await page.evaluate(() => navigator.clipboard.readText()),
-    "npm i np-calendar",
+    "npm i github:jibanbudhathoki/nepali-calendar#v2.0.2",
   );
   if (process.env.CAPTURE) await page.screenshot({ path: "/tmp/guide.png" });
   const version = async (v) =>
@@ -174,7 +174,7 @@ try {
   if (process.env.CAPTURE) await page.screenshot({ path: "/tmp/phone.png" });
   await click("Open navigation");
   await page.getByRole("dialog").getByText("Guides", { exact: true }).click();
-  await page.waitForURL("**/v2.0.1/guides/");
+  await page.waitForURL("**/v2.0.2/guides/");
   for (const [path, count, width] of [
     ["v1.0.0/", 3, 1440],
     ["", 9, 320],
@@ -247,7 +247,7 @@ try {
   await page
     .getByRole("link", { name: "प्रयोग गरेर हेर्नुहोस्", exact: true })
     .click();
-  await page.waitForURL("**/ne/v2.0.1/playground/");
+  await page.waitForURL("**/ne/v2.0.2/playground/");
   await click("अवधि");
   await page.locator(".nc-day").nth(2).click();
   await page.locator(".nc-day").nth(6).click();

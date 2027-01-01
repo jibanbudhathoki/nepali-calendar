@@ -7,11 +7,7 @@ export default function Versions() {
     <section key={ver} className="listing">
       <h2>
         v{ver} ·{" "}
-        {ver === "2.0.2"
-          ? t("Preview", "परीक्षण संस्करण")
-          : ver === latest
-            ? t("Latest", "पछिल्लो")
-            : t("Previous", "अघिल्लो")}
+        {ver === latest ? t("Latest", "पछिल्लो") : t("Previous", "अघिल्लो")}
       </h2>
       <p>
         {ver === "2.0.2"
@@ -19,7 +15,7 @@ export default function Versions() {
               "Choose Gregorian or Bikram Sambat dates, or switch between them during selection.",
               "ई.सं. वा वि.सं. मा मिति छान्नुहोस् वा छान्दै गर्दा पात्रो बदल्नुहोस्।",
             )
-          : ver === latest
+          : ver === "2.0.1"
             ? t(
                 "Offline conversion through 2100 BS and bilingual festival listings for 2075–2083 BS.",
                 "वि.सं. २१०० सम्म अफलाइन रूपान्तरण र २०७५–२०८३ का चाडपर्वको द्विभाषिक सूची।",
@@ -38,18 +34,8 @@ export default function Versions() {
         {t("Read v" + ver + " guides", "v" + ver + " को निर्देशिका पढ्नुहोस्")}{" "}
         <Icon name="arrow" />
       </a>
-      <a
-        href={
-          repo +
-          (ver === "2.0.2"
-            ? "/tree/v2.0.2-development"
-            : "/releases/tag/v" + ver)
-        }
-      >
-        {ver === "2.0.2"
-          ? t("Development branch", "विकास शाखा")
-          : t("GitHub release", "GitHub रिलिज")}{" "}
-        <Icon name="up" />
+      <a href={repo + "/releases/tag/v" + ver}>
+        {t("GitHub release", "GitHub रिलिज")} <Icon name="up" />
       </a>
     </section>
   ));

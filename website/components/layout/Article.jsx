@@ -38,18 +38,7 @@ export default function Article({ slug, v, blocks }) {
         </div>
         <p className="lead">{descriptions[slug]}</p>
         {slug === "core" && <Converter />}
-        {v === "2.0.2" && (
-          <p className="archive">
-            {t(
-              "Preview · Install from the development branch. The npm release is still v2.0.1.",
-              "परीक्षण संस्करण · विकास शाखाबाट स्थापना गर्नुहोस्। npm मा हाल v2.0.1 उपलब्ध छ।",
-            )}{" "}
-            <a href={pathFor("pickers", v)}>
-              {t("AD and BS pickers", "ई.सं. र वि.सं. छनोट")}
-            </a>
-          </p>
-        )}
-        {v !== "2.0.2" && v !== latest && (
+        {v !== latest && (
           <p className="archive">
             {t(
               "You’re viewing v" + v + ".",
@@ -63,7 +52,7 @@ export default function Article({ slug, v, blocks }) {
         {slug === "guides" && <Guides v={v} />}
         {slug === "playground" && <Playground v={v} />}
         {slug === "versions" && <Versions v={v} />}
-        {v !== "2.0.2" && downloads[slug] && (
+        {downloads[slug] && (
           <a
             className="download"
             href={repo + "/releases/download/v" + v + "/" + downloads[slug]}
@@ -124,10 +113,7 @@ export default function Article({ slug, v, blocks }) {
             ))}
           </>
         )}
-        <a
-          className="source"
-          href={repo + "/tree/v" + v + (v === "2.0.2" ? "-development" : "")}
-        >
+        <a className="source" href={repo + "/tree/v" + v}>
           {t("Source on GitHub ↗", "GitHub मा स्रोत कोड ↗")}
         </a>
       </aside>

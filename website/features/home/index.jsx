@@ -12,7 +12,7 @@ export default function Home({ v }) {
   const date = useNepalToday();
   const command =
     v === "2.0.2"
-      ? "npm i github:jibanbudhathoki/nepali-calendar#v2.0.2-development"
+      ? "npm i github:jibanbudhathoki/nepali-calendar#v2.0.2"
       : "npm i np-calendar" + (v !== latest ? "@" + v : "");
   return (
     <main id="main" className="home">
@@ -21,26 +21,29 @@ export default function Home({ v }) {
           <div>
             <a className="micro release" href={pathFor("versions", v)}>
               <span>v{v}</span>{" "}
-              {v === "2.0.2"
-                ? t("Preview", "परीक्षण संस्करण")
-                : v !== latest
-                  ? t("Previous release", "अघिल्लो संस्करण")
-                  : t("Latest release", "पछिल्लो संस्करण")}
+              {v !== latest
+                ? t("Previous release", "अघिल्लो संस्करण")
+                : t("Latest release", "पछिल्लो संस्करण")}
               <Icon name="up" size={14} />
             </a>
             <h1>
               {t("Nepali", "नेपाली")} <em>{t("Calendar", "पात्रो")}</em>
             </h1>
             <p>
-              {old
+              {v === "2.0.2"
                 ? t(
-                    "Offline Bikram Sambat conversion and date pickers for React Native, Expo and JavaScript.",
-                    "React Native, Expo र JavaScript मा अफलाइन मिति छान्नुहोस् र विक्रम संवत्‌मा रूपान्तरण गर्नुहोस्।",
+                    "Pick dates in AD or BS. Switch calendars without losing your selection, even offline.",
+                    "ई.सं. वा वि.सं. मा मिति छान्नुहोस्। अफलाइन हुँदा पनि छानेको मिति नहराई पात्रो बदल्नुहोस्।",
                   )
-                : t(
-                    "Add a Bikram Sambat date picker to your app. Convert dates between BS and AD, even offline.",
-                    "आफ्नो एपमा नेपाली मिति छान्ने सुविधा थप्नुहोस्। इन्टरनेटबिना पनि वि.सं. र ई.सं. बीच मिति बदल्नुहोस्।",
-                  )}
+                : old
+                  ? t(
+                      "Offline Bikram Sambat conversion and date pickers for React Native, Expo and JavaScript.",
+                      "React Native, Expo र JavaScript मा अफलाइन मिति छान्नुहोस् र विक्रम संवत्‌मा रूपान्तरण गर्नुहोस्।",
+                    )
+                  : t(
+                      "Add a Bikram Sambat date picker to your app. Convert dates between BS and AD, even offline.",
+                      "आफ्नो एपमा नेपाली मिति छान्ने सुविधा थप्नुहोस्। इन्टरनेटबिना पनि वि.सं. र ई.सं. बीच मिति बदल्नुहोस्।",
+                    )}
             </p>
             <div className="command flex items-center gap-3 rounded-[10px] border border-solid border-rule bg-panel">
               <span>$</span>

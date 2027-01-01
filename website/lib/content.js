@@ -51,33 +51,15 @@ function parse(raw) {
 }
 import translations from "./guides.ne.json";
 export function content(slug, v, lang) {
-  const blocks = v === "2.0.2" ? previewContent(slug) : englishContent(slug, v);
+  const blocks = englishContent(slug, v);
   if (lang !== "ne") return blocks;
   return blocks.map((block) => {
     if (block.kind === "code") return block;
-    const key = block.text.replace(/2\.0\.[01]/g, "VERSION");
+    const key = block.text.replace(/2\.0\.[012]/g, "VERSION");
     const text = translations[key];
     if (!text) throw Error("Missing Nepali translation for " + key);
     return { ...block, text: text.replaceAll("VERSION", v) };
   });
-}
-function previewContent(slug) {
-  const file = "features/preview/" + slug + ".md";
-  if (fs.existsSync(file)) return parse(read(file));
-  return englishContent(slug, "2.0.1").map((b) =>
-    b.kind === "code" && b.text.includes("npm i np-calendar@2.0.1")
-      ? parse(
-          "```" +
-            b.lang +
-            "\n" +
-            b.text.replace(
-              "npm i np-calendar@2.0.1",
-              "npm i github:jibanbudhathoki/nepali-calendar#v2.0.2-development",
-            ) +
-            "\n```",
-        )[0]
-      : b,
-  );
 }
 function englishContent(slug, v) {
   if (["home", "guides", "playground", "versions"].includes(slug)) return [];
@@ -93,11 +75,12 @@ function englishContent(slug, v) {
       flutter: "## Requirements",
     };
     return parse(
-      headings[slug] +
+      (v === "2.0.2" ? read("features/preview/" + slug + ".md") + "\n" : "") +
+        headings[slug] +
         "\n\n" +
         source
-          .replaceAll("2.0.1", v)
-          .replaceAll("2100-12-31", v === latest ? "2100-12-31" : "2090-12-30")
+          .replaceAll("2.0.2", v)
+          .replaceAll("2100-12-31", v !== "2.0.0" ? "2100-12-31" : "2090-12-30")
           .replace(
             "In an Activity,",
             "## Display the calendar\n\nIn an Activity,",
@@ -112,11 +95,30 @@ function englishContent(slug, v) {
   }
   const historic = "features/" + slug + (v === "1.0.0" ? "/v1.md" : "/v2.md");
   const source = read(
-    v !== latest && fs.existsSync(historic)
+    ["1.0.0", "2.0.0"].includes(v) && fs.existsSync(historic)
       ? historic
       : "features/" + slug + "/content.md",
   );
-  return parse(source.replaceAll("VERSION", v));
+  let raw = source.replaceAll("VERSION", v);
+  if (v === "2.0.1" && slug === "installation")
+    raw = raw.replace("npm i np-calendar\n", "npm i np-calendar@2.0.1\n");
+  if (v === "2.0.2") {
+    if (slug === "installation")
+      raw =
+        read("features/preview/installation.md") +
+        "\n" +
+        raw.slice(
+          raw.indexOf("## Check the installation"),
+          raw.indexOf("## Upgrade"),
+        );
+    if (slug === "pickers")
+      raw = read("features/preview/pickers.md") + "\n" + raw;
+    raw = raw.replaceAll(
+      "npm i np-calendar@2.0.2",
+      "npm i github:jibanbudhathoki/nepali-calendar#v2.0.2",
+    );
+  }
+  return parse(raw);
 }
 export function routes() {
   return Object.keys(names).flatMap((slug) => [

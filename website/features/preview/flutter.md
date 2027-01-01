@@ -8,7 +8,7 @@ dependencies:
     git:
       url: https://github.com/jibanbudhathoki/nepali-calendar.git
       path: flutter
-      ref: v2.0.2-development
+      ref: v2.0.2
 ```
 
 ```dart

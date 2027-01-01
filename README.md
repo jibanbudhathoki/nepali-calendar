@@ -4,16 +4,14 @@ Offline Bikram Sambat calendars for Flutter, React, Next.js, React Native, Expo,
 
 [Guides](https://jibanbudhathoki.github.io/nepali-calendar/guides/) · [Playground](https://jibanbudhathoki.github.io/nepali-calendar/playground/) · [React and Next.js examples](example/web) · [Mobile example](example/App.tsx) · [Changelog](CHANGELOG.md)
 
-**2.0.1** extends offline conversion through 2100 BS. The [event register](docs/calendar-data.md) has partial coverage. Check stored dates when upgrading.
+**2.0.2** adds Gregorian and switchable BS/AD pickers with offline conversion through 2100 BS. The [event register](docs/calendar-data.md) has partial coverage. Check stored dates when upgrading.
 
-## 2.0.2 development preview
-
-## Install the preview
+## Install v2.0.2 from GitHub
 
 Run this command in a React Native, Expo, React or Next.js project with Git installed. Commit the resulting lockfile to pin your build.
 
 ```bash
-npm i github:jibanbudhathoki/nepali-calendar#v2.0.2-development
+npm i github:jibanbudhathoki/nepali-calendar#v2.0.2
 npm ls np-calendar
 ```
 
@@ -63,9 +61,9 @@ A fresh install uses the [latest npm release](https://www.npmjs.com/package/np-c
 
 When migrating from the scoped package or GitHub alias, update imports to `np-calendar` and its subpaths. Remove the old dependency after migrating. The GitHub release includes the platform packages and installation guides below.
 
-## Platform packages · v2.0.1
+## Platform packages · v2.0.2
 
-[Flutter guide](flutter/README.md) · [Kotlin AAR](android/README.md) · [Swift Package](ios/README.md) · [C# and Blazor](dotnet/README.md) · [Release downloads](https://github.com/jibanbudhathoki/nepali-calendar/releases/tag/v2.0.1)
+[Flutter guide](flutter/README.md) · [Kotlin AAR](android/README.md) · [Swift Package](ios/README.md) · [C# and Blazor](dotnet/README.md) · [Release downloads](https://github.com/jibanbudhathoki/nepali-calendar/releases/tag/v2.0.2)
 
 In a Flutter app, add this dependency to pubspec.yaml and run `flutter pub get`.
 
@@ -74,7 +72,7 @@ dependencies:
   nepali_calendar:
     git:
       url: https://github.com/jibanbudhathoki/nepali-calendar.git
-      ref: v2.0.1
+      ref: v2.0.2
       path: flutter
 ```
 
@@ -265,7 +263,7 @@ Months and days are one-based. Weekdays run from Sunday (0) to Saturday (6). Pla
 
 ## Coverage and sources
 
-2.0.1 covers 2000-01-01 through 2100-12-31 BS (1943-04-14 through 2044-04-12 AD). We computed the 1,212 month lengths from Gregorian first-day observations on Hamro Patro. The new engine converts all 36,890 dates offline. See [data sources, checks and limitations](docs/calendar-data.md).
+2.0.2 covers 2000-01-01 through 2100-12-31 BS (1943-04-14 through 2044-04-12 AD). We computed the 1,212 month lengths from Gregorian first-day observations on Hamro Patro. The new engine converts all 36,890 dates offline. See [data sources, checks and limitations](docs/calendar-data.md).
 
 **Projection warning.** The 2096–2097 New Year boundary differs between reference calendars. This build matches Hamro Patro, including its 364-day projection for 2096. Round trips cannot establish historical accuracy. Future month lengths may change. Check applicable dates against [published Panchanga](https://www.npns.gov.np/) before relying on them for deadlines.
 
@@ -293,4 +291,4 @@ MIT © 2026 Jiban Budhathoki. See LICENSE and NOTICE.
 - **.NET** · C# and Blazor on .NET 8
 - **Date engine** · JavaScript and TypeScript, including Node.js 18+
 
-[Platform guides](https://jibanbudhathoki.github.io/nepali-calendar/v2.0.1/guides/) · [Previous version](https://jibanbudhathoki.github.io/nepali-calendar/v2.0.0/guides/) · [Contributing](CONTRIBUTING.md)
+[Platform guides](https://jibanbudhathoki.github.io/nepali-calendar/v2.0.2/guides/) · [Previous version](https://jibanbudhathoki.github.io/nepali-calendar/v2.0.1/guides/) · [Contributing](CONTRIBUTING.md)

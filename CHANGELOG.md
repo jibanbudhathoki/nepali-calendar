@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.2 (development)
+## 2.0.2
 
 - Added Gregorian grids and switchable AD and BS views. Added EnglishDatePicker and NeplaiDatePicker while preserving NepaliDatePicker.
 - Added single, range and multiple selection in inline, sheet and modal layouts for React Native and web.

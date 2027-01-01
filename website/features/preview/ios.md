@@ -4,7 +4,7 @@ The selection uses BsDate in both views. Read its Gregorian date through the AD 
 
 ```swift
 // Swift Package Manager
-.package(url: "https://github.com/jibanbudhathoki/nepali-calendar.git", branch: "v2.0.2-development")
+.package(url: "https://github.com/jibanbudhathoki/nepali-calendar.git", exact: "2.0.2")
 ```
 
 ```swift

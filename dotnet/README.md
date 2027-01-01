@@ -3,7 +3,7 @@
 Use a .NET 8 ASP.NET Core or Blazor Web App with the ASP.NET Core shared framework. Download the release .nupkg into a packages directory. Run from your app directory.
 
 ```sh
-dotnet add package JibanBudhathoki.NepaliCalendar --version 2.0.1 --source ./packages
+dotnet add package JibanBudhathoki.NepaliCalendar --version 2.0.2 --source ./packages
 ```
 
 Use an interactive server render mode and include the generated app.styles.css stylesheet for isolated styles. In a Razor page use the following.

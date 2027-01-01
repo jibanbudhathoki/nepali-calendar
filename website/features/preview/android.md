@@ -3,7 +3,7 @@
 The selection uses BsDate in both views. Read its Gregorian date through the AD property shown below. Use the platform dialog or sheet for a modal layout.
 
 ```bash
-git clone -b v2.0.2-development https://github.com/jibanbudhathoki/nepali-calendar.git
+git clone -b v2.0.2 https://github.com/jibanbudhathoki/nepali-calendar.git
 cd nepali-calendar/android
 gradle :calendar:assembleRelease
 # Copy calendar/build/outputs/aar/calendar-release.aar to app/libs
