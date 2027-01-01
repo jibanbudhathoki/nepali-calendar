@@ -6,14 +6,19 @@ Offline Bikram Sambat calendars for Flutter, React, Next.js, React Native, Expo,
 
 **2.0.2** adds Gregorian and switchable BS/AD pickers with offline conversion through 2100 BS. The [event register](docs/calendar-data.md) has partial coverage. Check stored dates when upgrading.
 
-## Install v2.0.2 from GitHub
+## Install from npm
 
-Run this command in a React Native, Expo, React or Next.js project with Git installed. Commit the resulting lockfile to pin your build.
+For React Native, Expo, React or Next.js, run this in your project directory.
 
 ```bash
-npm i github:jibanbudhathoki/nepali-calendar#v2.0.2
-npm ls np-calendar
+npm i np-calendar
 ```
+
+A fresh install gets the [latest npm release](https://www.npmjs.com/package/np-calendar), currently [v2.0.2](https://github.com/jibanbudhathoki/nepali-calendar/releases/tag/v2.0.2). Check your installed version with `npm ls np-calendar`.
+
+- Upgrade an existing project with `npm i np-calendar@latest`.
+- Pin this release with `npm i --save-exact np-calendar@2.0.2` and commit your lockfile.
+- To install from GitHub with Git installed, run `npm i github:jibanbudhathoki/nepali-calendar#v2.0.2`.
 
 ## Choose AD or BS
 
@@ -163,16 +168,12 @@ Use `presentation` with `inline`, `sheet` or `modal`. Set `theme`, `colors` and 
 
 See [the platform examples](website/features/preview) for Flutter, SwiftUI, Kotlin and Blazor. Native selections use a BsDate with its AD equivalent.
 
-## Install from npm
-
-```sh
-npm i np-calendar
-```
-
-A fresh install uses the [latest npm release](https://www.npmjs.com/package/np-calendar). To upgrade an existing project explicitly, run `npm i np-calendar@latest`. Commit your lockfile to keep installs reproducible.
+## Version history and migration
 
 - `npm i np-calendar@1.0.0` installs the original React Native and Expo components and date engine.
 - `npm i np-calendar@2.0.0` adds React and Next.js support and includes the platform sources.
+- `npm i np-calendar@2.0.1` extends offline conversion through 2100 BS and adds dated observances.
+- `npm i np-calendar@2.0.2` adds Gregorian date pickers and switching between AD and BS without losing your selection.
 
 When migrating from the scoped package or GitHub alias, update imports to `np-calendar` and its subpaths. Remove the old dependency after migrating. The GitHub release includes the platform packages and installation guides below.
 
