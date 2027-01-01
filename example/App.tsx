@@ -10,6 +10,9 @@ import {
   NepaliMultiDatePicker,
   NepaliDateRangePicker,
   NepaliDatePicker,
+  EnglishDatePicker,
+  NeplaiDatePicker,
+  DatePicker,
   formatBS,
   today,
   iso,
@@ -130,6 +133,9 @@ export default function App() {
                   "लेख्नुहोस्",
                   "खोल्नुहोस्",
                   "वर्ष · महिना · गते",
+                  "ई.सं.",
+                  "वि.सं.",
+                  "दुवै",
                 ]
               : [
                   "Calendar",
@@ -140,10 +146,35 @@ export default function App() {
                   "Input",
                   "Sheet",
                   "Year · month · day",
+                  "AD",
+                  "BS",
+                  "Both",
                 ]
             ).map((label, i) => chip(label, () => setMode(i), mode === i))}
           </View>
-          {mode === 0 ? (
+          {mode === 8 ? (
+            <EnglishDatePicker
+              language={language}
+              theme={theme}
+              value={bsToAd(date)}
+              presentation="modal"
+              onChange={({ bs }) => setDate(bs)}
+            />
+          ) : mode === 9 ? (
+            <NeplaiDatePicker
+              {...props}
+              value={date}
+              onChange={({ bs }) => setDate(bs)}
+            />
+          ) : mode === 10 ? (
+            <DatePicker
+              {...props}
+              calendarType="both"
+              presentation="sheet"
+              value={date}
+              onChange={({ bs }) => setDate(bs)}
+            />
+          ) : mode === 0 ? (
             <NepaliCalendar
               {...props}
               value={date}

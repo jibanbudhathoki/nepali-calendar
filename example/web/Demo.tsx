@@ -141,8 +141,15 @@ export default function Demo({ framework }: { framework: string }) {
                 )}
                 {mode === 8 && (
                   <EnglishDatePicker
-                    language={lang}
-                    theme={theme}
+                    {...props}
+                    events={props.events.map((e) => ({
+                      ...e,
+                      date: bsToAd(e.date),
+                    }))}
+                    disabledDates={props.disabledDates.map(bsToAd)}
+                    renderDay={
+                      custom ? ({ date }) => <b>{date.ad.day} ✦</b> : undefined
+                    }
                     presentation="modal"
                     initialMonth={bsToAd(first)}
                     onChange={pick}
