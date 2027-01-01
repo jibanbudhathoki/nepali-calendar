@@ -9,6 +9,7 @@ class ConversionTest {
             val ad = LocalDate.of(1943,4,14).plusDays(n.toLong())
             val bs = BsDate.fromAd(ad)
             assertEquals(ad,bs.ad)
+            if (ad.dayOfMonth==1 || n==0) assertEquals(ad,bs.gregorianGrid().filterNotNull().first().ad)
             assertEquals(n,bs.ordinal)
             if (bs.day == 1) assertEquals(BsDate.daysInMonth(bs.year,bs.month),bs.grid().filterNotNull().size)
         }

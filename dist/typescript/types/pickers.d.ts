@@ -1,6 +1,7 @@
 import type { palettes } from "../themes/index.js";
 import type { CivilDate, Language } from "./index.js";
 export type JumpProps = {
+    names?: readonly string[];
     year: number;
     month: number;
     min: CivilDate;

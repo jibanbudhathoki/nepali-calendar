@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  addMonths,
+  adToBs,
+  bsToAd,
+  gregorianGrid,
+  monthNames,
+  englishMonths,
   weekGrid,
   fromOrdinal,
   describeDate,
@@ -13,6 +17,7 @@ import {
 import type { CivilDate } from "../core";
 
 export type NavigationOptions = {
+  displayCalendar?: "bs" | "ad";
   initialMonth?: CivilDate;
   minDate?: CivilDate;
   maxDate?: CivilDate;
@@ -43,42 +48,59 @@ export function useNepaliCalendar(
   const clamp = (date: CivilDate) =>
     ordinal(date) < low ? min : ordinal(date) > high ? max : date;
   const anchor = clamp(cursor);
-  const { year, month } = anchor;
+  const ad = options.displayCalendar === "ad";
+  const display = ad ? bsToAd : (d: CivilDate) => d;
+  const { year, month } = display(anchor);
+  const lower = display(min),
+    upper = display(max);
+  const monthId = (d: CivilDate) => d.year * 12 + d.month;
+  function jump(d: CivilDate) {
+    if (monthId(d) <= monthId(lower)) return goTo(min);
+    if (monthId(d) > monthId(upper)) return goTo(max);
+    goTo(ad ? adToBs(d) : d);
+  }
+  function shift(delta: number) {
+    const index = year * 12 + month - 1 + delta;
+    jump({ year: Math.floor(index / 12), month: (index % 12) + 1, day: 1 });
+  }
   const sun = ordinal(anchor) - describeDate(anchor).weekday;
-  const grid = useMemo(() => monthGrid(year, month), [year, month]);
+  const grid = useMemo(
+    () => (ad ? gregorianGrid : monthGrid)(year, month),
+    [ad, year, month],
+  );
   const days = weekly ? weekGrid(anchor) : grid;
   const canPrevious = weekly
     ? sun > low
-    : year !== min.year || month !== min.month;
+    : year !== lower.year || month !== lower.month;
   const canNext = weekly
     ? sun + 7 <= high
-    : year !== max.year || month !== max.month;
+    : year !== upper.year || month !== upper.month;
   function goTo(date: CivilDate) {
-    const next = { ...clamp(date), day: 1 };
-    setCursor(weekly ? clamp(date) : next);
+    const target = clamp(date);
+    const next = { ...display(target), day: 1 };
+    setCursor(target);
     if (next.year !== year || next.month !== month) onMonthChange?.(next);
   }
   return {
     year,
     month,
     days,
+    jump,
+    lower,
+    upper,
+    names: ad ? englishMonths : monthNames,
+    ad,
+    anchor,
     now,
     canPrevious,
     canNext,
     goTo,
     previousMonth: () => {
       if (canPrevious)
-        goTo(
-          weekly
-            ? fromOrdinal(Math.max(low, sun - 7))
-            : addMonths({ year, month, day: 1 }, -1),
-        );
+        weekly ? goTo(fromOrdinal(Math.max(low, sun - 7))) : shift(-1);
     },
     nextMonth: () => {
-      if (canNext)
-        goTo(
-          weekly ? fromOrdinal(sun + 7) : addMonths({ year, month, day: 1 }, 1),
-        );
+      if (canNext) weekly ? goTo(fromOrdinal(sun + 7)) : shift(1);
     },
     goToToday: () => goTo(now),
     inBounds: (date: CivilDate) =>

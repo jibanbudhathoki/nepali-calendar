@@ -8,6 +8,7 @@ import '../../core/calendar.dart';
 import '../calendar/calendar.dart';
 
 Future<BsDate?> showNepaliCalendarSheet({
+  bool gregorian=false, bool switchable=false,
   required BuildContext context,
   required NepaliCalendarController controller,
   NepaliCalendarTheme theme = const NepaliCalendarTheme(),
@@ -19,7 +20,7 @@ Future<BsDate?> showNepaliCalendarSheet({
   builder: (ctx) => SafeArea(
     child: SingleChildScrollView(
       child: NepaliCalendar(
-        controller: controller,
+        gregorian: gregorian, switchable: switchable, controller: controller,
         theme: theme,
         onDateSelect: (d) => Navigator.pop(ctx, d),
       ),
@@ -30,13 +31,13 @@ Future<BsDate?> showNepaliCalendarSheet({
 class NepaliDatePicker extends StatelessWidget {
   final NepaliCalendarController controller;
   final NepaliCalendarTheme theme;
-  final bool bottomSheet;
+  final bool bottomSheet, gregorian, switchable;
   final Widget Function(BuildContext, BsDate?, VoidCallback)? triggerBuilder;
   const NepaliDatePicker({
     super.key,
     required this.controller,
     this.theme = const NepaliCalendarTheme(),
-    this.bottomSheet = false,
+    this.bottomSheet = false, this.gregorian=false,this.switchable=false,
     this.triggerBuilder,
   });
   @override
@@ -47,7 +48,7 @@ class NepaliDatePicker extends StatelessWidget {
         if (bottomSheet) {
           showNepaliCalendarSheet(
             context: context,
-            controller: controller,
+            gregorian: gregorian, switchable: switchable, controller: controller,
             theme: theme,
           );
         } else {
@@ -58,7 +59,7 @@ class NepaliDatePicker extends StatelessWidget {
                 child: SizedBox(
                   width: 420,
                   child: NepaliCalendar(
-                    controller: controller,
+                    gregorian: gregorian, switchable: switchable, controller: controller,
                     theme: theme,
                     onDateSelect: (d) => Navigator.pop(ctx, d),
                   ),
@@ -77,9 +78,14 @@ class NepaliDatePicker extends StatelessWidget {
             label: Text(
               value == null
                   ? (theme.nepali ? 'मिति छान्नुहोस्' : 'Choose date')
-                  : formatBS(value, nepali: theme.nepali),
+                  : gregorian ? value.ad.toIso8601String().split("T").first : formatBS(value, nepali: theme.nepali),
             ),
           );
     },
   );
+}
+
+typedef NeplaiDatePicker = NepaliDatePicker;
+class EnglishDatePicker extends NepaliDatePicker {
+  const EnglishDatePicker({super.key,required super.controller,super.theme,super.bottomSheet,super.triggerBuilder,super.switchable}): super(gregorian:true);
 }

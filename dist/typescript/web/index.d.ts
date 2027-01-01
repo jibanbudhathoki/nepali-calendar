@@ -16,4 +16,7 @@ export declare function SwipeProvider({ children, enabled, }: {
 }): import("react").JSX.Element;
 export { NepaliDateSelect } from "./components/DatePicker/DateSelect.js";
 export { useNepaliDatePicker, type DateSelectProps, type DatePart, type DateOption, } from "../hooks/useNepaliDatePicker.js";
+export * from "./components/DatePicker/Universal.js";
+export * from "../hooks/useDatePicker.js";
+export { gregorianGrid, englishMonths } from "../core/index.js";
 //# sourceMappingURL=index.d.ts.map

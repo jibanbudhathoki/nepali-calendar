@@ -18,6 +18,8 @@ await using var renderer = new HtmlRenderer(services,services.GetRequiredService
 await renderer.Dispatcher.InvokeAsync(async () => {
     var parameters = ParameterView.FromDictionary(new Dictionary<string,object>{{"Initial",first},{"ShowHolidays",true}});
     var html = (await renderer.RenderComponentAsync<CalendarPicker>(parameters)).ToHtmlString();
+    var english = (await renderer.RenderComponentAsync<EnglishDatePicker>(parameters)).ToHtmlString();
+    if(!english.Contains("April")) throw new Exception("AD render");
     if(!html.Contains("Baisakh") || !html.Contains("Nepali New Year")) throw new Exception("render");
 });
 Console.WriteLine("36890 conversions and Blazor rendering passed.");

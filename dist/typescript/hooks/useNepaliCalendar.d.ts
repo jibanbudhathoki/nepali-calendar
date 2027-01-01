@@ -1,5 +1,6 @@
 import type { CivilDate } from "../core/index.js";
 export type NavigationOptions = {
+    displayCalendar?: "bs" | "ad";
     initialMonth?: CivilDate;
     minDate?: CivilDate;
     maxDate?: CivilDate;
@@ -9,6 +10,27 @@ export declare function useNepaliCalendar(options?: NavigationOptions, weekly?: 
     year: number;
     month: number;
     days: (import("../index.js").CalendarDate | null)[];
+    jump: (d: CivilDate) => void;
+    lower: Readonly<{
+        year: number;
+        month: number;
+        day: number;
+    }>;
+    upper: Readonly<{
+        year: number;
+        month: number;
+        day: number;
+    }>;
+    names: {
+        en: string[];
+        ne: string[];
+    };
+    ad: boolean;
+    anchor: Readonly<{
+        year: number;
+        month: number;
+        day: number;
+    }>;
     now: Readonly<{
         year: number;
         month: number;

@@ -61,10 +61,11 @@ function CalendarView(props: CalendarProps & { hydrated: boolean }) {
   const title = useRef<HTMLButtonElement>(null);
   const pending = useRef<number | null>(null);
   const options = {
+    names: nav.names[lang],
     year,
     month,
-    min: props.minDate ?? minDate,
-    max: props.maxDate ?? maxDate,
+    min: nav.lower,
+    max: nav.upper,
     lang,
   };
   const states = nav.days.map((d) => (d ? stateFor(d) : null));
@@ -160,7 +161,15 @@ function CalendarView(props: CalendarProps & { hydrated: boolean }) {
       className="nc nc-calendar"
       lang={lang}
       {...themeProps(props)}
-      aria-label={ne ? "नेपाली पात्रो" : "Nepali calendar"}
+      aria-label={
+        nav.ad
+          ? ne
+            ? "इस्वी पात्रो"
+            : "Gregorian calendar"
+          : ne
+            ? "नेपाली पात्रो"
+            : "Nepali calendar"
+      }
       onKeyDown={(e) => {
         if (jump && e.key === "Escape") {
           e.stopPropagation();
@@ -179,7 +188,7 @@ function CalendarView(props: CalendarProps & { hydrated: boolean }) {
           onClick={() => setJump(!jump)}
         >
           <span aria-live="polite">
-            {monthNames[lang][month - 1]} {digits(year, lang)}
+            {nav.names[lang][month - 1]} {digits(year, lang)}
           </span>{" "}
           <span aria-hidden>⌄</span>
         </button>
@@ -187,11 +196,11 @@ function CalendarView(props: CalendarProps & { hydrated: boolean }) {
       </div>
       {jump ? (
         <div className="nc-jump">
-          <YearPicker {...options} onSelect={nav.goTo} />
+          <YearPicker {...options} onSelect={nav.jump} />
           <MonthPicker
             {...options}
             onSelect={(d) => {
-              nav.goTo(d);
+              nav.jump(d);
               setJump(false);
               title.current?.focus();
             }}
@@ -213,6 +222,7 @@ function CalendarView(props: CalendarProps & { hydrated: boolean }) {
               {states.map((s, i) =>
                 s ? (
                   <Day
+                    gregorian={nav.ad}
                     key={iso(s.date.bs)}
                     state={hydrated ? s : { ...s, isToday: false }}
                     lang={lang}

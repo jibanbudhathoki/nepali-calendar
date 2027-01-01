@@ -12,4 +12,6 @@ export * from "./hooks/useNepaliCalendar.js";
 export { palettes } from "./themes/index.js";
 export { NepaliDateSelect } from "./components/DatePicker/DateSelect.js";
 export { useNepaliDatePicker } from "./hooks/useNepaliDatePicker.js";
+export * from "./components/DatePicker/Universal.js";
+export * from "./hooks/useDatePicker.js";
 //# sourceMappingURL=index.js.map

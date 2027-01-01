@@ -9,6 +9,7 @@ final class CalendarTests: XCTestCase {
             let d = BsDate(ad:ad)!
             XCTAssertEqual(d.ordinal,n)
             XCTAssertEqual(d.ad,ad)
+            if d.adDay == 1 || n == 0 { XCTAssertEqual(d.gregorianGrid().compactMap{$0}.first,d) }
             if d.day == 1 { XCTAssertEqual(d.grid().compactMap{$0}.count, BsDate.daysInMonth(d.year,d.month)) }
         }
         XCTAssertEqual(BsDate.parse("२०८३-०१-०१")?.holidays().first,"Nepali New Year")

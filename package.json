@@ -1,6 +1,6 @@
 {
   "name": "np-calendar",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "license": "MIT",
   "description": "Bikram Sambat calendars, date pickers and offline date conversion for React, Next.js, React Native and Expo",
   "main": "./dist/module/index.js",

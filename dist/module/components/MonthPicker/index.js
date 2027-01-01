@@ -4,6 +4,7 @@ import { Pressable, Text, View } from "react-native";
 import { monthNames } from "../../core/index.js";
 import { jsx as _jsx } from "react/jsx-runtime";
 export function MonthPicker({
+  names,
   year,
   month,
   min,
@@ -17,7 +18,7 @@ export function MonthPicker({
       flexDirection: "row",
       flexWrap: "wrap"
     },
-    children: monthNames[lang].map((label, i) => {
+    children: (names ?? monthNames[lang]).map((label, i) => {
       const disabled = year === min.year && i + 1 < min.month || year === max.year && i + 1 > max.month;
       return /*#__PURE__*/_jsx(Pressable, {
         accessibilityRole: "button",

@@ -3,6 +3,7 @@
 import { monthNames } from "../../../core/index.js";
 import { jsx as _jsx } from "react/jsx-runtime";
 export function MonthPicker({
+  names,
   year,
   month,
   min,
@@ -12,7 +13,7 @@ export function MonthPicker({
 }) {
   return /*#__PURE__*/_jsx("div", {
     className: "nc-months",
-    children: monthNames[lang].map((name, i) => /*#__PURE__*/_jsx("button", {
+    children: (names ?? monthNames[lang]).map((name, i) => /*#__PURE__*/_jsx("button", {
       type: "button",
       "aria-pressed": i + 1 === month,
       disabled: year === min.year && i + 1 < min.month || year === max.year && i + 1 > max.month,

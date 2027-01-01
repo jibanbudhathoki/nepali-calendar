@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef, useSyncExternalStore } from "react";
 import { useCalendarModel } from "../../../hooks/useCalendarModel.js";
-import { describeDate, digits, monthNames, weekdays, minDate, maxDate, ordinal, fromOrdinal, formatBS, iso, totalDays } from "../../../core/index.js";
+import { describeDate, digits, weekdays, ordinal, fromOrdinal, formatBS, iso, totalDays } from "../../../core/index.js";
 import { themeProps } from "../../themes/index.js";
 import { useSwipe } from "../../hooks/useSwipe.js";
 import { Day } from "./Day.js";
@@ -50,10 +50,11 @@ function CalendarView(props) {
   const title = useRef(null);
   const pending = useRef(null);
   const options = {
+    names: nav.names[lang],
     year,
     month,
-    min: props.minDate ?? minDate,
-    max: props.maxDate ?? maxDate,
+    min: nav.lower,
+    max: nav.upper,
     lang
   };
   const states = nav.days.map(d => d ? stateFor(d) : null);
@@ -118,7 +119,7 @@ function CalendarView(props) {
     className: "nc nc-calendar",
     lang: lang,
     ...themeProps(props),
-    "aria-label": ne ? "नेपाली पात्रो" : "Nepali calendar",
+    "aria-label": nav.ad ? ne ? "इस्वी पात्रो" : "Gregorian calendar" : ne ? "नेपाली पात्रो" : "Nepali calendar",
     onKeyDown: e => {
       if (jump && e.key === "Escape") {
         e.stopPropagation();
@@ -136,7 +137,7 @@ function CalendarView(props) {
         onClick: () => setJump(!jump),
         children: [/*#__PURE__*/_jsxs("span", {
           "aria-live": "polite",
-          children: [monthNames[lang][month - 1], " ", digits(year, lang)]
+          children: [nav.names[lang][month - 1], " ", digits(year, lang)]
         }), " ", /*#__PURE__*/_jsx("span", {
           "aria-hidden": true,
           children: "\u2304"
@@ -146,11 +147,11 @@ function CalendarView(props) {
       className: "nc-jump",
       children: [/*#__PURE__*/_jsx(YearPicker, {
         ...options,
-        onSelect: nav.goTo
+        onSelect: nav.jump
       }), /*#__PURE__*/_jsx(MonthPicker, {
         ...options,
         onSelect: d => {
-          nav.goTo(d);
+          nav.jump(d);
           setJump(false);
           title.current?.focus();
         }
@@ -169,6 +170,7 @@ function CalendarView(props) {
             "data-sat": highlightSaturday && i === 6 || undefined,
             children: day
           }, day)), states.map((s, i) => s ? /*#__PURE__*/_jsx(Day, {
+            gregorian: nav.ad,
             state: hydrated ? s : {
               ...s,
               isToday: false

@@ -105,8 +105,10 @@ export function NepaliCalendar(props: CalendarProps) {
                 accessibilityRole="button"
                 accessibilityState={{ selected: isSelected, disabled }}
                 accessibilityLabel={
-                  formatBS(bs, lang) +
-                  (showEnglishDate ? ", " + iso(ad) : "") +
+                  (nav.ad ? iso(ad) : formatBS(bs, lang)) +
+                  (showEnglishDate
+                    ? ", " + (nav.ad ? formatBS(bs, lang) : iso(ad))
+                    : "") +
                   events.map((e) => ", " + e.title).join("")
                 }
                 disabled={disabled}
@@ -136,7 +138,7 @@ export function NepaliCalendar(props: CalendarProps) {
                 ) : (
                   <>
                     <Text style={{ color, fontWeight: "600", fontSize: 16 }}>
-                      {digits(bs.day, lang)}
+                      {digits(nav.ad ? ad.day : bs.day, lang)}
                     </Text>
                     {showEnglishDate && (
                       <Text
@@ -145,7 +147,7 @@ export function NepaliCalendar(props: CalendarProps) {
                           color: isSelected ? c.onAccent : c.soft,
                         }}
                       >
-                        {ad.day}
+                        {nav.ad ? digits(bs.day, lang) : ad.day}
                       </Text>
                     )}
                     {events.length > 0 && (
@@ -190,21 +192,22 @@ export function NepaliCalendar(props: CalendarProps) {
             accessibilityLiveRegion="polite"
             style={[s.title, { color: c.ink }]}
           >
-            {monthNames[lang][month - 1]} {digits(year, lang)}
+            {nav.names[lang][month - 1]} {digits(year, lang)}
           </Text>
         </Pressable>
         {arrow(false)}
       </View>
       {jump ? (
         <MonthJump
+          names={nav.names[lang]}
           year={year}
           month={month}
           lang={lang}
-          min={props.minDate ?? minDate}
-          max={props.maxDate ?? maxDate}
+          min={nav.lower}
+          max={nav.upper}
           c={c}
           onSelect={(d) => {
-            nav.goTo(d);
+            nav.jump(d);
             if (d.year === year) setJump(false);
           }}
         />

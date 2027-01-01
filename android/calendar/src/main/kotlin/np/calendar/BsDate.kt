@@ -35,6 +35,14 @@ data class BsDate(val year: Int, val month: Int, val day: Int) : Comparable<BsDa
     fun observances(ne: Boolean = false, holidaysOnly: Boolean = false) =
         listings[ordinal].orEmpty().filter { !holidaysOnly || it[3] == "1" }.map { it[if (ne) 2 else 1] }
     fun holidays(ne: Boolean = false) = holidays.filter { it[0] == ordinal.toString() }.map { it[if (ne) 2 else 1] }
+    fun gregorianGrid(): List<BsDate?> {
+        val start = ad.withDayOfMonth(1)
+        val pad = start.dayOfWeek.value % 7
+        return List((pad + start.lengthOfMonth() + 6) / 7 * 7) { i ->
+            val date = start.plusDays((i-pad).toLong())
+            if (date.month == start.month && date in min.ad..max.ad) fromAd(date) else null
+        }
+    }
     fun grid(weekly: Boolean = false): List<BsDate?> {
         val first = if (weekly) this else copy(day = 1)
         val start = first.ordinal - first.weekday

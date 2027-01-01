@@ -11,4 +11,6 @@ export { palettes } from "./themes/index.js";
 export type { CalendarEvent } from "./components/Calendar/Events.js";
 export { NepaliDateSelect } from "./components/DatePicker/DateSelect.js";
 export { useNepaliDatePicker, type DateSelectProps, type DatePart, type DateOption, } from "./hooks/useNepaliDatePicker.js";
+export * from "./components/DatePicker/Universal.js";
+export * from "./hooks/useDatePicker.js";
 //# sourceMappingURL=index.d.ts.map

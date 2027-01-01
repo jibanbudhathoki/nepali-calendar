@@ -98,3 +98,31 @@ public struct BsDate: Hashable, Comparable, CustomStringConvertible {
         }
     }
 }
+
+extension BsDate {
+    public var adYear: Int { gregorian.component(.year, from: ad) }
+    public var adMonth: Int { gregorian.component(.month, from: ad) }
+    public var adDay: Int { gregorian.component(.day, from: ad) }
+    public var adLabel: String { String(format:"%04d-%02d-%02d",adYear,adMonth,adDay) }
+    public func gregorianGrid() -> [BsDate?] {
+        let start = gregorian.date(byAdding:.day,value:1-adDay,to:ad)!
+        let pad = gregorian.component(.weekday,from:start)-1
+        let length = gregorian.range(of:.day,in:.month,for:start)!.count
+        return (0..<((pad+length+6)/7*7)).map { i -> BsDate? in
+            guard i >= pad && i < pad+length else { return nil }
+            return BsDate(ad:start.addingTimeInterval(Double(i-pad)*86400))
+        }
+    }
+    func movingAD(_ delta: Int) -> BsDate {
+        let target = gregorian.date(byAdding:.month,value:delta,to:ad)!
+        return BsDate(ad:target) ?? (delta < 0 ? .minimum : .maximum)
+    }
+    static func parseAD(_ input: String) -> BsDate? {
+        let parts = input.split(separator:"-",omittingEmptySubsequences:false)
+        guard parts.count == 3, let y=Int(parts[0]), let m=Int(parts[1]), let d=Int(parts[2]),
+              (1943...2044).contains(y), (1...12).contains(m), (1...31).contains(d),
+              let date=gregorian.date(from:DateComponents(year:y,month:m,day:d)),
+              let bs=BsDate(ad:date), bs.adLabel == input else { return nil }
+        return bs
+    }
+}

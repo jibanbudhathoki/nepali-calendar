@@ -14,13 +14,13 @@ import '../month_picker/month_picker.dart';
 class NepaliCalendar extends StatefulWidget {
   final NepaliCalendarController controller;
   final NepaliCalendarTheme theme;
-  final bool weekly;
+  final bool weekly, gregorian, switchable;
   final ValueChanged<BsDate>? onDateSelect;
   const NepaliCalendar({
     super.key,
     required this.controller,
     this.theme = const NepaliCalendarTheme(),
-    this.weekly = false,
+    this.weekly = false, this.gregorian = false, this.switchable = false,
     this.onDateSelect,
   });
   @override
@@ -37,6 +37,7 @@ class NepaliWeekCalendar extends NepaliCalendar {
 }
 
 class _CalendarState extends State<NepaliCalendar> {
+  late bool ad = widget.gregorian;
   late final Timer timer;
   final Map<BsDate, FocusNode> _focus = {};
 
@@ -94,7 +95,7 @@ class _CalendarState extends State<NepaliCalendar> {
               ne = t.nepali;
           final palette = Theme.of(context).colorScheme,
               accent = t.accent ?? palette.primary;
-          final days = widget.weekly ? weekGrid(a) : monthGrid(a.year, a.month);
+          final days = widget.weekly ? weekGrid(a) : ad ? gregorianGrid(a) : monthGrid(a.year, a.month);
           // Dispose nodes only after the previous grid leaves its animation.
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!mounted) return;
@@ -104,8 +105,28 @@ class _CalendarState extends State<NepaliCalendar> {
               return true;
             });
           });
-          final prev = c.step(-1, weekly: widget.weekly),
-              next = c.step(1, weekly: widget.weekly);
+          BsDate jump(int y,int m) {
+            final date = DateTime.utc(y,m);
+            if (date.isBefore(c.minimum.ad)) return c.minimum;
+            if (date.isAfter(c.maximum.ad)) return c.maximum;
+            return adToBs(date);
+          }
+          BsDate? step(int n) {
+            if (!ad || widget.weekly) return c.step(n,weekly:widget.weekly);
+            final next = jump(a.ad.year,a.ad.month+n);
+            return next.ad.month == a.ad.month && next.ad.year == a.ad.year ? null : next;
+          }
+          final prev = step(-1), next = step(1);
+          final months = (ne ? 'जनवरी फेब्रुअरी मार्च अप्रिल मे जुन जुलाई अगस्ट सेप्टेम्बर अक्टोबर नोभेम्बर डिसेम्बर' : 'January February March April May June July August September October November December').split(' ');
+          Widget chooser(bool year) => DropdownButton<int>(
+            isExpanded:true,
+            value: year ? a.ad.year : a.ad.month,
+            items: [
+              for(int i=year?c.minimum.ad.year:1; i<=(year?c.maximum.ad.year:12); i++)
+                DropdownMenuItem(value:i,child:Text(year?digits(i,nepali:ne):months[i-1],overflow:TextOverflow.ellipsis)),
+            ],
+            onChanged:(i){if(i!=null)c.goTo(jump(year?i:a.ad.year,year?a.ad.month:i));},
+          );
           List<CalendarEvent> events(BsDate d) => [
                 ...t.events.where((e) => e.date == d),
                 if (t.showHolidays)
@@ -129,7 +150,7 @@ class _CalendarState extends State<NepaliCalendar> {
                     : palette.onSurface;
             return Semantics(
                 label: [
-                  formatBS(d, nepali: ne),
+                  ad ? d.ad.toIso8601String().split("T").first : formatBS(d, nepali: ne),
                   ...state.events.map((e) => e.title),
                 ].join(', '),
                 selected: state.selected,
@@ -168,7 +189,7 @@ class _CalendarState extends State<NepaliCalendar> {
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
                                     Text(
-                                      digits(d.day, nepali: ne),
+                                      digits(ad ? d.ad.day : d.day, nepali: ne),
                                       style: TextStyle(
                                         color: fg,
                                         fontWeight: FontWeight.w600,
@@ -176,7 +197,7 @@ class _CalendarState extends State<NepaliCalendar> {
                                     ),
                                     if (t.showEnglishDate)
                                       Text(
-                                        '${d.ad.day}',
+                                        '${ad ? d.day : d.ad.day}',
                                         style:
                                             TextStyle(color: fg, fontSize: 11),
                                       ),
@@ -216,6 +237,10 @@ class _CalendarState extends State<NepaliCalendar> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
+                if(widget.switchable)
+                  SegmentedButton<bool>(
+                    segments: const [ButtonSegment(value:false,label:Text('BS')),ButtonSegment(value:true,label:Text('AD'))],
+                    selected:{ad},onSelectionChanged:(s)=>setState(()=>ad=s.first)),
                 Row(
                   children: [
                     IconButton(
@@ -225,12 +250,12 @@ class _CalendarState extends State<NepaliCalendar> {
                     ),
                     Expanded(
                       flex: 4,
-                      child: NepaliMonthPicker(controller: c, nepali: ne),
+                      child: ad ? chooser(false) : NepaliMonthPicker(controller: c, nepali: ne),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
                       flex: 3,
-                      child: NepaliYearPicker(controller: c, nepali: ne),
+                      child: ad ? chooser(true) : NepaliYearPicker(controller: c, nepali: ne),
                     ),
                     IconButton(
                       tooltip: ne ? 'अर्को' : 'Next',

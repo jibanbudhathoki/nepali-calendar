@@ -6,7 +6,7 @@ import { useContext, useState } from "react";
 import { useCalendarModel } from "../../hooks/useCalendarModel.js";
 import { MonthJump } from "./MonthJump.js";
 import { View, Pressable, Text, StyleSheet } from "react-native";
-import { minDate, maxDate, digits, formatBS, iso, monthNames, weekdays } from "../../core/index.js";
+import { digits, formatBS, iso, weekdays } from "../../core/index.js";
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 export function NepaliCalendar(props) {
   const {
@@ -85,7 +85,7 @@ export function NepaliCalendar(props) {
             selected: isSelected,
             disabled
           },
-          accessibilityLabel: formatBS(bs, lang) + (showEnglishDate ? ", " + iso(ad) : "") + events.map(e => ", " + e.title).join(""),
+          accessibilityLabel: (nav.ad ? iso(ad) : formatBS(bs, lang)) + (showEnglishDate ? ", " + (nav.ad ? formatBS(bs, lang) : iso(ad)) : "") + events.map(e => ", " + e.title).join(""),
           disabled: disabled,
           onPress: () => select(date),
           style: ({
@@ -109,13 +109,13 @@ export function NepaliCalendar(props) {
                 fontWeight: "600",
                 fontSize: 16
               },
-              children: digits(bs.day, lang)
+              children: digits(nav.ad ? ad.day : bs.day, lang)
             }), showEnglishDate && /*#__PURE__*/_jsx(Text, {
               style: {
                 fontSize: 11,
                 color: isSelected ? c.onAccent : c.soft
               },
-              children: ad.day
+              children: nav.ad ? digits(bs.day, lang) : ad.day
             }), events.length > 0 && /*#__PURE__*/_jsx(View, {
               style: {
                 flexDirection: "row",
@@ -156,18 +156,19 @@ export function NepaliCalendar(props) {
           style: [s.title, {
             color: c.ink
           }],
-          children: [monthNames[lang][month - 1], " ", digits(year, lang)]
+          children: [nav.names[lang][month - 1], " ", digits(year, lang)]
         })
       }), arrow(false)]
     }), jump ? /*#__PURE__*/_jsx(MonthJump, {
+      names: nav.names[lang],
       year: year,
       month: month,
       lang: lang,
-      min: props.minDate ?? minDate,
-      max: props.maxDate ?? maxDate,
+      min: nav.lower,
+      max: nav.upper,
       c: c,
       onSelect: d => {
-        nav.goTo(d);
+        nav.jump(d);
         if (d.year === year) setJump(false);
       }
     }) : Swipe ? /*#__PURE__*/_jsx(Swipe, {

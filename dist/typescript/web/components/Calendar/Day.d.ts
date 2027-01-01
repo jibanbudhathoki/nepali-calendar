@@ -1,6 +1,7 @@
 import { type Language } from "../../../core/index.js";
 import type { DayState, CalendarProps } from "../../../types/calendar.js";
-export declare function Day({ state, lang, showAD, saturday, renderDay, select, active, }: {
+export declare function Day({ gregorian, state, lang, showAD, saturday, renderDay, select, active, }: {
+    gregorian?: boolean;
     state: DayState;
     lang: Language;
     showAD: boolean;

@@ -2,6 +2,7 @@ import { Pressable, Text, View } from "react-native";
 import { monthNames } from "../../core";
 import type { JumpProps } from "../../types/pickers";
 export function MonthPicker({
+  names,
   year,
   month,
   min,
@@ -12,7 +13,7 @@ export function MonthPicker({
 }: JumpProps) {
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-      {monthNames[lang].map((label, i) => {
+      {(names ?? monthNames[lang]).map((label, i) => {
         const disabled =
           (year === min.year && i + 1 < min.month) ||
           (year === max.year && i + 1 > max.month);

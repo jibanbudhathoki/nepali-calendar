@@ -13,6 +13,7 @@ void main() {
       final d = fromOrdinal(i);
       expect(adToBs(DateTime.utc(1943, 4, 14 + i)), d);
       expect(bsToAd(d), DateTime.utc(1943, 4, 14 + i));
+      if (d.ad.day == 1 || i == 0) expect(gregorianGrid(d).whereType<BsDate>().first,d);
       if (d.day == 1) {
         final grid = monthGrid(d.year, d.month);
         expect(grid.length % 7, 0);

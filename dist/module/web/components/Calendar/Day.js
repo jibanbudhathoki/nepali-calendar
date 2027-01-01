@@ -3,6 +3,7 @@
 import { digits, formatBS, iso, ordinal } from "../../../core/index.js";
 import { jsx as _jsx, Fragment as _Fragment, jsxs as _jsxs } from "react/jsx-runtime";
 export function Day({
+  gregorian,
   state,
   lang,
   showAD,
@@ -22,7 +23,7 @@ export function Day({
     events,
     disabled
   } = state;
-  const label = [formatBS(bs, lang), ...(showAD ? [iso(ad)] : []), ...events.map(e => e.title)].join(", ");
+  const label = [gregorian ? iso(ad) : formatBS(bs, lang), ...(showAD ? [gregorian ? formatBS(bs, lang) : iso(ad)] : []), ...events.map(e => e.title)].join(", ");
   return /*#__PURE__*/_jsx("button", {
     type: "button",
     className: "nc-day",
@@ -38,9 +39,9 @@ export function Day({
     onClick: select,
     children: renderDay ? renderDay(state) : /*#__PURE__*/_jsxs(_Fragment, {
       children: [/*#__PURE__*/_jsx("b", {
-        children: digits(bs.day, lang)
+        children: digits(gregorian ? ad.day : bs.day, lang)
       }), showAD && /*#__PURE__*/_jsx("small", {
-        children: ad.day
+        children: gregorian ? digits(bs.day, lang) : ad.day
       }), /*#__PURE__*/_jsx("span", {
         className: "nc-dots",
         "aria-hidden": true,

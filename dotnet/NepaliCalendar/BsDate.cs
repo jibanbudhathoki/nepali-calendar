@@ -72,6 +72,16 @@ public sealed record BsDate : IComparable<BsDate>
         try { return new(Field(1),Field(3),Field(4)); }
         catch (ArgumentOutOfRangeException) { return null; }
     }
+    public IEnumerable<BsDate?> GregorianGrid()
+    {
+        var start = new DateOnly(Ad.Year,Ad.Month,1);
+        int pad = (int)start.DayOfWeek;
+        int count = (pad + DateTime.DaysInMonth(start.Year,start.Month) + 6)/7*7;
+        for(int i=0;i<count;i++){
+            var day=start.AddDays(i-pad);
+            yield return day.Month==start.Month && day>=Minimum.Ad && day<=Maximum.Ad ? FromAd(day) : null;
+        }
+    }
     public IEnumerable<BsDate?> Grid(bool weekly=false)
     {
         var first = weekly ? this : new BsDate(Year,Month,1);

@@ -15,6 +15,10 @@ class NepaliCalendarView(context: Context) : LinearLayout(context) {
         private set
     var mode = Selection.SINGLE
     var nepali = false
+    var gregorian = false
+    var switchable = false
+    private fun jumpAd(date: java.time.LocalDate) =
+        render(BsDate.fromAd(date.coerceIn(minimum.ad,maximum.ad)))
     var weekly = false
     var showEnglishDate = true
     var showHolidays = false
@@ -57,6 +61,7 @@ class NepaliCalendarView(context: Context) : LinearLayout(context) {
     }
     fun reset() { selected = emptyList(); render(); onChange(selected) }
     private fun move(n: Int) {
+        if (gregorian && !weekly) return jumpAd(anchor.ad.plusMonths(n.toLong()))
         val target = if(weekly) BsDate.fromOrdinal((anchor.ordinal+7*n).coerceIn(0,BsDate.max.ordinal))
                      else runCatching { anchor.addMonths(n) }.getOrNull() ?: return
         render(target)
@@ -84,7 +89,13 @@ class NepaliCalendarView(context: Context) : LinearLayout(context) {
         anchor = date.coerceIn(minimum,maximum)
         val a = anchor
         removeAllViews()
-        row(choices((minimum.year..maximum.year).map { digits(it.toString(),nepali) },a.year-minimum.year) {
+        if(switchable) row(button("BS"){gregorian=false;render()},button("AD"){gregorian=true;render()})
+        if(gregorian) {
+            val months = (if(nepali) "जनवरी फेब्रुअरी मार्च अप्रिल मे जुन जुलाई अगस्ट सेप्टेम्बर अक्टोबर नोभेम्बर डिसेम्बर" else "January February March April May June July August September October November December").split(" ")
+            row(choices((minimum.ad.year..maximum.ad.year).map { digits(it.toString(),nepali) },a.ad.year-minimum.ad.year){
+                jumpAd(a.ad.withYear(minimum.ad.year+it))
+            },choices(months,a.ad.monthValue-1){jumpAd(a.ad.withMonth(it+1))})
+        } else row(choices((minimum.year..maximum.year).map { digits(it.toString(),nepali) },a.year-minimum.year) {
             render(BsDate(minimum.year+it,a.month,1))
         },choices(BsDate.months(nepali),a.month-1){render(BsDate(a.year,it+1,1))})
         row(button("‹"){move(-1)},button(if(nepali) "आज" else "Today"){render(BsDate.today())},button("›"){move(1)})
@@ -93,17 +104,17 @@ class NepaliCalendarView(context: Context) : LinearLayout(context) {
         }.toTypedArray())
         fun titles(d: BsDate) = events[d].orEmpty() + if(showHolidays) d.holidays(nepali) else emptyList()
         val today = BsDate.today()
-        for (week in a.grid(weekly).chunked(7)) row(*week.map { d ->
+        for (week in (if(gregorian && !weekly) a.gregorianGrid() else a.grid(weekly)).chunked(7)) row(*week.map { d ->
             if(d == null) Space(context) else {
                 val labels = titles(d)
                 val active = d in selected
-                val label = digits(d.day.toString(),nepali) + (if(labels.isEmpty()) "" else " •") + (if(showEnglishDate) "\n${d.ad.dayOfMonth}" else "")
+                val label = digits((if(gregorian) d.ad.dayOfMonth else d.day).toString(),nepali) + (if(labels.isEmpty()) "" else " •") + (if(showEnglishDate) "\n${if(gregorian) d.day else d.ad.dayOfMonth}" else "")
                 val cell = dayBuilder?.invoke(d,active,labels) ?: button(label){}.apply {
                     if(active) { setBackgroundColor(accent); setTextColor(Color.WHITE) }
                     else if(mode==Selection.RANGE && selected.size==2 && d in selected.first()..selected.last()) setBackgroundColor((accent and 0xffffff) or 0x33000000)
                     if(d==today) paint.isUnderlineText = true
                 }
-                cell.contentDescription = (listOf(d.format(nepali))+labels).joinToString()
+                cell.contentDescription = (listOf(if(gregorian) d.ad.toString() else d.format(nepali))+labels).joinToString()
                 cell.isSelected=active
                 cell.setOnClickListener { select(d) }
                 cell.isEnabled=enabled(d)
@@ -114,7 +125,7 @@ class NepaliCalendarView(context: Context) : LinearLayout(context) {
         addView(EditText(context).apply {
             hint="YYYY-MM-DD";setSingleLine()
             setOnEditorActionListener { _,_,_ ->
-                val d=BsDate.parse(text.toString())
+                val d=if(gregorian) runCatching { BsDate.fromAd(java.time.LocalDate.parse(text.toString().map { it.digitToIntOrNull()?.digitToChar() ?: it }.joinToString(""))) }.getOrNull() else BsDate.parse(text.toString())
                 if(d==null || !enabled(d)) error=if(nepali) "अमान्य मिति" else "Invalid date" else select(d)
                 true
             }
@@ -124,7 +135,8 @@ class NepaliCalendarView(context: Context) : LinearLayout(context) {
         fun showPicker(context: Context, bottom: Boolean = false, configure: NepaliCalendarView.()->Unit = {}, picked:(BsDate)->Unit): Dialog {
             val dialog = Dialog(context)
             val calendar = NepaliCalendarView(context).apply {
-                configure();render();onChange={ if(it.isNotEmpty()){ dialog.dismiss(); picked(it.last()) } }
+                configure();render()
+                onChange={ if(mode==Selection.SINGLE || (mode==Selection.RANGE && it.size==2)){ if(it.isNotEmpty()){dialog.dismiss();picked(it.last())} } }
             }
             dialog.setContentView(ScrollView(context).apply { addView(calendar) })
             dialog.show()
@@ -134,3 +146,8 @@ class NepaliCalendarView(context: Context) : LinearLayout(context) {
         }
     }
 }
+
+fun EnglishDatePicker(context: Context, configure: NepaliCalendarView.()->Unit = {}) =
+    NepaliCalendarView(context).apply { gregorian=true; configure(); render() }
+fun NeplaiDatePicker(context: Context, configure: NepaliCalendarView.()->Unit = {}) =
+    NepaliCalendarView(context).apply { configure(); render() }

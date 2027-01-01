@@ -1,6 +1,7 @@
 import { digits, formatBS, iso, ordinal, type Language } from "../../../core";
 import type { DayState, CalendarProps } from "../../../types/calendar";
 export function Day({
+  gregorian,
   state,
   lang,
   showAD,
@@ -9,6 +10,7 @@ export function Day({
   select,
   active,
 }: {
+  gregorian?: boolean;
   state: DayState;
   lang: Language;
   showAD: boolean;
@@ -26,8 +28,8 @@ export function Day({
     disabled,
   } = state;
   const label = [
-    formatBS(bs, lang),
-    ...(showAD ? [iso(ad)] : []),
+    gregorian ? iso(ad) : formatBS(bs, lang),
+    ...(showAD ? [gregorian ? formatBS(bs, lang) : iso(ad)] : []),
     ...events.map((e) => e.title),
   ].join(", ");
   return (
@@ -49,8 +51,8 @@ export function Day({
         renderDay(state)
       ) : (
         <>
-          <b>{digits(bs.day, lang)}</b>
-          {showAD && <small>{ad.day}</small>}
+          <b>{digits(gregorian ? ad.day : bs.day, lang)}</b>
+          {showAD && <small>{gregorian ? digits(bs.day, lang) : ad.day}</small>}
           <span className="nc-dots" aria-hidden>
             {events.slice(0, 3).map((e, i) => (
               <i

@@ -69,6 +69,27 @@ export declare function useNepaliDatePicker(props?: DateSelectProps): {
         year: number;
         month: number;
         days: (CalendarDate | null)[];
+        jump: (d: import("../index.js").CivilDate) => void;
+        lower: Readonly<{
+            year: number;
+            month: number;
+            day: number;
+        }>;
+        upper: Readonly<{
+            year: number;
+            month: number;
+            day: number;
+        }>;
+        names: {
+            en: string[];
+            ne: string[];
+        };
+        ad: boolean;
+        anchor: Readonly<{
+            year: number;
+            month: number;
+            day: number;
+        }>;
         now: Readonly<{
             year: number;
             month: number;

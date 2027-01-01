@@ -1,23 +1,27 @@
 @using Microsoft.AspNetCore.Components
 @using Microsoft.AspNetCore.Components.Web
 @if (Popup) {
-    <button type="button" @onclick="Toggle" aria-expanded="@open">@(Value.FirstOrDefault()?.Format(Nepali) ?? (Nepali ? "मिति छान्नुहोस्" : "Choose date"))</button>
+    <button type="button" @onclick="Toggle" aria-expanded="@open">@((ad ? Value.FirstOrDefault()?.Ad.ToString("yyyy-MM-dd") : Value.FirstOrDefault()?.Format(Nepali)) ?? (Nepali ? "मिति छान्नुहोस्" : "Choose date"))</button>
 }
 @if (!Popup || open) {
-<section class="calendar @(Popup ? "sheet" : "")" aria-label="Bikram Sambat" @onkeydown="Keys">
+<section class="calendar @(Popup ? "sheet" : "")" aria-label="@(ad ? "AD" : "BS")" @onkeydown="Keys">
+    @if(Switchable){
+        <button type="button" aria-pressed="@(!ad)" @onclick="()=>Switch(false)">BS</button>
+        <button type="button" aria-pressed="@ad" @onclick="()=>Switch(true)">AD</button>
+    }
     <header>
         <button type="button" @onclick="() => Move(-1)" aria-label="Previous">‹</button>
-        <select aria-label="Year" value="@anchor.Year" @onchange="ChangeYear">
-            @for (int y=Min.Year;y<=Max.Year;y++) { <option value="@y">@Label(y)</option> }
+        <select aria-label="Year" value="@Year" @onchange="ChangeYear">
+            @for (int y=(ad?Min.Ad.Year:Min.Year);y<=(ad?Max.Ad.Year:Max.Year);y++) { <option value="@y">@Label(y)</option> }
         </select>
-        <select aria-label="Month" value="@anchor.Month" @onchange="ChangeMonth">
-            @for (int m=1;m<=12;m++) { <option value="@m">@(BsDate.Months(Nepali)[m-1])</option> }
+        <select aria-label="Month" value="@Month" @onchange="ChangeMonth">
+            @for (int m=1;m<=12;m++) { <option value="@m">@(ad ? Names[m-1] : BsDate.Months(Nepali)[m-1])</option> }
         </select>
         <button type="button" @onclick="() => Move(1)" aria-label="Next">›</button>
     </header>
     <div class="grid" @ontouchstart="Start" @ontouchend="End">
         @foreach(var name in (Nepali ? Table.weekNe : Table.weekEn).Split(' ')) { <small>@name</small> }
-        @foreach(var d in anchor.Grid(Weekly)) {
+        @foreach(var d in (ad && !Weekly ? anchor.GregorianGrid() : anchor.Grid(Weekly))) {
             if (d is null) { <span></span> }
             else {
                 var state = new DayState(d, Value.Contains(d), !Available(d), Titles(d).ToArray());
@@ -25,8 +29,8 @@
                     title="@string.Join(", ",state.Events)" class="@Style(d)" @onclick="() => Pick(d)">
                     @if (DayTemplate != null) { @DayTemplate(state) }
                     else {
-                        @Label(d.Day)
-                        @if(ShowAd) { <small>@d.Ad.Day</small> }
+                        @Label(ad?d.Ad.Day:d.Day)
+                        @if(ShowAd) { <small>@Label(ad?d.Day:d.Ad.Day)</small> }
                         @if(state.Events.Count>0) { <span>•</span> }
                     }
                 </button>
@@ -34,7 +38,7 @@
         }
     </div>
     <button type="button" @onclick="() => Go(BsDate.Today())">@(Nepali?"आज":"Today")</button>
-    <input aria-label="BS date" placeholder="YYYY-MM-DD" @onchange="Manual" />
+    <input @key="ad" aria-label="@(ad?"AD date":"BS date")" placeholder="YYYY-MM-DD" @onchange="Manual" />
     @if (invalid) { <span role="alert">@(Nepali?"अमान्य मिति":"Invalid date")</span> }
     @if (Popup) { <button type="button" @onclick="Toggle">@(Nepali?"बन्द":"Close")</button> }
     @foreach (var title in Value.SelectMany(Titles)) { <p>@title</p> }
@@ -55,17 +59,26 @@
     [Parameter] public Func<BsDate,bool>? Disabled {get;set;}
     [Parameter] public Func<BsDate,IEnumerable<string>>? Events {get;set;}
     [Parameter] public RenderFragment<DayState>? DayTemplate {get;set;}
+    [Parameter] public bool Gregorian {get;set;}
+    [Parameter] public bool Switchable {get;set;}
+    private bool ad;
+    private int Year => ad?anchor.Ad.Year:anchor.Year;
+    private int Month => ad?anchor.Ad.Month:anchor.Month;
+    private string[] Names => (Nepali?"जनवरी फेब्रुअरी मार्च अप्रिल मे जुन जुलाई अगस्ट सेप्टेम्बर अक्टोबर नोभेम्बर डिसेम्बर":"January February March April May June July August September October November December").Split(' ');
+    private void Switch(bool next){ ad=next; invalid=false; }
+    private void Jump(DateOnly day) => Go(BsDate.FromAd(day<Min.Ad?Min.Ad:day>Max.Ad?Max.Ad:day));
+    private void Jump(int y,int m){if(ad) Jump(new DateOnly(y,m,1)); else Go(new BsDate(y,m,1));}
     private BsDate anchor = BsDate.Minimum;
     private bool open,invalid;
     private double? start;
-    protected override void OnInitialized() => Go(Initial ?? Value.FirstOrDefault() ?? BsDate.Today());
+    protected override void OnInitialized() { ad=Gregorian; Go(Initial ?? Value.FirstOrDefault() ?? BsDate.Today()); }
     protected override void OnParametersSet() => Go(anchor);
     private string Label(int n) => BsDate.Digits(n.ToString(),Nepali);
     private void Toggle() => open = !open;
     private void Keys(KeyboardEventArgs e) { if(e.Key=="Escape") open=false; }
     private void Go(BsDate d) => anchor = BsDate.FromOrdinal(Math.Clamp(d.Ordinal,Min.Ordinal,Max.Ordinal));
-    private void ChangeYear(ChangeEventArgs e) => Go(new(int.Parse(e.Value!.ToString()!),anchor.Month,1));
-    private void ChangeMonth(ChangeEventArgs e) => Go(new(anchor.Year,int.Parse(e.Value!.ToString()!),1));
+    private void ChangeYear(ChangeEventArgs e) => Jump(int.Parse(e.Value!.ToString()!),Month);
+    private void ChangeMonth(ChangeEventArgs e) => Jump(Year,int.Parse(e.Value!.ToString()!));
     private bool Available(BsDate d) => d.Ordinal>=Min.Ordinal && d.Ordinal<=Max.Ordinal && Disabled?.Invoke(d)!=true;
     private IEnumerable<string> Titles(BsDate d) => (Events?.Invoke(d) ?? []).Concat(ShowHolidays ? d.Holidays(Nepali) : []);
     private string Style(BsDate d) => Value.Contains(d) ? "chosen" :
@@ -77,10 +90,12 @@
     }
     private void Move(int n) {
         if(Weekly) Go(BsDate.FromOrdinal(Math.Clamp(anchor.Ordinal+n*7,Min.Ordinal,Max.Ordinal)));
+        else if(ad) Jump(anchor.Ad.AddMonths(n));
         else if((anchor.Year-2000)*12+anchor.Month-1+n is >=0 and <1212) Go(anchor.AddMonths(n));
     }
     private async Task Manual(ChangeEventArgs e) {
-        var d=BsDate.Parse(e.Value?.ToString() ?? "");
+        var raw=e.Value?.ToString() ?? "";
+        var d=ad ? (DateOnly.TryParseExact(raw,"yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.None,out var day) && day>=Min.Ad && day<=Max.Ad ? BsDate.FromAd(day) : null) : BsDate.Parse(raw);
         invalid=d==null || !Available(d);
         if(!invalid) await Pick(d!);
     }

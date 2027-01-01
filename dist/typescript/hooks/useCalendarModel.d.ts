@@ -5,6 +5,27 @@ export declare function useCalendarModel(props: CalendarProps): {
         year: number;
         month: number;
         days: (CalendarDate | null)[];
+        jump: (d: CivilDate) => void;
+        lower: Readonly<{
+            year: number;
+            month: number;
+            day: number;
+        }>;
+        upper: Readonly<{
+            year: number;
+            month: number;
+            day: number;
+        }>;
+        names: {
+            en: string[];
+            ne: string[];
+        };
+        ad: boolean;
+        anchor: Readonly<{
+            year: number;
+            month: number;
+            day: number;
+        }>;
         now: Readonly<{
             year: number;
             month: number;

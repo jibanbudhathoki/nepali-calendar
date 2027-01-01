@@ -2,6 +2,7 @@ import { monthNames } from "../../../core";
 import type { JumpProps } from "../../../types/pickers";
 export type JumpOptions = Omit<JumpProps, "c">;
 export function MonthPicker({
+  names,
   year,
   month,
   min,
@@ -11,7 +12,7 @@ export function MonthPicker({
 }: JumpOptions) {
   return (
     <div className="nc-months">
-      {monthNames[lang].map((name, i) => (
+      {(names ?? monthNames[lang]).map((name, i) => (
         <button
           type="button"
           key={name}
